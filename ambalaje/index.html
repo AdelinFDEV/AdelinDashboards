@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Design de ambalaje, gata de tipar · Adelin Solutions</title>
+  <meta name="description" content="Design grafic profesionist pentru ambalaje, pungă sau cutie, lucrat în Illustrator și Photoshop. Nu cumperi fotografii, iar materialul îl primești vectorizat, în PDF, AI și SVG, gata de tipar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pack.css">
+</head>
+<body>
+  <div class="demo-bar">
+    <a href="../index.html#ambalaje" class="demo-bar__back">← Portofoliu</a>
+    <span class="demo-bar__note"><strong>Design de ambalaje</strong> · pungi și cutii, gata de tipar</span>
+    <a href="https://wa.me/40750210645?text=Salut%2C%20Adelin%21%20Am%20nevoie%20de%20un%20ambalaj%20pentru%20produsul%20meu.%20Putem%20discuta%3F" target="_blank" rel="noopener" class="demo-bar__cta">Vreau un ambalaj</a>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero__text">
+        <span class="eyebrow">Design grafic pentru ambalaje</span>
+        <h1>Îți proiectez ambalajul complet, gata de trimis la tipografie</h1>
+        <p>Sunt designer grafic și lucrez profesionist în Adobe Illustrator și Photoshop. Tu îmi spui ce produs ai, iar de restul mă ocup eu, până la fișierele pentru tipar.</p>
+        <div class="hero__cta">
+          <a class="btn-wa" href="https://wa.me/40750210645?text=Salut%2C%20Adelin%21%20Am%20nevoie%20de%20un%20ambalaj%20pentru%20produsul%20meu.%20Putem%20discuta%3F" target="_blank" rel="noopener">Scrie-mi pe WhatsApp</a>
+          <div class="tools"><span>Adobe Illustrator</span><span>Adobe Photoshop</span></div>
+        </div>
+      </div>
+      <figure class="stage">
+        <div class="stage__shelf" id="shelf"></div>
+        <figcaption>Exemple de ambalaje: pungă și cutie. „Hambar” este o marcă inventată.</figcaption>
+      </figure>
+    </header>
+
+    <section class="feats" aria-label="Ce include serviciul">
+      <div class="card feat"><i>01</i><h3>Ambalajul întreg</h3><p>Proiectez tot ambalajul, de la zero, până la ultimul detaliu. Lucrat profesionist, în Illustrator și Photoshop.</p></div>
+      <div class="card feat"><i>02</i><h3>Pungă sau cutie</h3><p>Lucrez cu orice tip de ambalaj, la orice formă și mărime.</p></div>
+      <div class="card feat"><i>03</i><h3>Nu cumperi nimic</h3><p>Nu ai nevoie de fotografii și nici de alte materiale. De tot ce trebuie mă ocup eu.</p></div>
+      <div class="card feat"><i>04</i><h3>Gata de tipar</h3><p>Primești fișierele pregătite corect. Le trimiți la tipografie exact așa cum sunt.</p></div>
+    </section>
+
+    <section class="card deliver">
+      <div>
+        <h2>Primești tot materialul, vectorizat perfect</h2>
+        <p>Se poate mări oricât fără să piardă din calitate și îl ai în mai multe formate, pentru orice ai nevoie.</p>
+      </div>
+      <ul class="formats">
+        <li style="--sw:#ff7b7b"><b>PDF</b><span>pentru tipografie</span></li>
+        <li style="--sw:#f5a05a"><b>AI</b><span>fișierul din Illustrator</span></li>
+        <li style="--sw:#c8f53a"><b>SVG</b><span>vector pentru orice folosire</span></li>
+        <li><b>+</b><span>alte formate, la cerere</span></li>
+      </ul>
+    </section>
+
+    <section class="cta">
+      <h2>Ai un produs care are nevoie de ambalaj?</h2>
+      <p>Spune-mi ce produs ai și ce fel de ambalaj îți trebuie. Răspund în cel mult 24 de ore.</p>
+      <a class="btn-wa" href="https://wa.me/40750210645?text=Salut%2C%20Adelin%21%20Am%20nevoie%20de%20un%20ambalaj%20pentru%20produsul%20meu.%20Putem%20discuta%3F" target="_blank" rel="noopener">Scrie-mi pe WhatsApp</a>
+    </section>
+    <p class="foot">Ambalajele din imagine sunt exemple desenate pentru această pagină, cu o marcă inventată.</p>
+  </div>
+
+  <script src="pack.js"></script>
+  <script>
+    (() => {
+      const [granola, seminte, fructe] = Pack.PRODUCTS, shelf = document.getElementById("shelf");
+      const draw = () => (shelf.innerHTML = Pack.bag(fructe) + Pack.bag(granola) + Pack.box(seminte));
+      draw(); document.fonts && document.fonts.ready.then(draw);
+    })();
+  </script>
+</body>
+</html>

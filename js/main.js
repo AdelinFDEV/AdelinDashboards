@@ -10,16 +10,18 @@
 
   /* ---------- Linkuri WhatsApp cu mesaj pregătit ---------- */
   $$("[data-wa]").forEach((a) => (a.href = wa(a.dataset.wa)));
-  const choices = $("#choices");
+  const choices = $("#choices"), preview = $("#wa-preview");
   const setMain = () => {
-    const pick = $('[aria-pressed="true"]', choices).dataset.msg;
-    const text = pick ? `Salut, Adelin! Sunt interesat de ${pick}. Putem discuta?` : "Salut, Adelin! Am văzut site-ul tău și aș vrea să aflu cum mă poți ajuta.";
-    $("#wa-main").href = wa(text); $("#wa-num").href = wa(text);
+    const pick = $("input:checked", choices), what = pick && pick.value;
+    const text = what ? `Salut, Adelin! Sunt interesat de ${what}. Putem discuta?` : "Salut, Adelin! Am văzut site-ul tău și aș vrea să aflu cum mă poți ajuta.";
+    $("#wa-main").href = wa(text);
+    // valorile vin din pagină, nu de la vizitator, deci pot fi puse direct în HTML
+    preview.innerHTML = what ? text.replace(what, `<b>${what}</b>`) : text;
+    preview.classList.remove("is-new"); void preview.offsetWidth; preview.classList.add("is-new");
+    $$(".opt", choices).forEach((o) => o.classList.toggle("is-on", $("input", o).checked));
+    choices.classList.toggle("has-pick", !!pick);
   };
-  choices.addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    $$("button", choices).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); setMain();
-  });
+  choices.addEventListener("change", setMain);
   setMain();
 
   /* ---------- Previzualizări live ale demo-urilor ---------- */
@@ -55,20 +57,37 @@
   });
 
   /* ---------- Tot ce depinde de scroll ---------- */
-  const nav = $("#nav"), fab = $(".fab"), tilt = $(".stage__tilt"), stage = $("#stage");
+  const cta = $(".cta"), fab = $(".fab"), tilt = $(".stage__tilt"), stage = $("#stage");
   const pending = $$(".reveal");
   pending.forEach((el, i) => (el.style.transitionDelay = (i % 3) * 90 + "ms"));
   const words = (() => {
-    const m = $("#manifest"), accent = ["cifrele,", "programări", "târziu", "toate", "trei."];
-    m.innerHTML = m.textContent.trim().split(/\s+/).map((w) => `<span class="${accent.includes(w) ? "hl" : ""}">${w}</span>`).join(" ");
+    const m = $("#manifest"), accent = ["cifrele,", "programări,", "târziu", "raft.", "toate", "patru."];
+    const all = m.textContent.trim().split(/\s+/), from = all.lastIndexOf("Eu"); // ultima frază primește altă literă
+    m.innerHTML = all.map((w, i) => `<span class="${accent.includes(w) ? "hl" : ""}${from > -1 && i >= from ? " pn" : ""}">${w}</span>`).join(" ");
     return $$("span", m);
   })();
-  const sections = $$(".nav__links a").map((a) => [a, $(a.getAttribute("href"))]);
-  const counters = $$("[data-count]"); let counted = false;
 
+  let focusP = -1, lastY = 0, settle;
   function onScroll() {
     const y = scrollY, vh = innerHeight;
-    nav.classList.toggle("is-stuck", y > 30);
+    // focus pe contact: de cum apare cardul, restul paginii se stinge treptat, odată cu derularea
+    if (!reduced) {
+      const r = cta.getBoundingClientRect(), end = Math.max((vh - r.height) / 2, vh * 0.06);
+      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh - end)));
+      if (p !== focusP) {
+        focusP = p;
+        const st = document.documentElement.style;
+        st.setProperty("--focus", p.toFixed(3));
+        st.setProperty("--veil", (1 - Math.pow(1 - p, 2.6)).toFixed(3)); // se întunecă repede la început
+        document.body.classList.toggle("is-focusing", p > 0);
+        document.body.classList.toggle("is-focus", p > 0.6);
+      }
+      // dacă te oprești aproape de final în timp ce cobori, focusul se închide singur, cu cardul exact în centru
+      clearTimeout(settle);
+      if (y > lastY && p > 0.7 && p < 1 && r.height <= vh - 60)
+        settle = setTimeout(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }), 160);
+      lastY = y;
+    }
     fab.classList.toggle("is-on", y > vh * 0.7);
     // scena se îndreaptă pe măsură ce derulezi
     if (!reduced && tilt) { const p = Math.min(1, y / (vh * 0.55)); tilt.style.setProperty("--rx", (22 * (1 - p)).toFixed(2) + "deg"); }
@@ -79,24 +98,8 @@
     const r = $("#manifest").getBoundingClientRect();
     const prog = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.5 + r.height * 0.5)));
     words.forEach((w, i) => w.classList.toggle("on", reduced || i < prog * words.length + 0.5));
-    // secțiunea activă în meniu
-    let cur = null;
-    sections.forEach(([a, s]) => { if (s && s.getBoundingClientRect().top < vh * 0.45) cur = a; });
-    sections.forEach(([a]) => a.classList.toggle("is-active", a === cur));
-    if (!counted && counters[0].getBoundingClientRect().top < vh) { counted = true; counters.forEach(count); }
   }
-  function count(el) {
-    const target = +el.dataset.count, suffix = el.dataset.suffix || "";
-    if (reduced) { el.textContent = target + suffix; return; }
-    const t0 = performance.now(), dur = 1500;
-    const tick = (now) => {
-      const p = Math.min((now - t0) / dur, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    setTimeout(() => (el.textContent = target + suffix), dur + 200); // siguranță dacă tab-ul e în fundal
-  }
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && focusP > 0.3) scrollBy({ top: -innerHeight, behavior: "smooth" }); });
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); addEventListener("load", onScroll);
   onScroll();
 
@@ -107,27 +110,24 @@
       glow.style.setProperty("--gx", e.clientX + "px"); glow.style.setProperty("--gy", e.clientY + "px");
       if (scrollY < innerHeight) tilt.style.setProperty("--ry", ((e.clientX / innerWidth - 0.5) * 7).toFixed(2) + "deg");
     }, { passive: true });
-    $$("[data-spot]").forEach((card) => card.addEventListener("mousemove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", e.clientX - r.left + "px"); card.style.setProperty("--my", e.clientY - r.top + "px");
-    }));
   }
 
   /* ---------- File de demo-uri ---------- */
-  const tabs = $("#tabs"), pill = $(".tabs__pill"), demos = $$(".demo");
-  function selectTab(filter, scroll) {
-    const btn = $(`[data-filter="${filter}"]`, tabs) || $('[data-filter="all"]', tabs);
+  const tabs = $("#tabs"), glider = $(".tabs__glider"), demos = $$(".demo"), grid = $("#demos");
+  function selectTab(filter, scroll, animate) {
+    const btn = $(`[data-filter="${filter}"]`, tabs) || $("button", tabs);
     $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-    pill.style.setProperty("--x", btn.offsetLeft + "px"); pill.style.setProperty("--w", btn.offsetWidth + "px");
-    demos.forEach((d) => d.classList.toggle("is-hidden", filter !== "all" && d.dataset.cat !== filter));
+    [["--x", btn.offsetLeft], ["--y", btn.offsetTop], ["--w", btn.offsetWidth], ["--h", btn.offsetHeight]].forEach(([k, v]) => glider.style.setProperty(k, v + "px"));
+    let k = 0;
+    demos.forEach((d) => { const off = d.dataset.cat !== btn.dataset.filter; d.classList.toggle("is-hidden", off); if (!off) d.style.setProperty("--k", k++); });
+    if (animate && !reduced) { grid.classList.remove("is-switching"); void grid.offsetWidth; grid.classList.add("is-switching"); }
     onScroll();
     if (scroll) $("#proiecte").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   }
-  tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) selectTab(b.dataset.filter); });
-  $$("[data-tab]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); selectTab(a.dataset.tab, true); }));
-  const fromHash = { "#dashboarduri": "dashboard", "#site-uri": "web", "#automatizari": "auto" }[location.hash];
-  const placePill = () => selectTab(($('[aria-selected="true"]', tabs) || {}).dataset?.filter || "all");
-  selectTab(fromHash || "all", !!fromHash);
-  addEventListener("resize", placePill);
-  document.fonts && document.fonts.ready.then(placePill);
+  tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.getAttribute("aria-selected") !== "true") selectTab(b.dataset.filter, false, true); });
+  const fromHash = { "#dashboarduri": "dashboard", "#site-uri": "web", "#automatizari": "auto", "#ambalaje": "pack" }[location.hash];
+  const placeLine = () => selectTab($('[aria-selected="true"]', tabs).dataset.filter);
+  selectTab(fromHash || "dashboard", !!fromHash);
+  addEventListener("resize", placeLine);
+  document.fonts && document.fonts.ready.then(placeLine);
 })();
