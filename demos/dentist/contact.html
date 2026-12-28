@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Contact, program și întrebări frecvente · Arcada, Oradea</title>
+  <meta name="description" content="Adresa, programul și telefonul clinicii dentare Arcada din Oradea, plus răspunsuri despre frica de dentist, implanturi, prețuri, rate și asigurări.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Urbanist:wght@200;300;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .ct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(26px, 5vw, 80px); align-items: start; }
+    .orar { background: var(--alb); border-radius: var(--r); padding: 10px 24px; } .orar div { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--linie); } .orar div:last-child { border: 0; } .orar dd { font-weight: 600; font-variant-numeric: tabular-nums; } .orar .azi { color: var(--coral-d); font-weight: 600; } .orar .azi dt::after { content: " · azi"; }
+    .date { margin-top: 26px; } .date div { display: grid; grid-template-columns: 110px 1fr; padding: 13px 0; border-bottom: 1px solid var(--linie); } .date dt { color: var(--text-2); } .date dd { font-weight: 600; }
+    .harta { aspect-ratio: 5 / 4; border-radius: 34px; overflow: hidden; background: #dfe8e3; position: relative; } .harta svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .faq { max-width: 880px; margin-top: clamp(30px, 4vw, 50px); } details.q { background: var(--alb); border-radius: 20px; margin-bottom: 10px; } details.q summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 20px 22px; font: 700 1.15rem/1.3 var(--titlu); } details.q summary::-webkit-details-marker { display: none; }
+    details.q summary::after { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; background-color: var(--menta); background-image: linear-gradient(var(--petrol), var(--petrol)), linear-gradient(var(--petrol), var(--petrol)); background-size: 12px 1.5px, 1.5px 12px; background-position: center; background-repeat: no-repeat; transition: transform .4s var(--ease), background-color .3s; } details.q[open] summary::after { transform: rotate(135deg); background-color: var(--coral); } details.q p { padding: 0 22px 22px; color: var(--text-2); max-width: 66ch; }
+    @media (max-width: 900px) { .ct { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Contact</p><h1 data-sterge>În centru, pe <b>Republicii</b>.</h1></div>
+    <section style="padding-top:0"><div class="wrap ct">
+      <div><dl class="orar" id="orar" data-apar></dl>
+        <dl class="date" data-apar><div><dt>Adresă</dt><dd>Str. Republicii 31, etaj 1, Oradea</dd></div><div><dt>Telefon</dt><dd><a href="tel:+40750210645">0750 210 645</a> · și pe WhatsApp</dd></div><div><dt>Urgențe</dt><dd>suni până la 12:00 și te vedem în aceeași zi</dd></div><div><dt>E-mail</dt><dd>salut@arcada.example</dd></div><div><dt>Acces</dt><dd>lift și intrare fără trepte</dd></div></dl>
+        <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap" data-apar><a class="btn" href="programare.html">Programează-te <i>→</i></a><a class="btn btn--simplu" href="tel:+40750210645">Sună acum</a></p></div>
+      <div><div class="harta" data-apar><svg viewBox="0 0 500 400" role="img" aria-label="Hartă simplificată: clinica este pe strada Republicii, între Piața Ferdinand și gară" preserveAspectRatio="xMidYMid slice"><path d="M-20 330 C 120 300, 260 370, 520 320 L 520 420 L -20 420 Z" fill="#b8d6d8"/><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M250 -20 L 250 300" stroke-width="22"/><path d="M-10 120 L 510 150" stroke-width="12"/><path d="M-10 230 L 510 250" stroke-width="12"/><path d="M110 -10 L 130 300" stroke-width="9"/><path d="M390 -10 L 380 300" stroke-width="9"/></g><rect x="150" y="262" width="96" height="50" rx="10" fill="#cfe6cf"/><g font-family="Instrument Sans, sans-serif" font-size="12" fill="#4c6468" font-weight="600"><text x="158" y="292">Piața Ferdinand</text><text x="262" y="60" transform="rotate(90 262 60)">Str. Republicii</text><text x="300" y="366">Crișul Repede</text><text x="262" y="20" transform="rotate(0)">spre gară ↑</text></g><g transform="translate(250 190)"><circle r="22" fill="#ff6247" opacity=".25"><animate attributeName="r" values="14;30;14" dur="2.4s" repeatCount="indefinite"/></circle><circle r="12" fill="#ff6247" stroke="#fff" stroke-width="3"/></g><g transform="translate(272 174)"><rect width="78" height="32" rx="16" fill="#0a2a2f"/><text x="39" y="21" text-anchor="middle" font-family="Urbanist, sans-serif" font-weight="800" font-size="15" fill="#fff">Arcada</text></g></svg></div>
+        <figure class="foto" style="aspect-ratio:16/9;margin-top:18px"><img src="img/receptie.jpg" alt="Recepția clinicii, luminoasă, cu plante și fotolii" loading="lazy"></figure></div>
+    </div></section>
+    <section class="menta"><div class="wrap"><p class="eticheta">Întrebări frecvente</p><h2 data-sterge>Ce vor oamenii să știe <b>înainte să sune</b>.</h2>
+      <div class="faq" data-apar><details class="q" name="q"><summary>Mi-e frică de dentist. Ce fac?</summary><p>Spune-ne la programare. Îți rezervăm o vizită mai lungă, fără niciun tratament: stai pe scaun, pui întrebări și vezi instrumentele. Începem doar când spui tu.</p></details><details class="q" name="q"><summary>Doare implantul?</summary><p>Se pune cu anestezie locală, ca o plombă. Cei mai mulți pacienți spun că a durut mai puțin decât extracția. A doua zi poți merge la serviciu.</p></details><details class="q" name="q"><summary>Cât de aproape de adevăr e prețul din calculator?</summary><p>În nouă cazuri din zece, suma finală rămâne în intervalul afișat. Dacă radiografia arată altceva, îți spunem înainte să începem și primești devizul în scris.</p></details><details class="q" name="q"><summary>Pot plăti în rate?</summary><p>Da, până la 12 rate fără dobândă pentru tratamente de peste 2.000 de lei. Nu e nevoie de bancă: semnezi un grafic de plată la recepție.</p></details><details class="q" name="q"><summary>Decontați prin asigurare?</summary><p>Lucrăm cu principalele asigurări private de sănătate. Adu polița la prima vizită și verificăm pe loc ce acoperă.</p></details><details class="q" name="q"><summary>Aveți parcare?</summary><p>Trei locuri în curtea clinicii, gratuite. Dacă sunt ocupate, parcarea de pe strada Moscovei e la două minute pe jos.</p></details></div></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const azi = new Date().getDay();
+    document.getElementById("orar").innerHTML = [1, 2, 3, 4, 5, 6, 0].map((z) => `<div class="${z === azi ? "azi" : ""}"><dt>${Arcada.ZILE[z]}</dt><dd>${Arcada.PROGRAM[z] ? `${Arcada.PROGRAM[z][0]}:00–${Arcada.PROGRAM[z][1]}:00` : "închis"}</dd></div>`).join("");
+  })();
+  </script>
+</body>
+</html>

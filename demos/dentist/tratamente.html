@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Tratamente și prețuri · Arcada, clinică dentară în Oradea</title>
+  <meta name="description" content="Lista de prețuri a clinicii Arcada din Oradea: implanturi, fațete, albire, aparate dentare, tratamente de bază și pentru copii, plus calculator de rate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Urbanist:wght@200;300;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .sub { position: sticky; top: 78px; z-index: 30; background: rgba(244,245,241,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linie); } .sub .wrap { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 10px; }
+    .sub a { padding: 9px 16px; border-radius: 12px; white-space: nowrap; text-decoration: none; font-weight: 500; transition: background .25s, color .25s; } .sub a:hover { background: var(--menta); } .sub a.on { background: var(--petrol); color: #fff; }
+    .cat { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px clamp(26px, 5vw, 80px); padding: clamp(40px, 6vw, 80px) 0; border-bottom: 1px solid var(--linie); }
+    .cat h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); position: sticky; top: 160px; align-self: start; } .cat h2 small { display: block; font: 400 1rem/1.5 var(--corp); letter-spacing: 0; color: var(--text-2); margin-top: 14px; }
+    .tr { background: var(--alb); border-radius: 20px; margin-bottom: 10px; overflow: hidden; transition: box-shadow .3s; } .tr[open] { box-shadow: 0 18px 50px rgba(10,42,47,.1); }
+    .tr summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto 30px; gap: 16px; align-items: center; padding: 20px 22px; } .tr summary::-webkit-details-marker { display: none; }
+    .tr summary b { font: 700 1.2rem/1.25 var(--titlu); } .tr summary .p { font: 800 1.25rem var(--titlu); letter-spacing: -.02em; white-space: nowrap; text-align: right; } .tr summary .p small { display: block; font: 400 .82rem var(--corp); color: var(--text-2); letter-spacing: 0; }
+    .tr summary::after { content: ""; width: 30px; height: 30px; border-radius: 50%; background: var(--menta) linear-gradient(var(--petrol), var(--petrol)) center / 12px 1.5px no-repeat; background-image: linear-gradient(var(--petrol), var(--petrol)), linear-gradient(var(--petrol), var(--petrol)); background-size: 12px 1.5px, 1.5px 12px; background-position: center; background-repeat: no-repeat; transition: transform .4s var(--ease), background-color .3s; } .tr[open] summary::after { transform: rotate(135deg); background-color: var(--coral); }
+    .tr .in { padding: 0 22px 22px; display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 10px 30px; align-items: end; } .tr .in p { grid-column: 1 / -1; color: var(--text-2); } .tr dt { font-size: .82rem; color: var(--text-2); } .tr dd { font-weight: 600; } .tr .in a { justify-self: end; }
+    .rate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 80px); align-items: center; }
+    .glis { margin-top: 30px; } .glis input[type=range] { width: 100%; height: 34px; accent-color: var(--coral); cursor: pointer; } .glis .v { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; } .glis .v b { font: 800 2rem var(--titlu); letter-spacing: -.03em; }
+    .rata { background: var(--petrol-2); border-radius: 34px; padding: clamp(26px, 4vw, 44px); } .rata .mare { font: 800 clamp(3rem, 6vw, 5rem)/1 var(--titlu); letter-spacing: -.045em; } .rata .mare small { font: 400 1.1rem var(--corp); letter-spacing: 0; color: #a9c3c0; margin-left: 8px; }
+    .bare { display: flex; align-items: end; gap: 5px; height: 110px; margin: 26px 0 14px; } .bare i { flex: 1; background: var(--coral); border-radius: 6px 6px 2px 2px; transform-origin: bottom; animation: creste .5s var(--arc) backwards; animation-delay: calc(var(--i) * 30ms); } @keyframes creste { from { transform: scaleY(0); } }
+    @media (max-width: 900px) { .cat, .rate { grid-template-columns: minmax(0, 1fr); } .cat h2 { position: static; } .tr .in { grid-template-columns: 1fr 1fr; } .tr .in a { grid-column: 1 / -1; justify-self: start; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Tratamente și prețuri</p><h1 data-sterge>Lista întreagă, <b>fără „de la”</b> ascunse.</h1><p class="lead" data-apar>Fiecare tratament are un interval de preț. Unde te afli în el depinde de dinte și de material, iar medicul îți spune exact după consultație.</p></div>
+    <nav class="sub" aria-label="Categorii"><div class="wrap" id="sub"></div></nav>
+    <div class="wrap" id="lista"></div>
+    <section class="inchis" id="rate"><div class="wrap rate">
+      <div><p class="eticheta">Plata în rate</p><h2 data-sterge>Împarte suma în <b>până la 12 luni</b>.</h2><p class="lead" style="margin-top:20px" data-apar>Fără dobândă și fără bancă, pentru tratamente de peste 2.000 de lei. Plătești prima rată la începutul tratamentului.</p>
+        <div class="glis"><p class="v"><label for="g-s" style="margin:0">Cât costă tratamentul</label><b id="v-s"></b></p><input type="range" id="g-s" min="2000" max="30000" step="500" value="9600"></div>
+        <div class="glis"><p class="v"><span class="lab" id="t-l" style="margin:0">În câte luni</span><b id="v-l"></b></p><div class="opt" id="luni" role="group" aria-labelledby="t-l"></div></div></div>
+      <div class="rata" aria-live="polite"><p style="color:#a9c3c0">Rata ta lunară</p><p class="mare"><span id="r-v"></span><small>lei pe lună</small></p><div class="bare" id="bare" aria-hidden="true"></div><p style="color:#a9c3c0" id="r-t"></p><p style="margin-top:24px"><a class="btn btn--alb" href="programare.html">Programează o consultație <i>→</i></a></p></div>
+    </div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), id = (c) => c.toLowerCase().normalize("NFD").replace(/[^a-z]+/g, "-");
+    const SUB = { "Implanturi": "Dinți ficși în locul celor pierduți. Lucrează Dr. Andreea Lazăr.", "Estetică": "Culoare, formă și proporții. Lucrează Dr. Mihai Bodea.", "Ortodonție": "Pentru adulți și copii de la 7 ani. Lucrează Dr. Ioana Crișan.", "De bază": "Ce are nevoie orice gură, măcar o dată pe an.", "Copii": "De la primul dinte. Prima vizită e doar de cunoștință." };
+    $("sub").innerHTML = Object.keys(Arcada.T).map((c) => `<a href="#${id(c)}">${c}</a>`).join("") + `<a href="#rate">Plata în rate</a>`;
+    $("lista").innerHTML = Object.entries(Arcada.T).map(([c, L]) => `<section class="cat" id="${id(c)}" style="padding-inline:0"><h2>${c}<small>${SUB[c]}</small></h2><div>${L.map((t) => { const m = Arcada.MEDICI.find((x) => x[5].includes(t[0])); return `<details class="tr" name="tr"><summary><b>${t[1]}</b><span class="p">${Arcada.interval(t[2], t[3])}<small>${t[4]}</small></span></summary><div class="in"><p>${t[7][0].toUpperCase() + t[7].slice(1)}.</p><div><dt>Vizite</dt><dd>${t[5] >= 10 ? "cam " + t[5] : t[5]}</dd></div><div><dt>Durează</dt><dd>${t[6]}</dd></div><div><dt>Medic</dt><dd>${m[1]}</dd></div><a class="btn" href="programare.html?t=${t[0]}&m=${m[0]}">Programează <i>→</i></a></div></details>`; }).join("")}</div></section>`).join("");
+    addEventListener("scroll", () => { let on = null; document.querySelectorAll(".cat, #rate").forEach((c) => { if (c.getBoundingClientRect().top < innerHeight * .45) on = c.id; }); document.querySelectorAll("#sub a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + on)); }, { passive: true });
+    let luni = 12;
+    function rata() { const s = +$("g-s").value, r = Math.round(s / luni); $("v-s").textContent = Arcada.lei(s); $("v-l").textContent = luni + " luni"; $("r-v").textContent = r.toLocaleString("ro-RO"); $("r-t").textContent = `${luni} rate egale. Plătești în total ${Arcada.lei(s)}, exact cât costă tratamentul.`;
+      $("luni").innerHTML = [3, 6, 9, 12].map((l) => `<button type="button" data-luni="${l}" aria-pressed="${l === luni}">${l} luni</button>`).join(""); $("bare").innerHTML = Array.from({ length: luni }, (_, i) => `<i style="--i:${i};height:${Math.min(100, 30 + r / 60)}%"></i>`).join(""); }
+    $("g-s").addEventListener("input", rata); $("luni").addEventListener("click", (e) => { const b = e.target.closest("[data-luni]"); if (!b) return; luni = +b.dataset.luni; rata(); document.querySelector(`[data-luni="${luni}"]`).focus(); }); rata();
+  })();
+  </script>
+</body>
+</html>

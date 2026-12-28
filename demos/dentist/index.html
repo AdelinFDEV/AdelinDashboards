@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Arcada · Clinică dentară în Oradea · Implanturi și estetică, cu prețuri afișate</title>
+  <meta name="description" content="Clinica dentară Arcada din Oradea: implanturi, fațete și ortodonție cu prețuri afișate. Calculează-ți tratamentul online și programează o consultație.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Urbanist:wght@200;300;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .hero { padding: clamp(30px, 5vw, 70px) 0 clamp(50px, 7vw, 100px); }
+    .hero__in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(26px, 5vw, 80px); align-items: center; }
+    .hero .lead { margin: 26px 0 32px; } .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .dovezi { display: flex; flex-wrap: wrap; gap: 16px 44px; margin-top: 46px; } .dovezi b { display: block; font: 800 2.2rem/1 var(--titlu); letter-spacing: -.04em; } .dovezi > div > span { font-size: .92rem; color: var(--text-2); }
+    /* panoul cu arcada: o pată de lumină urmărește cursorul */
+    .panou { position: relative; border-radius: 40px; background: var(--menta); padding: clamp(24px, 4vw, 50px) clamp(30px, 6vw, 80px); overflow: hidden; --lx: 50%; --ly: 40%; }
+    .panou::before { content: ""; position: absolute; inset: 0; background: radial-gradient(360px circle at var(--lx) var(--ly), rgba(255,255,255,.95), transparent 70%); transition: opacity .4s; }
+    .panou > * { position: relative; } .panou .arcada { max-width: 330px; margin: 0 auto; }
+    .nota { position: absolute; background: var(--alb); border-radius: 16px; padding: 12px 16px; box-shadow: 0 14px 40px rgba(10,42,47,.14); font-size: .92rem; line-height: 1.3; animation: pluteste 6s ease-in-out infinite; } .nota b { display: block; font: 800 1.3rem var(--titlu); letter-spacing: -.02em; }
+    .nota.a { left: 14px; top: 14px; } .nota.b { right: 14px; bottom: 62px; animation-delay: -3s; } @keyframes pluteste { 50% { transform: translateY(-10px); } }
+    .panou p.sub { text-align: center; margin-top: 14px; font-weight: 500; color: var(--petrol-2); }
+
+    .cum ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(34px, 5vw, 60px); counter-reset: n; }
+    .cum li { counter-increment: n; background: var(--alb); border-radius: var(--r); padding: 28px; transition: transform .4s var(--ease), box-shadow .4s; will-change: transform; } .cum li:hover { box-shadow: 0 24px 60px rgba(10,42,47,.12); }
+    .cum li::before { content: counter(n); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--coral); color: #fff; font: 800 1.2rem var(--titlu); margin-bottom: 40px; } .cum p { color: var(--text-2); margin-top: 8px; }
+
+    .trat__gr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: clamp(34px, 5vw, 60px); }
+    .trat__gr a { display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; padding: 24px; border-radius: var(--r); background: var(--petrol-2); text-decoration: none; transition: background .35s, color .35s, transform .4s var(--ease); will-change: transform; }
+    .trat__gr a:hover { background: var(--coral); color: #fff; } .trat__gr small { display: block; color: #a9c3c0; font-size: .9rem; margin-top: 6px; transition: color .35s; } .trat__gr a:hover small { color: #fff; } .trat__gr .p { font: 300 .95rem var(--corp); } .trat__gr .p b { display: block; font: 800 1.9rem/1.1 var(--titlu); letter-spacing: -.03em; }
+
+    /* un implant, pas cu pas: secțiunea se fixează și banda merge pe orizontală */
+    .pasi-i { height: 340vh; position: relative; padding: 0; --q: 0; } .pasi-i .lipit { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    .pasi-i .sus { display: flex; justify-content: space-between; align-items: end; gap: 20px 40px; flex-wrap: wrap; margin-bottom: clamp(24px, 4vh, 50px); }
+    .banda { display: flex; gap: 20px; padding: 0 var(--pad); transform: translate3d(calc(var(--q) * -1px), 0, 0); will-change: transform; }
+    .banda article { flex: 0 0 min(78vw, 560px); background: var(--alb); border-radius: 34px; padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .banda .foto { opacity: 1; transform: none; min-height: 260px; } .banda .nr { font: 200 5rem/.8 var(--titlu); letter-spacing: -.05em; color: var(--coral); } .banda h3 { font-size: 1.6rem; margin: 18px 0 10px; } .banda p { color: var(--text-2); }
+    .banda dl { margin-top: 20px; display: grid; gap: 6px; } .banda dl div { display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--linie); } .banda dt { color: var(--text-2); } .banda dd { font-weight: 600; }
+    .linie-p { height: 4px; border-radius: 2px; background: var(--linie); margin: clamp(22px, 4vh, 44px) var(--pad) 0; overflow: hidden; } .linie-p i { display: block; height: 100%; background: var(--coral); transform-origin: left; transform: scaleX(var(--f, 0)); }
+
+    /* înainte și după */
+    .ia__in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(26px, 5vw, 80px); align-items: center; }
+    .compar { position: relative; aspect-ratio: 4 / 3; border-radius: 34px; overflow: hidden; --x: 50%; background: var(--foto); user-select: none; }
+    .compar .st { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #47595b; } .compar .dupa { background: var(--menta-d); color: var(--petrol); clip-path: inset(0 0 0 var(--x)); }
+    .compar .st img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .compar .et { position: absolute; top: 16px; padding: 7px 12px; border-radius: 10px; background: rgba(10,42,47,.72); color: #fff; font-size: .84rem; font-weight: 600; z-index: 2; } .compar .et.i { left: 16px; } .compar .et.d { right: 16px; }
+    .compar .maner { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; background: #fff; transform: translateX(-50%); z-index: 2; pointer-events: none; } .compar .maner::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: #fff; color: var(--petrol); display: grid; place-items: center; font: 700 1.2rem var(--titlu); box-shadow: 0 8px 30px rgba(10,42,47,.3); letter-spacing: .1em; }
+    .compar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 3; } .compar:focus-within .maner::after { outline: 3px solid var(--coral); outline-offset: 3px; }
+    .cazuri { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+
+    .med { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: clamp(34px, 5vw, 60px); } .med a { display: block; text-decoration: none; will-change: transform; transition: transform .4s var(--ease); } .med .foto { aspect-ratio: 3 / 4; margin-bottom: 16px; } .med p { color: var(--text-2); font-size: .95rem; margin-top: 2px; }
+    .rec ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: clamp(34px, 5vw, 60px); } .rec li { background: var(--alb); border-radius: var(--r); padding: 28px; } .rec blockquote { margin: 0; font: 600 1.25rem/1.35 var(--titlu); letter-spacing: -.015em; } .rec li p { margin-top: 18px; color: var(--text-2); font-size: .92rem; } .rec .st5 { color: var(--coral); letter-spacing: .12em; margin-bottom: 14px; }
+    .doua { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .doua > div { border-radius: 34px; padding: clamp(28px, 4vw, 50px); } .doua h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); margin-bottom: 14px; } .doua .lead { margin-bottom: 26px; }
+    @media (max-width: 980px) { .hero__in, .ia__in, .doua { grid-template-columns: minmax(0, 1fr); } .cum ol, .rec ul { grid-template-columns: minmax(0, 1fr); } .trat__gr { grid-template-columns: 1fr 1fr; } .trat__gr a { min-height: 180px; } .med { grid-template-columns: 1fr 1fr; }
+      .pasi-i { height: auto; padding: clamp(64px, 9vw, 130px) 0; } .pasi-i .lipit { position: static; height: auto; } .banda { transform: none; flex-direction: column; } .banda article { flex: none; grid-template-columns: 1fr; } .linie-p { display: none; } .nota { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .pasi-i { height: auto; padding: 90px 0; } .pasi-i .lipit { position: static; height: auto; } .banda { transform: none; flex-wrap: wrap; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero"><div class="wrap hero__in">
+      <div><p class="eticheta">Clinică dentară · Oradea, din 2012</p>
+        <h1 data-sterge>Știi cât <b>costă</b> înainte să te așezi pe <b>scaun</b>.</h1>
+        <p class="lead" data-apar>Implanturi, fațete și aparate dentare, cu prețul afișat pentru fiecare pas. Răspunzi la trei întrebări și vezi planul, numărul de vizite și cât plătești.</p>
+        <div class="hero__cta" data-apar style="--k:1"><a class="btn" href="plan.html">Calculează-ți tratamentul <i>→</i></a><a class="btn btn--simplu" href="programare.html">Programează o consultație</a></div>
+        <div class="dovezi" data-apar style="--k:2"><div><b>4,9</b><span>din 1.860 de recenzii Google</span></div><div><b><span data-rola="3200">0</span>+</b><span>implanturi puse din 2012</span></div><div><b>10 ani</b><span>garanție la implant</span></div></div></div>
+      <div class="panou" id="panou"><div class="nota a"><b>32</b>de dinți. Care te supără?</div><div class="nota b"><b>3 vizite</b>pentru un implant</div><div id="arc"></div><p class="sub">Treci cu mouse-ul peste dinți</p></div>
+    </div></section>
+
+    <section class="cum" style="padding-top:0"><div class="wrap">
+      <p class="eticheta">Cum afli prețul</p><h2 data-sterge>Trei pași, <b>fără telefon</b>.</h2>
+      <ol><li data-apar data-inclina><h3>Spui ce te supără</h3><p>Alegi dintr-o listă scurtă: îți lipsește un dinte, vrei dinți mai albi, te doare ceva.</p></li><li data-apar data-inclina style="--k:1"><h3>Vezi planul și prețul</h3><p>Îți arătăm pașii, câte vizite sunt, cât durează și între ce sume se încadrează.</p></li><li data-apar data-inclina style="--k:2"><h3>Vii la consultație</h3><p>Medicul confirmă planul după radiografie. Dacă începi tratamentul, consultația e gratuită.</p></li></ol>
+      <p style="margin-top:34px" data-apar><a class="btn" href="plan.html">Deschide calculatorul <i>→</i></a></p>
+    </div></section>
+
+    <section class="inchis"><div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap"><div><p class="eticheta">Tratamente</p><h2 data-sterge>Fiecare cu <b>prețul lui</b>.</h2></div><a class="leg" href="tratamente.html" data-apar>Lista completă de prețuri</a></div>
+      <div class="trat__gr" id="trat"></div>
+    </div></section>
+
+    <section class="pasi-i menta" id="pasi-i"><div class="lipit">
+      <div class="wrap sus"><div><p class="eticheta">Un implant, pas cu pas</p><h2>Patru etape. Știi dinainte <b>fiecare sumă</b>.</h2></div><p class="lead">Derulează în jos: banda merge singură spre dreapta.</p></div>
+      <div class="banda" id="banda">
+        <article><div><p class="nr">01</p><h3>Consultație și tomografie</h3><p>Vedem cât os ai și unde stă nervul. Pleci cu planul scris și cu prețul final.</p><dl><div><dt>Durată</dt><dd>45 de minute</dd></div><div><dt>Preț</dt><dd>150 lei</dd></div></dl></div><figure class="foto"><img src="img/pas-1.jpg" alt="Medicul arată pacientului tomografia pe ecran" loading="lazy"></figure></article>
+        <article><div><p class="nr">02</p><h3>Punem implantul</h3><p>Cu anestezie locală, ca la o plombă. Majoritatea pacienților merg la serviciu a doua zi.</p><dl><div><dt>Durată</dt><dd>40 de minute</dd></div><div><dt>Preț</dt><dd>2.400–3.000 lei</dd></div></dl></div><figure class="foto"><img src="img/pas-2.jpg" alt="Un implant de titan ținut între degete, cu mănușă" loading="lazy"></figure></article>
+        <article><div><p class="nr">03</p><h3>Osul se prinde de implant</h3><p>Tu nu faci nimic. Dacă e un dinte din față, porți între timp unul provizoriu.</p><dl><div><dt>Durată</dt><dd>3–5 luni</dd></div><div><dt>Preț</dt><dd>inclus</dd></div></dl></div><figure class="foto"><img src="img/pas-3.jpg" alt="Pacientă zâmbind pe scaun, la control" loading="lazy"></figure></article>
+        <article><div><p class="nr">04</p><h3>Coroana definitivă</h3><p>Scanăm digital, fără amprentă cu pastă. Coroana de zirconiu vine în cinci zile.</p><dl><div><dt>Durată</dt><dd>două vizite scurte</dd></div><div><dt>Preț</dt><dd>1.800–2.400 lei</dd></div></dl></div><figure class="foto"><img src="img/pas-4.jpg" alt="Coroană de zirconiu pe un model de ghips" loading="lazy"></figure></article>
+      </div>
+      <div class="linie-p" aria-hidden="true"><i></i></div>
+    </div></section>
+
+    <section class="ia"><div class="wrap ia__in">
+      <div><p class="eticheta">Înainte și după</p><h2 data-sterge>Trage de <b>mâner</b>.</h2><p class="lead" style="margin-top:20px" data-apar>Fotografii făcute în cabinet, în aceeași lumină, cu acordul pacienților. Nu sunt retușate.</p>
+        <div class="cazuri opt" id="cazuri" role="group" aria-label="Alege cazul"></div><p style="margin-top:18px;color:var(--text-2)" id="caz-t" aria-live="polite"></p></div>
+      <div class="compar" id="compar"><div class="st inainte" id="c-i"></div><div class="st dupa" id="c-d"></div><span class="et i">Înainte</span><span class="et d">După</span><i class="maner"></i><input type="range" min="0" max="100" value="50" id="c-r" aria-label="Cât din fotografia de după se vede"></div>
+    </div></section>
+
+    <section style="padding-top:0"><div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap"><div><p class="eticheta">Echipa</p><h2 data-sterge>Patru medici, <b>patru specialități</b>.</h2></div><a class="leg" href="echipa.html" data-apar>Cunoaște echipa</a></div>
+      <div class="med" id="med"></div>
+    </div></section>
+
+    <section class="rec menta"><div class="wrap">
+      <p class="eticheta">Ce spun pacienții</p><h2 data-sterge>Nota <b>4,9</b> din 1.860 de recenzii.</h2>
+      <ul><li data-apar><p class="st5" aria-label="5 din 5">★★★★★</p><blockquote>„Am știut suma exactă înainte să încep. La final am plătit fix atât.”</blockquote><p>Marius T. · doi implanți</p></li><li data-apar style="--k:1"><p class="st5" aria-label="5 din 5">★★★★★</p><blockquote>„Mi-era frică de douăzeci de ani. Dr. Pavel mi-a explicat tot și n-am simțit nimic.”</blockquote><p>Elena C. · tratament de canal</p></li><li data-apar style="--k:2"><p class="st5" aria-label="5 din 5">★★★★★</p><blockquote>„Am văzut pe ecran cum o să arate dinții înainte să se atingă cineva de ei.”</blockquote><p>Ana R. · opt fațete</p></li></ul>
+    </div></section>
+
+    <section><div class="wrap doua">
+      <div class="inchis" data-apar><p class="eticheta">Urgențe</p><h2>Te doare <b>acum</b>?</h2><p class="lead">Păstrăm în fiecare zi două locuri pentru dureri. Suni până la ora 12:00 și te vedem în aceeași zi.</p><a class="btn btn--alb" href="tel:+40750210645">Sună: 0750 210 645 <i>→</i></a></div>
+      <div class="menta" data-apar style="--k:1"><p class="eticheta">Plata în rate</p><h2>Până la <b>12 rate</b>, fără dobândă.</h2><p class="lead">Pentru tratamente de peste 2.000 de lei. Fără bancă și fără dosar: semnezi un grafic simplu la recepție.</p><a class="btn" href="tratamente.html#rate">Calculează rata <i>→</i></a></div>
+    </div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i);
+    Arcada.arcada($("arc"));
+    const panou = $("panou"); panou.addEventListener("mousemove", (e) => { const r = panou.getBoundingClientRect(); panou.style.setProperty("--lx", e.clientX - r.left + "px"); panou.style.setProperty("--ly", e.clientY - r.top + "px"); });
+    $("trat").innerHTML = Object.entries(Arcada.T).map(([c, L], i) => `<a href="tratamente.html#${c.toLowerCase().normalize("NFD").replace(/[^a-z]+/g, "-")}" data-apar data-inclina style="--k:${i}"><div><h3>${c}</h3><small>${L.slice(0, 2).map((t) => t[1].toLowerCase()).join(", ")}</small></div><p class="p">de la<b>${Arcada.lei(Math.min(...L.map((t) => t[2])))}</b></p></a>`).join("");
+    $("med").innerHTML = Arcada.MEDICI.map((m, i) => `<a href="echipa.html#${m[0]}" data-inclina><figure class="foto" style="--k:${i}"><img src="img/${m[0]}.jpg" alt="${m[1]}" loading="lazy"></figure><h3>${m[1]}</h3><p>${m[2]}</p></a>`).join("");
+    /* banda cu etapele implantului */
+    const sec = $("pasi-i"), banda = $("banda");
+    function merge() { if (innerWidth <= 980 || Arcada.redus) return sec.style.setProperty("--q", 0); const r = sec.getBoundingClientRect(), f = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); sec.style.setProperty("--q", (f * Math.max(0, banda.scrollWidth - innerWidth)).toFixed(1)); sec.style.setProperty("--f", f.toFixed(3)); }
+    addEventListener("scroll", merge, { passive: true }); addEventListener("resize", merge); merge();
+    /* înainte și după */
+    const CAZ = [["Opt fațete", "fatete", "Dinți tociți și pătați, refăcuți cu opt fațete ceramice în trei vizite."], ["Un implant", "implant", "Un premolar lipsă de șase ani, înlocuit cu implant și coroană de zirconiu."], ["Alignere", "alignere", "Înghesuire în față, îndreptată în unsprezece luni cu alignere transparente."]];
+    let caz = 0; const cmp = $("compar"), rng = $("c-r");
+    const arataCaz = () => { $("cazuri").innerHTML = CAZ.map((c, i) => `<button type="button" data-caz="${i}" aria-pressed="${i === caz}">${c[0]}</button>`).join(""); $("caz-t").textContent = CAZ[caz][2]; $("c-i").innerHTML = `<img src="img/${CAZ[caz][1]}-inainte.jpg" alt="${CAZ[caz][0]}: zâmbetul înainte de tratament" draggable="false">`; $("c-d").innerHTML = `<img src="img/${CAZ[caz][1]}-dupa.jpg" alt="${CAZ[caz][0]}: zâmbetul după tratament" draggable="false">`; };
+    $("cazuri").addEventListener("click", (e) => { const b = e.target.closest("[data-caz]"); if (!b) return; caz = +b.dataset.caz; arataCaz(); document.querySelector(`[data-caz="${caz}"]`).focus(); });
+    rng.addEventListener("input", () => cmp.style.setProperty("--x", rng.value + "%")); arataCaz();
+    /* la prima vedere, mânerul face singur o mișcare, ca să se vadă că se trage */
+    if (!Arcada.redus) { let facut = false; addEventListener("scroll", () => { if (facut || cmp.getBoundingClientRect().top > innerHeight * .7) return; facut = true; const t0 = performance.now(); (function pas(t) { const k = Math.min(1, (t - t0) / 1600), v = 50 + Math.sin(k * Math.PI * 2) * 24; rng.value = v; cmp.style.setProperty("--x", v + "%"); k < 1 && requestAnimationFrame(pas); })(t0); }, { passive: true }); }
+  })();
+  </script>
+</body>
+</html>

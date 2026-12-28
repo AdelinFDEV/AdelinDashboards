@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Programare online · Arcada, clinică dentară în Oradea</title>
+  <meta name="description" content="Programează-te online la clinica dentară Arcada din Oradea: alegi tratamentul, medicul, ziua și ora liberă.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Urbanist:wght@200;300;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .prg { padding-bottom: clamp(64px, 9vw, 130px); }
+    .medopt { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; } .medopt button { display: grid; grid-template-columns: 54px 1fr; gap: 2px 14px; align-items: center; text-align: left; padding: 12px 16px 12px 12px; border-radius: 18px; background: var(--alb); box-shadow: inset 0 0 0 1.5px var(--linie); transition: background .25s, color .25s, box-shadow .25s, transform .3s var(--arc); }
+    .medopt .av { grid-row: 1 / 3; width: 54px; height: 54px; border-radius: 50%; background: var(--foto) center / cover; } .medopt b { font: 700 1.05rem/1.2 var(--titlu); align-self: end; } .medopt small { color: var(--text-2); font-size: .86rem; align-self: start; }
+    .medopt button:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--petrol); transform: translateY(-2px); } .medopt [aria-pressed=true] { background: var(--petrol); color: #fff; box-shadow: none; } .medopt [aria-pressed=true] small { color: #a9c3c0; } .medopt button:disabled { opacity: .45; cursor: not-allowed; }
+    .zl button { min-width: 74px; text-align: center; } .zl button small { text-transform: capitalize; } .or button { min-width: 82px; text-align: center; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Programare</p><h1 data-sterge>Alegi <b>medicul</b>, ziua și ora.</h1><p class="lead" data-apar>Vezi doar orele libere ale medicului ales. Confirmarea vine pe WhatsApp, iar cu o zi înainte îți amintim.</p></div>
+    <div class="wrap prg"><form class="cu-bon" id="form" novalidate>
+      <div class="pasi">
+        <div><i>1</i><div><h3 id="t1">Pentru ce vii</h3><div class="opt" id="trat" role="group" aria-labelledby="t1"></div></div></div>
+        <div><i>2</i><div><h3 id="t2">La ce medic <small id="med-n"></small></h3><div class="medopt" id="med" role="group" aria-labelledby="t2"></div></div></div>
+        <div><i>3</i><div><h3 id="t3">În ce zi</h3><div class="opt zl" id="zile" role="group" aria-labelledby="t3"></div></div></div>
+        <div><i>4</i><div><h3 id="t4">La ce oră <small>cele tăiate sunt ocupate</small></h3><div class="opt or" id="ore" role="group" aria-labelledby="t4"></div><p id="fara" style="color:var(--text-2)">Alege întâi ziua.</p></div></div>
+        <div><i>5</i><div><h3 id="t5">Ai mai fost la noi?</h3><div class="opt" id="pac" role="group" aria-labelledby="t5"></div></div></div>
+        <div><i>6</i><div><h3>Datele tale</h3><div class="camp"><label for="nume">Nume și prenume</label><input type="text" id="nume" autocomplete="name" maxlength="60"></div><div class="camp"><label for="tel">Telefon</label><input type="tel" id="tel" autocomplete="tel" maxlength="20" placeholder="07xx xxx xxx"></div><div class="camp"><label for="obs">Ceva ce ar trebui să știm? <span style="font-weight:400">o alergie, o sarcină, frică de ac</span></label><textarea id="obs" maxlength="300"></textarea></div></div></div>
+      </div>
+      <aside class="bon" aria-label="Rezumatul programării"><h3>Programarea ta</h3>
+        <dl><div><dt>Pentru</dt><dd id="b-t">–</dd></div><div><dt>Medic</dt><dd id="b-m">–</dd></div><div><dt>Ziua</dt><dd id="b-z">–</dd></div><div><dt>Ora</dt><dd id="b-o">–</dd></div><div><dt>Durează</dt><dd id="b-d">–</dd></div><div><dt>Preț</dt><dd id="b-p">–</dd></div></dl>
+        <button class="btn btn--alb" type="submit">Trimite programarea <i>→</i></button><p class="eroare" id="eroare" role="alert" hidden></p>
+        <small>Poți muta sau anula programarea cu cel puțin 24 de ore înainte, fără niciun cost.</small></aside>
+    </form></div>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), q = new URLSearchParams(location.search), cap = (s) => s[0].toUpperCase() + s.slice(1);
+    const TR = [["consult", "Consultație", "cu radiografie"], ["durere", "Mă doare ceva", "urgență"], ["igienizare", "Igienizare", "detartraj și periaj"], ["implant", "Implant", "sau dinți lipsă"], ["fatete", "Fațete sau albire", "estetică"], ["alignere", "Aparat dentar", "sau alignere"], ["copil", "Vizită pentru copil", "până la 12 ani"]];
+    /* ce medici pot face fiecare lucru și cât durează prima vizită */
+    const CINE = { consult: ["lazar", "bodea", "crisan", "pavel"], durere: ["pavel", "lazar"], igienizare: ["pavel"], implant: ["lazar"], fatete: ["bodea"], alignere: ["crisan"], copil: ["pavel", "crisan"] }, DUR = { consult: "30 de minute", durere: "30 de minute", igienizare: "50 de minute", implant: "45 de minute", fatete: "45 de minute", alignere: "o oră", copil: "30 de minute" }, PRET = { igienizare: "350–450 lei", copil: "100 lei" };
+    const dinQ = { implant: "implant", allon4: "implant", os: "implant", extractie: "durere", fatete: "fatete", albire: "fatete", "albire-acasa": "fatete", coroana: "fatete", metalic: "alignere", ceramic: "alignere", alignere: "alignere", consult: "consult", igienizare: "igienizare", plomba: "durere", canal: "durere", copil: "copil", sigilare: "copil", lapte: "copil" };
+    const zile = Demo.nextDays(12, [0]), ORE = ["08:30", "09:30", "10:30", "11:30", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"];
+    const S = { t: dinQ[q.get("t")] || null, m: Arcada.MEDICI.some((m) => m[0] === q.get("m")) ? q.get("m") : null, z: null, o: null, pac: null };
+    const medic = () => Arcada.MEDICI.find((m) => m[0] === S.m), lucreaza = (m, z) => m[4].includes(zile[z].date.getDay());
+    const oreZi = (z) => { const w = zile[z].date.getDay(), [a, b] = Arcada.PROGRAM[w]; return ORE.filter((o) => +o.slice(0, 2) >= a && +o.slice(0, 2) < b - 0); };
+    const ocupat = (z, o) => Arcada.zar(zile[z].day * 13 + +o.replace(":", "") + Arcada.MEDICI.findIndex((m) => m[0] === S.m) * 7) < .42;
+    const b = (k, v, t, on, dis) => `<button type="button" data-${k}="${v}" aria-pressed="${!!on}" ${dis ? "disabled" : ""}>${t}</button>`;
+    function arata() {
+      const pot = S.t ? CINE[S.t] : Arcada.MEDICI.map((m) => m[0]); if (S.m && !pot.includes(S.m)) S.m = null; if (!S.m && pot.length === 1) S.m = pot[0];
+      const m = medic(); if (S.z !== null && m && !lucreaza(m, S.z)) { S.z = null; S.o = null; } if (S.o && (S.z === null || !m || ocupat(S.z, S.o) || !oreZi(S.z).includes(S.o))) S.o = null;
+      $("trat").innerHTML = TR.map(([k, n, d]) => b("t", k, `${n}<small>${d}</small>`, S.t === k)).join("");
+      $("med-n").textContent = S.t && pot.length < 4 ? `pentru asta ${pot.length === 1 ? "lucrează un singur medic" : "lucrează " + pot.length + " medici"}` : "";
+      $("med").innerHTML = Arcada.MEDICI.map((x) => `<button type="button" data-m="${x[0]}" aria-pressed="${S.m === x[0]}" ${pot.includes(x[0]) ? "" : "disabled"}><span class="av" aria-hidden="true" style="background-image:url(img/${x[0]}.jpg);background-position:50% 18%;background-size:150%"></span><b>${x[1]}</b><small>${x[2]}</small></button>`).join("");
+      $("zile").innerHTML = zile.map((z, i) => b("z", i, `<b>${z.day}</b><small>${z.short}</small>`, S.z === i, m && !lucreaza(m, i))).join("");
+      $("fara").hidden = S.z !== null && !!m; $("fara").textContent = !m ? "Alege întâi medicul." : "Alege întâi ziua.";
+      $("ore").innerHTML = S.z !== null && m ? oreZi(S.z).map((o) => b("o", o, `<b>${o}</b>`, S.o === o, ocupat(S.z, o))).join("") : "";
+      $("pac").innerHTML = [["nou", "E prima dată"], ["vechi", "Da, sunt pacient"]].map(([k, n]) => b("pac", k, n, S.pac === k)).join("");
+      const t = TR.find((x) => x[0] === S.t);
+      $("b-t").textContent = t ? t[1] : "–"; $("b-m").textContent = m ? m[1] : "–"; $("b-z").textContent = S.z !== null ? cap(zile[S.z].long) : "–"; $("b-o").textContent = S.o || "–"; $("b-d").textContent = S.t ? DUR[S.t] : "–"; $("b-p").textContent = S.t ? PRET[S.t] || "150 lei, consultația" : "–"; $("eroare").hidden = true;
+    }
+    $("form").addEventListener("click", (e) => { const x = e.target.closest("button[data-t],button[data-m],button[data-z],button[data-o],button[data-pac]"); if (!x) return; const d = x.dataset, k = Object.keys(d)[0]; S[k] = k === "z" ? +d[k] : d[k]; if (k === "z" || k === "m") S.o = k === "z" ? null : S.o; arata(); document.querySelector(`[data-${k}="${d[k]}"]`)?.focus(); });
+    $("form").addEventListener("submit", (e) => {
+      e.preventDefault(); const nume = $("nume").value.trim(), tel = $("tel").value.trim();
+      const lipsa = !S.t ? ["Alege pentru ce vii.", "#trat button"] : !S.m ? ["Alege medicul.", "#med button:not(:disabled)"] : S.z === null ? ["Alege ziua.", "#zile button:not(:disabled)"] : !S.o ? ["Alege ora.", "#ore button:not(:disabled)"] : !nume ? ["Scrie numele tău.", "#nume"] : tel.replace(/\D/g, "").length < 10 ? ["Scrie un număr de telefon, ca să îți putem confirma programarea.", "#tel"] : null;
+      if (lipsa) { $("eroare").textContent = lipsa[0]; $("eroare").hidden = false; const el = document.querySelector(lipsa[1]); el.focus({ preventScroll: true }); return el.scrollIntoView({ behavior: Arcada.redus ? "auto" : "smooth", block: "center" }); }
+      Demo.openWa("Arcada", `Bună ziua! Aș vrea o programare la Arcada:\n\n• ${TR.find((x) => x[0] === S.t)[1]}\n• ${medic()[1]}\n• ${zile[S.z].long}, ora ${S.o}${S.pac ? "\n• " + (S.pac === "nou" ? "Vin pentru prima dată" : "Sunt deja pacient") : ""}\n\nNume: ${nume}\nTelefon: ${tel}${$("obs").value.trim() ? "\nDe știut: " + $("obs").value.trim() : ""}`);
+    });
+    arata();
+  })();
+  </script>
+</body>
+</html>

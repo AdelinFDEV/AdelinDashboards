@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Echipa · Arcada, clinică dentară în Oradea</title>
+  <meta name="description" content="Cei patru medici ai clinicii Arcada din Oradea, fiecare cu specialitatea lui: implantologie, estetică, ortodonție și stomatologie generală.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Urbanist:wght@200;300;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .medic { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(26px, 5vw, 80px); align-items: center; padding: clamp(40px, 6vw, 80px) 0; border-bottom: 1px solid var(--linie); } .medic:nth-of-type(even) .foto { order: 2; }
+    .medic .foto { aspect-ratio: 4 / 5; } .medic h2 { font-size: clamp(2.1rem, 4vw, 3.4rem); margin: 6px 0 16px; } .medic .sp { font-weight: 600; color: var(--coral-d); }
+    .fisa { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 40px; justify-content: start; margin: 26px 0; } .fisa dt { font-size: .84rem; color: var(--text-2); } .fisa dd { font: 700 1.25rem var(--titlu); }
+    .zile { display: flex; gap: 6px; margin-bottom: 26px; } .zile span { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font: 600 .86rem var(--corp); background: var(--alb); color: #9aa9a9; box-shadow: inset 0 0 0 1.5px var(--linie); } .zile span.da { background: var(--menta); color: var(--petrol); box-shadow: none; }
+    .teh { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: clamp(34px, 5vw, 60px); } .teh li { background: var(--petrol-2); border-radius: var(--r); padding: 26px; will-change: transform; transition: transform .4s var(--ease); } .teh b { display: block; font: 200 3.4rem/1 var(--titlu); letter-spacing: -.04em; color: var(--coral); margin-bottom: 26px; } .teh p { color: #a9c3c0; margin-top: 8px; }
+    @media (max-width: 900px) { .medic { grid-template-columns: minmax(0, 1fr); } .medic:nth-of-type(even) .foto { order: 0; } .teh { grid-template-columns: minmax(0, 1fr); } .fisa { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Echipa</p><h1 data-sterge>Fiecare face <b>un singur lucru</b>, în fiecare zi.</h1><p class="lead" data-apar>Nu avem medici care fac de toate. Implantul ți-l pune cine pune doar implanturi, iar aparatul dentar îl urmărește un ortodont.</p></div>
+    <div class="wrap" id="medici"></div>
+    <section class="inchis"><div class="wrap"><p class="eticheta">Aparatura</p><h2 data-sterge>Ce ne ajută să <b>nu ghicim</b>.</h2>
+      <ul class="teh"><li data-apar data-inclina><b>3D</b><h3>Tomograf în clinică</h3><p>Vedem osul și nervii în trei dimensiuni, în 20 de secunde. Nu te trimitem în alt loc pentru radiografii.</p></li><li data-apar data-inclina style="--k:1"><b>0</b><h3>Amprente cu pastă</h3><p>Scanăm dinții cu o cameră mică. Vezi modelul pe ecran și nu mai simți gustul de pastă.</p></li><li data-apar data-inclina style="--k:2"><b>×25</b><h3>Microscop</h3><p>Tratamentele de canal se fac la microscop, ca să găsim toate canalele din prima.</p></li></ul>
+      <p style="margin-top:34px;color:#a9c3c0" data-apar>Instrumentele se sterilizează în autoclav după fiecare pacient și vin la scaun în pungi sigilate, pe care le deschidem în fața ta.</p></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const DESPRE = { lazar: "A pus peste 3.200 de implanturi din 2012 încoace. Ține cursuri pentru medici tineri și e cea care îți spune, calm, exact ce urmează să simți.", bodea: "Lucrează doar estetică. Îți arată zâmbetul pe ecran înainte să atingă un dinte și nu face fațete dacă o albire ajunge.", crisan: "Ortodont pentru copii și adulți. Jumătate dintre pacienții ei au peste 30 de ani și poartă alignere pe care nu le observă nimeni.", pavel: "Medicul la care ajungi când te doare. Face tratamente de canal la microscop și are cea mai multă răbdare cu cei cărora le e frică." };
+    const Z = ["L", "Ma", "Mi", "J", "V", "S"];
+    document.getElementById("medici").innerHTML = Arcada.MEDICI.map((m) => `<section class="medic" id="${m[0]}" style="padding-inline:0"><figure class="foto"><img src="img/${m[0]}.jpg" alt="${m[1]}, în cabinet" loading="lazy"></figure><div><p class="sp">${m[2]}</p><h2>${m[1]}</h2><p class="lead">${DESPRE[m[0]]}</p>
+      <dl class="fisa"><div><dt>Experiență</dt><dd>${m[3]} ani</dd></div><div><dt>Vorbește</dt><dd>${m[6]}</dd></div></dl>
+      <p class="lab" style="font-size:.9rem;color:var(--text-2)">Zilele în care lucrează</p><div class="zile" role="img" aria-label="Lucrează: ${m[4].map((z) => Arcada.ZILE[z].toLowerCase()).join(", ")}">${Z.map((z, i) => `<span class="${m[4].includes(i + 1) ? "da" : ""}">${z}</span>`).join("")}</div>
+      <a class="btn" href="programare.html?m=${m[0]}">Programează-te la ${m[1].split(" ")[1]} <i>→</i></a></div></section>`).join("");
+  })();
+  </script>
+</body>
+</html>
