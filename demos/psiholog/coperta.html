@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Copertă · Cabinet de psihologie</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <style>
+    /* Coperta din portofoliu: se vede la 1280 px, micșorată. La hover, cardul derulează 560 px și lumina ferestrei trece peste perete. */
+    * { box-sizing: border-box; margin: 0; }
+    body { height: calc(100vh + 560px); background: #b4cddc; color: #2c0c16; font-family: "Newsreader", Georgia, serif; }
+    .c { position: fixed; inset: 0; overflow: hidden; }
+    img { position: absolute; left: 0; bottom: -68px; width: 100%; height: auto; filter: brightness(1.1) saturate(1.25); }
+    .sun { position: absolute; top: -10%; bottom: -10%; left: 0; width: 460px; transform: translateX(calc(-120px + var(--p, 0) * 760px)) skewX(-24deg);
+      background: linear-gradient(90deg, transparent, rgba(255,246,226,.5) 6% 44%, transparent 48% 54%, rgba(255,246,226,.5) 58% 94%, transparent); mix-blend-mode: soft-light; }
+    p { position: absolute; left: 0; right: 0; top: 46px; text-align: center; font-size: 232px; font-weight: 400; line-height: .8; letter-spacing: -.055em; white-space: nowrap; }
+    em { display: block; color: #8f1439; font-size: 224px; }
+  </style>
+</head>
+<body>
+  <div class="c">
+    <img src="img/doua-fotolii.jpg" width="1120" height="895" alt="Două fotolii vișinii față în față, în cabinet">
+    <i class="sun" aria-hidden="true"></i>
+    <p>Nu mai pot <em>singur.</em></p>
+  </div>
+  <script>
+    const c = document.querySelector(".c"), draw = () => c.style.setProperty("--p", Math.min(1, scrollY / 560));
+    addEventListener("scroll", draw, { passive: true }); draw();
+  </script>
+</body>
+</html>
