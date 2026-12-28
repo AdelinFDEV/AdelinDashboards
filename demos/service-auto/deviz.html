@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Deviz online · Cheia 13, service auto Oradea</title>
+  <meta name="description" content="Calculează devizul pentru mașina ta: schimb de ulei, frâne, distribuție, ambreiaj, climă, geometrie. Preț cu piese și manoperă.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .gr { margin-top: 22px; } .gr:first-child { margin-top: 0; } .gr > p { font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin-bottom: 8px; }
+    .luc { display: grid; gap: 6px; } .luc button { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; width: 100%; padding: 14px 16px; background: var(--alb); box-shadow: inset 0 0 0 1px var(--linie); border-radius: 3px; text-align: left; transition: background .18s, color .18s, transform .3s var(--ease); }
+    .luc button:hover { transform: translateX(5px); box-shadow: inset 0 0 0 2px var(--ink); } .luc i { width: 22px; height: 22px; box-shadow: inset 0 0 0 2px var(--ink); border-radius: 2px; position: relative; } .luc [aria-pressed=true] i { background: var(--port); box-shadow: none; } .luc [aria-pressed=true] i::after { content: ""; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+    .luc b { font-weight: 700; display: block; } .luc small { font: 400 .8rem/1.4 var(--mono); color: var(--ink-2); } .luc .p { font: 500 1rem var(--mono); white-space: nowrap; text-align: right; } .luc [aria-pressed=true] { background: var(--ink); color: var(--alb); box-shadow: none; } .luc [aria-pressed=true] small { color: #b7bdc6; }
+    .bon .r-gol { color: #aab3bf; padding: 10px 0; }
+    @media (max-width: 560px) { .luc button { grid-template-columns: 26px minmax(0, 1fr); } .luc .p { grid-column: 2; text-align: left; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="rub" data-n="01"><i></i>Deviz</p><h1>Prețul, <em>înainte</em> de programare.</h1><p class="lead" data-urca>Alege mașina și bifează ce are nevoie. Suma din dreapta include piesele și manopera.</p></div>
+    <section style="padding-top:0"><div class="wrap cu-bon">
+      <div class="pasi">
+        <div><i>01</i><div><h3 id="d1">Ce mașină ai</h3><div class="opt" id="o-clasa" role="group" aria-labelledby="d1"></div></div></div>
+        <div><i>02</i><div><h3 id="d2">Ce are nevoie<small>poți bifa mai multe</small></h3><div id="o-luc" role="group" aria-labelledby="d2"></div></div></div>
+      </div>
+      <aside class="bon" aria-live="polite"><h3>Devizul tău</h3><dl id="bon"></dl><p class="total"><span id="total">0</span><small>lei</small></p><p class="nota" id="gata"></p><a class="btn" id="mergi" href="programare.html">Programează cu acest deviz</a><p class="nota">Prețurile sunt pentru piese de calitate echivalentă cu originalul. Dacă vrei piese originale, îți spunem diferența la telefon.</p></aside>
+    </div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const C = Cheia, $ = (i) => document.getElementById(i), q = new URLSearchParams(location.search);
+    const S = { clasa: C.CLASE.some((c) => c[0] === q.get("c")) ? q.get("c") : "medie", luc: (q.get("l") || "").split(",").filter((i) => C.dupaId[i]) };
+    function deseneaza() {
+      const k = C.ci(S.clasa);
+      $("o-clasa").innerHTML = C.CLASE.map((c) => `<button type="button" data-c="${c[0]}" aria-pressed="${S.clasa === c[0]}">${c[1]}<small>${c[2]}</small></button>`).join("");
+      $("o-luc").innerHTML = [...new Set(C.LUCRARI.map((l) => l[5]))].map((g) => `<div class="gr"><p>${g}</p><div class="luc">${C.LUCRARI.filter((l) => l[5] === g).map((l) => `<button type="button" data-l="${l[0]}" aria-pressed="${S.luc.includes(l[0])}"><i aria-hidden="true"></i><span><b>${l[1]}</b><small>${l[4]} · ${C.ore(l[3])}</small></span><span class="p">${C.lei(l[2][k])}</span></button>`).join("")}</div></div>`).join("");
+      const D = C.deviz(S.clasa, S.luc);
+      $("bon").innerHTML = D.randuri.length ? D.randuri.map((r) => `<div><dt>${r.l[1]}</dt><dd>${r.gratis ? "inclusă" : C.lei(r.p)}</dd></div>`).join("") + `<div><dt>Timp de lucru</dt><dd>${C.ore(D.h)}</dd></div>` : `<p class="r-gol">Bifează cel puțin o lucrare și apare aici, cu preț.</p>`;
+      C.ruleaza($("total"), D.total);
+      $("gata").textContent = D.randuri.length ? D.gata + (D.schimb ? " Primești mașină la schimb, fără cost." : "") : "";
+      $("mergi").href = `programare.html?c=${S.clasa}${S.luc.length ? "&l=" + S.luc.join(",") : ""}`;
+    }
+    document.querySelector(".pasi").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; let s;
+      if (b.dataset.c) { S.clasa = b.dataset.c; s = `[data-c="${S.clasa}"]`; } else { const i = b.dataset.l; S.luc = S.luc.includes(i) ? S.luc.filter((x) => x !== i) : [...S.luc, i]; if (i === "discuri" && S.luc.includes("discuri")) S.luc = S.luc.filter((x) => x !== "placute"); if (i === "placute" && S.luc.includes("placute")) S.luc = S.luc.filter((x) => x !== "discuri"); s = `[data-l="${i}"]`; }
+      deseneaza(); document.querySelector(s).focus(); });
+    deseneaza();
+  })();
+  </script>
+</body>
+</html>

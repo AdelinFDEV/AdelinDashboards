@@ -1,0 +1,67 @@
+/* Cheia 13 · service auto, Oradea — stil comun (fișă de lucru de atelier) */
+:root {
+  --hartie: #e9e8e2; --alb: #f7f6f1; --ink: #14171c; --ink-2: #565c66; --port: #ff5a1f; --port-d: #b93a08; --otel: #232c37; --otel-2: #2f3a47; --linie: rgba(20,23,28,.18); --foto: #cbc9c1;
+  --titlu: "Archivo", system-ui, sans-serif; --corp: "Archivo", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.16,1,.3,1); --max: 1260px; --pad: clamp(18px, 4vw, 54px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--hartie); color: var(--ink); font: 400 17px/1.55 var(--corp); font-stretch: 100%; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; } ul, ol { list-style: none; }
+a { color: inherit; } button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--port); outline-offset: 3px; }
+h1, h2 { font: 800 clamp(2.3rem, 5.6vw, 5rem)/1.08 var(--titlu); font-stretch: 122%; letter-spacing: -.035em; text-wrap: balance; } h2 { font-size: clamp(1.8rem, 3.7vw, 3.2rem); line-height: 1.1; } h1 em, h2 em { font-style: normal; color: var(--port-d); }
+h3 { font: 700 1.25rem/1.2 var(--titlu); font-stretch: 112%; letter-spacing: -.015em; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); position: relative; }
+section { padding: clamp(56px, 8vw, 116px) 0; }
+/* eticheta de rubrică, ca pe o fișă de lucru: număr, linie, nume */
+.rub { display: flex; align-items: center; gap: 12px; font: 500 .8rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin-bottom: 22px; } .rub::before { content: attr(data-n); color: var(--port-d); font-weight: 600; } .rub::after { content: ""; height: 1px; flex: 0 0 60px; background: currentColor; order: -1; display: none; } .rub i { flex: 0 0 46px; height: 2px; background: var(--port); }
+.lead { font-size: 1.12rem; color: var(--ink-2); max-width: 52ch; }
+.otel { background: var(--otel); color: #eef0f2; } .otel .lead, .otel .rub { color: #aab3bf; } .otel .rub::before { color: var(--port); } .otel h2 em { color: var(--port); }
+.dungi { height: 14px; background: repeating-linear-gradient(-45deg, var(--ink) 0 14px, var(--port) 14px 28px); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* Buton: săgeata împinge textul */
+.btn { display: inline-flex; align-items: center; gap: 14px; padding: 16px 22px; background: var(--port); color: var(--ink); font: 700 1rem/1 var(--titlu); font-stretch: 112%; text-decoration: none; border-radius: 3px; position: relative; overflow: hidden; transition: background .2s, color .2s; }
+.btn::after { content: "→"; font-family: var(--mono); transition: transform .35s var(--ease); } .btn:hover { background: var(--ink); color: var(--alb); } .btn:hover::after { transform: translateX(6px); } .btn:active { transform: translateY(1px); }
+.btn--ink { background: var(--ink); color: var(--alb); } .btn--ink:hover { background: var(--port); color: var(--ink); } .btn--gol { background: none; box-shadow: inset 0 0 0 2px currentColor; color: inherit; } .btn--gol:hover { background: var(--alb); color: var(--ink); box-shadow: inset 0 0 0 2px var(--alb); }
+.leg { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--port); padding-bottom: 1px; } .leg:hover { background: var(--port); color: var(--ink); }
+
+/* Apariții: titlurile se șterg ca de un ștergător, de la stânga; restul urcă */
+h1, h2 { clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--ease); } h1.vazut, h2.vazut { clip-path: inset(0 -5% -10% 0); }
+[data-urca] { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .8s var(--ease); transition-delay: calc(var(--k, 0) * 70ms); } [data-urca].vazut { opacity: 1; transform: none; }
+.foto { position: relative; overflow: hidden; background: var(--foto); color: #4d4b45; border-radius: 3px; } .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .foto figcaption { position: absolute; left: 14px; bottom: 12px; right: 14px; font: 400 .78rem/1.4 var(--mono); }
+/* fișa: carton cu șuruburi în colțuri */
+.fisa { background: var(--alb); border-radius: 3px; padding: 26px; position: relative; box-shadow: inset 0 0 0 1px var(--linie); background-image: radial-gradient(circle at 12px 12px, var(--linie) 0 3px, transparent 3.5px), radial-gradient(circle at calc(100% - 12px) 12px, var(--linie) 0 3px, transparent 3.5px), radial-gradient(circle at 12px calc(100% - 12px), var(--linie) 0 3px, transparent 3.5px), radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), var(--linie) 0 3px, transparent 3.5px); }
+
+/* Antet */
+header { position: sticky; top: 0; z-index: 60; background: var(--hartie); border-bottom: 2px solid var(--ink); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 900 1.35rem/1 var(--titlu); font-stretch: 125%; letter-spacing: -.04em; text-decoration: none; white-space: nowrap; } .logo b { display: grid; place-items: center; width: 38px; height: 38px; background: var(--ink); color: var(--port); font: 600 1rem var(--mono); letter-spacing: 0; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); transition: transform .6s var(--ease); } .logo:hover b { transform: rotate(60deg); }
+.nav ul { display: flex; gap: 4px; } .nav ul a { display: block; padding: 8px 12px; text-decoration: none; font-weight: 600; white-space: nowrap; border-bottom: 3px solid transparent; } .nav ul a:hover { border-color: var(--linie); } .nav ul a[aria-current=page] { border-color: var(--port); }
+.nav .dr { display: flex; align-items: center; gap: 18px; } .nav .stare { font: 500 .8rem var(--mono); white-space: nowrap; } .nav .stare i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; margin-right: 7px; } .nav .stare i.x { background: var(--ink-2); }
+.nav .btn { padding: 12px 16px; } .burger { display: none; font-weight: 700; }
+footer { background: var(--ink); color: #eef0f2; } footer .wrap { padding-block: clamp(46px, 6vw, 80px) 28px; }
+.subsol { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px 44px; } .subsol h3 { font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--port); margin-bottom: 14px; } .subsol li { padding: 4px 0; } .subsol a { text-decoration: none; } .subsol a:hover { color: var(--port); } .subsol .azi { font-weight: 700; } .subsol .mare { font: 800 clamp(1.5rem, 2.6vw, 2.2rem)/1.05 var(--titlu); font-stretch: 122%; letter-spacing: -.03em; max-width: 15ch; }
+footer .jos { margin-top: 46px; padding-top: 18px; border-top: 1px solid rgba(238,240,242,.2); font: 400 .78rem var(--mono); color: #9aa3ae; }
+.cap { padding-block: clamp(36px, 6vw, 84px) clamp(22px, 4vw, 44px); } .cap .lead { margin-top: 22px; }
+
+/* Opțiuni, câmpuri și bon */
+.opt { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt button { padding: 13px 16px; background: var(--alb); box-shadow: inset 0 0 0 1px var(--linie); border-radius: 3px; font-weight: 600; text-align: left; line-height: 1.3; position: relative; transition: background .18s, color .18s, box-shadow .18s, transform .3s var(--ease); } .opt button small { display: block; font: 400 .8rem/1.4 var(--mono); color: var(--ink-2); margin-top: 2px; }
+.opt button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--ink); transform: translateY(-2px); } .opt [aria-pressed=true] { background: var(--ink); color: var(--alb); box-shadow: inset 0 -5px 0 var(--port); } .opt [aria-pressed=true] small { color: #b7bdc6; }
+.opt button:disabled { color: #9b9a94; cursor: not-allowed; background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(20,23,28,.07) 6px 7px); } .opt button:disabled b { text-decoration: line-through; font-weight: 600; }
+.otel .opt button { color: var(--ink); } .otel .opt [aria-pressed=true] { background: var(--port); color: var(--ink); box-shadow: none; } .otel .opt [aria-pressed=true] small { color: var(--ink); }
+label, .lab { display: block; font: 500 .8rem var(--mono); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; } .camp { margin-top: 18px; }
+input[type=text], input[type=tel], textarea { width: 100%; max-width: 440px; font: inherit; color: inherit; background: var(--alb); border: 0; border-bottom: 2px solid var(--ink); border-radius: 3px 3px 0 0; padding: 13px 14px; } textarea { max-width: 600px; min-height: 92px; resize: vertical; display: block; } input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--port); box-shadow: 0 3px 0 var(--port); }
+.eroare { color: #b3261e; font-weight: 700; margin-top: 14px; } .otel .eroare, .bon .eroare { color: #ffb4a3; }
+.pasi > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); padding: 28px 0; border-top: 1px solid var(--linie); } .pasi > div:first-child { border-top: 2px solid var(--ink); }
+.pasi > div > i { font: 600 1rem var(--mono); font-style: normal; color: var(--port-d); padding-top: 3px; } .pasi h3 { margin-bottom: 16px; } .pasi h3 small { font: 400 .82rem var(--mono); color: var(--ink-2); margin-left: 8px; }
+.cu-bon { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(310px, .7fr); gap: clamp(26px, 5vw, 70px); align-items: start; }
+.bon { position: sticky; top: 96px; background: var(--otel); color: #eef0f2; border-radius: 3px; padding: 26px 24px 24px; border-top: 8px solid var(--port); } .bon h3 { font: 500 .8rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #aab3bf; margin-bottom: 8px; }
+.bon dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed rgba(238,240,242,.25); } .bon dt { color: #aab3bf; } .bon dd { font: 500 .95rem var(--mono); text-align: right; } .bon .total { font: 800 3rem/1 var(--titlu); font-stretch: 118%; letter-spacing: -.03em; margin: 18px 0 2px; } .bon .total small { font: 500 .9rem var(--mono); letter-spacing: 0; margin-left: 6px; color: #aab3bf; }
+.bon .btn { width: 100%; justify-content: space-between; margin-top: 18px; } .bon .nota { margin-top: 12px; color: #aab3bf; font-size: .88rem; line-height: 1.5; }
+@media (max-width: 1080px) { .nav ul { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; background: var(--hartie); padding: 8px var(--pad) 18px; border-bottom: 2px solid var(--ink); } .nav ul.is-open { display: flex; } .nav ul a { padding: 14px 4px; font-size: 1.1rem; } .burger { display: block; } .nav .stare, .nav .dr .btn { display: none; } .subsol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .cu-bon { grid-template-columns: minmax(0, 1fr); } .bon { position: static; } .pasi > div { grid-template-columns: 44px minmax(0, 1fr); } }
+@media (max-width: 560px) { .subsol { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } html { scroll-behavior: auto; } [data-urca] { opacity: 1; transform: none; } h1, h2 { clip-path: none; } }

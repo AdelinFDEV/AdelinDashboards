@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Atelier, program și contact · Cheia 13, service auto Oradea</title>
+  <meta name="description" content="Echipa service-ului Cheia 13 din Oradea, adresa, programul, garanția și răspunsuri la întrebările frecvente.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .oameni { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .oameni .foto { aspect-ratio: 4 / 5; margin-bottom: 16px; } .oameni .r { font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--port-d); } .oameni h2 { font-size: 1.7rem; margin: 6px 0 8px; clip-path: none; } .oameni p { color: var(--ink-2); }
+    .ct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 70px); align-items: start; } .date div { display: grid; grid-template-columns: 120px 1fr; padding: 11px 0; border-top: 1px solid rgba(238,240,242,.2); } .date dt { font: 500 .78rem var(--mono); text-transform: uppercase; color: #aab3bf; padding-top: 3px; } .date dd { font-weight: 600; } .date .azi dd { color: var(--port); }
+    .harta { aspect-ratio: 5 / 4; border-radius: 3px; overflow: hidden; background: #d9d7cf; } .harta svg { width: 100%; height: 100%; display: block; }
+    .faq { max-width: 900px; margin-top: 28px; border-top: 2px solid var(--ink); } details { border-bottom: 1px solid var(--linie); } summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font: 700 1.2rem/1.25 var(--titlu); font-stretch: 110%; } summary::-webkit-details-marker { display: none; } summary::after { content: "+"; font: 500 1.4rem/1 var(--mono); color: var(--port-d); transition: transform .3s var(--ease); } details[open] summary::after { transform: rotate(45deg); } details p { padding: 0 0 22px; color: var(--ink-2); max-width: 66ch; }
+    .scrie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 70px); }
+    @media (max-width: 900px) { .oameni, .ct, .scrie { grid-template-columns: minmax(0, 1fr); } .oameni .foto { aspect-ratio: 4 / 3; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="rub" data-n="05"><i></i>Atelier și contact</p><h1>Știi cine <em>pune mâna</em> pe mașina ta.</h1></div>
+    <section style="padding-top:0"><div class="wrap oameni"><article data-urca style="--k:0"><figure class="foto"><figcaption>foto · Mihai Crișan, în atelier</figcaption></figure><p class="r">Șef de atelier</p><h2>Mihai Crișan</h2><p>22 de ani în meserie. El semnează fiecare deviz și el te sună dacă apare ceva.</p></article><article data-urca style="--k:1"><figure class="foto"><figcaption>foto · Darius Oprea, în atelier</figcaption></figure><p class="r">Mecanic</p><h2>Darius Oprea</h2><p>Motor, distribuție și ambreiaj. Lasă piesele vechi în portbagaj, etichetate.</p></article><article data-urca style="--k:2"><figure class="foto"><figcaption>foto · Raul Sabău, în atelier</figcaption></figure><p class="r">Electrician auto</p><h2>Raul Sabău</h2><p>Diagnoză, senzori, climă. Îți arată pe tabletă ce eroare a găsit.</p></article></div></section>
+    <section class="otel"><div class="wrap ct"><div><p class="rub" data-n="06"><i></i>Unde ne găsești</p><h2>Pe <em>Uzinelor</em>, lângă centură.</h2><dl class="date" id="date" style="margin-top:26px"></dl><p style="margin-top:26px"><a class="btn" href="programare.html">Programează</a></p></div>
+      <div class="harta" data-urca><svg viewBox="0 0 500 400" role="img" aria-label="Hartă simplificată: service-ul este pe strada Uzinelor, lângă șoseaua de centură" preserveAspectRatio="xMidYMid slice"><g stroke="#f7f6f1" fill="none"><path d="M-10 90 L 510 150" stroke-width="30"/><path d="M-10 90 L 510 150" stroke="#14171c" stroke-width="2" stroke-dasharray="14 12"/><path d="M130 100 L 170 410" stroke-width="14"/><path d="M340 130 L 310 410" stroke-width="12"/><path d="M-10 300 L 510 280" stroke-width="10"/></g><g font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="#565c66"><text x="360" y="118" transform="rotate(6.5 360 118)">ȘOSEAUA DE CENTURĂ</text><text x="178" y="380" transform="rotate(-84 178 380)">STR. UZINELOR</text></g><g transform="translate(160 240)"><path d="M0 -22 L19 -11 L19 11 L0 22 L-19 11 L-19 -11Z" fill="#ff5a1f"><animateTransform attributeName="transform" type="rotate" from="0" to="60" dur="3s" repeatCount="indefinite"/></path><text y="5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="14" fill="#14171c">13</text></g><g transform="translate(192 222)"><rect width="104" height="34" rx="2" fill="#14171c"/><text x="52" y="22" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="15" fill="#f7f6f1">CHEIA 13</text></g></svg></div></div></section>
+    <section><div class="wrap"><p class="rub" data-n="07"><i></i>Întrebări frecvente</p><h2>Ce ne întreabă <em>toată lumea</em>.</h2><div class="faq"><details name="q"><summary>Prețul din deviz e final?</summary><p>Da, pentru lucrarea aleasă. Dacă la demontare găsim altceva, îți trimitem poza și prețul și nu continuăm fără acordul tău.</p></details><details name="q"><summary>Pot veni cu piesele mele?</summary><p>Da. Atunci plătești doar manopera, iar garanția acoperă doar manopera.</p></details><details name="q"><summary>Ce garanție am?</summary><p>12 luni la piesele montate de noi și la manoperă, scrisă pe factură.</p></details><details name="q"><summary>Lucrați pe orice marcă?</summary><p>Pe majoritatea mărcilor europene și asiatice. Nu lucrăm pe mașini electrice și pe utilitare peste 3,5 tone.</p></details><details name="q"><summary>Cum plătesc?</summary><p>La ridicare, cu cardul sau numerar. Pentru firme facem factură pe loc.</p></details><details name="q"><summary>Ce se întâmplă dacă nu e gata la timp?</summary><p>Te sunăm înainte de ora promisă. Dacă întârzierea e din vina noastră, mașina la schimb este gratuită.</p></details></div></div></section>
+    <section id="scrie" style="padding-top:0"><div class="wrap scrie"><div><p class="rub" data-n="08"><i></i>Scrie-ne</p><h2>Altă <em>întrebare</em>?</h2><p class="lead" style="margin-top:18px">Răspundem pe WhatsApp în timpul programului. Dacă ești rămas în drum, sună.</p></div>
+      <form id="form" novalidate><div class="camp" style="margin-top:0"><label for="nume">Nume</label><input type="text" id="nume" autocomplete="name" maxlength="50"></div><div class="camp"><label for="tel">Telefon</label><input type="tel" id="tel" autocomplete="tel" maxlength="20"></div><div class="camp"><label for="msg">Mesajul tău</label><textarea id="msg" maxlength="400"></textarea></div><p style="margin-top:20px"><button class="btn" type="submit">Trimite mesajul</button></p><p class="eroare" id="eroare" role="alert" hidden></p></form></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), C = Cheia, azi = new Date().getDay();
+    $("date").innerHTML = `<div><dt>Adresă</dt><dd>Str. Uzinelor 13, Oradea</dd></div><div><dt>Telefon</dt><dd><a href="tel:+40750210645">0750 210 645</a></dd></div>` + [1, 2, 3, 4, 5, 6, 0].map((z) => `<div class="${z === azi ? "azi" : ""}"><dt>${C.ZILE[z]}</dt><dd>${C.PROGRAM[z] ? `${C.hh(C.PROGRAM[z][0])}–${C.hh(C.PROGRAM[z][1])}` : "închis"}${z === azi ? " · azi" : ""}</dd></div>`).join("") + `<div><dt>Parcare</dt><dd>10 locuri în curte</dd></div>`;
+    $("form").addEventListener("submit", (e) => { e.preventDefault(); const n = $("nume").value.trim(), t = $("tel").value.trim(), m = $("msg").value.trim(), l = !n ? ["Scrie numele tău.", "nume"] : t.replace(/\D/g, "").length < 10 ? ["Scrie un număr de telefon la care îți putem răspunde.", "tel"] : !m ? ["Scrie mesajul.", "msg"] : null;
+      if (l) { $("eroare").textContent = l[0]; $("eroare").hidden = false; return $(l[1]).focus(); } $("eroare").hidden = true; Demo.openWa("Cheia 13", `Bună ziua! Sunt ${n}.\n\n${m}\n\nTelefon: ${t}`); });
+  })();
+  </script>
+</body>
+</html>

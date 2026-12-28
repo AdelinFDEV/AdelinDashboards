@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Cheia 13 · Service auto în Oradea · Deviz înainte să lași cheia</title>
+  <meta name="description" content="Service auto în Oradea cu prețuri la vedere: alegi mașina și lucrarea și vezi devizul pe loc. Poze din atelier și nicio lucrare fără acordul tău.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .hero { padding: clamp(30px, 5vw, 70px) 0 clamp(46px, 6vw, 90px); } .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 70px); align-items: center; }
+    .hero h1 { font-size: clamp(2.6rem, 6.6vw, 6rem); } .hero .lead { margin: 26px 0 30px; } .hero .act { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ceas { position: relative; max-width: 480px; width: 100%; margin-inline: auto; } .ceas svg { width: 100%; display: block; overflow: visible; } .ceas .ac { transform-origin: 200px 200px; transform: rotate(var(--u, -120deg)); transition: transform 1.4s cubic-bezier(.3,1.5,.5,1); }
+    .ceas .afis { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); text-align: center; white-space: nowrap; } .ceas .afis b { display: block; font: 800 clamp(2.2rem, 5vw, 3.4rem)/1 var(--titlu); font-stretch: 118%; letter-spacing: -.03em; } .ceas .afis span { font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+    .trei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; } .trei a { text-decoration: none; display: block; transition: transform .4s var(--ease); } .trei a:hover { transform: translateY(-6px); } .trei .pr { font: 800 2.6rem/1 var(--titlu); font-stretch: 118%; letter-spacing: -.03em; margin: 18px 0 8px; } .trei .pr small { font: 500 .85rem var(--mono); letter-spacing: 0; color: var(--ink-2); } .trei p { color: var(--ink-2); font-size: .95rem; } .trei .cod { font: 500 .78rem var(--mono); color: var(--port-d); }
+    .cum { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 80px); align-items: start; } .cum ol li { display: grid; grid-template-columns: 74px minmax(0, 1fr); padding: 22px 0; border-top: 1px solid rgba(238,240,242,.22); } .cum ol li:first-child { border-top: 2px solid var(--port); } .cum li > span { font: 600 1rem var(--mono); color: var(--port); } .cum li p { color: #aab3bf; margin-top: 6px; }
+    .itp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 70px); align-items: start; } .itp .rez { min-height: 210px; } .itp .rez b.m { display: block; font: 800 clamp(2rem, 4vw, 3rem)/1.02 var(--titlu); font-stretch: 118%; letter-spacing: -.03em; margin: 10px 0 12px; } .itp .rez p { color: var(--ink-2); }
+    .rec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; } .rec blockquote { margin: 0; font-size: 1.08rem; line-height: 1.5; } .rec figcaption { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--linie); font: 400 .8rem var(--mono); color: var(--ink-2); } .rec figcaption b { display: block; color: var(--ink); font-weight: 600; }
+    .poze { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 30px; } .poze .foto { aspect-ratio: 16 / 10; } .poze .foto:last-child { aspect-ratio: auto; }
+    @media (max-width: 900px) { .hero .wrap, .cum, .itp { grid-template-columns: minmax(0, 1fr); } .trei, .rec, .poze { grid-template-columns: minmax(0, 1fr); } .poze .foto:last-child { aspect-ratio: 16 / 10; } .ceas { max-width: 360px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero"><div class="wrap">
+      <div><p class="rub" data-n="00"><i></i>Service auto · Oradea</p><h1>Știi cât costă <em>înainte</em> să lași cheia.</h1>
+        <p class="lead" data-urca>Alegi mașina și lucrarea și vezi prețul cu piese și manoperă, pe loc. Dacă la demontare găsim altceva, îți trimitem poză și nu facem nimic până nu spui tu.</p>
+        <p class="act" data-urca style="--k:1"><a class="btn" href="deviz.html">Fă-ți devizul</a><a class="btn btn--ink" href="martori.html">Mi s-a aprins un bec</a></p></div>
+      <div class="ceas" data-urca style="--k:2"><svg viewBox="0 0 400 330" aria-hidden="true"><g id="gradatii"></g><g class="ac"><path d="M200 200 L196 70 L200 52 L204 70Z" fill="#ff5a1f"/></g><circle cx="200" cy="200" r="16" fill="#14171c"/><circle cx="200" cy="200" r="5" fill="#e9e8e2"/></svg><p class="afis"><b>60 s</b><span>cât durează un deviz</span></p></div>
+    </div></section>
+    <div class="dungi" aria-hidden="true"></div>
+    <section><div class="wrap"><p class="rub" data-n="01"><i></i>Cele mai cerute</p><h2>Trei prețuri, ca să-ți <em>faci o idee</em>.</h2><p class="lead" style="margin-top:18px" data-urca>Pentru o mașină de clasă medie, cu piese și manoperă.</p><div class="trei" id="trei"></div><p style="margin-top:26px" data-urca><a class="leg" href="deviz.html">Vezi toate lucrările și prețul pentru mașina ta</a></p></div></section>
+    <section class="otel"><div class="wrap cum"><div><p class="rub" data-n="02"><i></i>Cum lucrăm</p><h2>Nicio lucrare <em>fără acordul</em> tău.</h2><p class="lead" style="margin-top:20px">Cei mai mulți oameni se tem de același lucru la service: că lasă mașina pentru una și plătesc pentru trei.</p></div>
+      <ol><li data-urca><span>01</span><div><h3>Vezi prețul înainte</h3><p>Devizul de pe site este prețul pe care îl plătești pentru lucrarea aleasă.</p></div></li><li data-urca><span>02</span><div><h3>Primești poze din atelier</h3><p>Dacă găsim altceva, îți trimitem pe WhatsApp poza piesei și prețul. Hotărăști tu.</p></div></li><li data-urca><span>03</span><div><h3>Piesele vechi sunt ale tale</h3><p>Le găsești în portbagaj, într-o cutie. Vezi cu ochii tăi ce s-a schimbat.</p></div></li><li data-urca><span>04</span><div><h3>Garanție 12 luni</h3><p>La piese și la manoperă, scrisă pe factură.</p></div></li></ol></div></section>
+    <section><div class="wrap itp"><div><p class="rub" data-n="03"><i></i>ITP</p><h2>Din cât în cât faci <em>ITP-ul</em>?</h2><p class="lead" style="margin-top:18px" data-urca>Depinde de vârsta mașinii. Alege-o pe a ta.</p><div class="opt" id="o-itp" role="group" aria-label="Vârsta mașinii" style="margin-top:22px"></div></div>
+      <div class="fisa rez" id="itp-rez" aria-live="polite"></div></div></section>
+    <section style="padding-top:0"><div class="wrap"><p class="rub" data-n="04"><i></i>Atelierul</p><h2>Patru elevatoare, <em>doi</em> mecanici, un electrician.</h2><div class="poze"><figure class="foto" data-urca><figcaption>foto · atelierul, cu o mașină pe elevator</figcaption></figure><figure class="foto" data-urca style="--k:1"><figcaption>foto · mecanic care arată clientului o piesă</figcaption></figure></div>
+      <div class="rec"><figure class="fisa" data-urca><blockquote>„Am făcut devizul pe site seara, dimineața am lăsat mașina. Am plătit exact suma de pe ecran.”</blockquote><figcaption><b>Sorin B.</b>Octavia, schimb de distribuție</figcaption></figure><figure class="fisa" data-urca style="--k:1"><blockquote>„Mi-au trimis poză cu discurile înainte să le schimbe. Prima dată când văd asta la un service.”</blockquote><figcaption><b>Andreea M.</b>Sandero, frâne</figcaption></figure><figure class="fisa" data-urca style="--k:2"><blockquote>„Mi s-a aprins becul de motor și am citit pe site că pot merge până la ei. Era o bobină, 40 de minute.”</blockquote><figcaption><b>Vlad T.</b>Golf, diagnoză</figcaption></figure></div></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const C = Cheia, $ = (i) => document.getElementById(i);
+    let g = ""; for (let i = 0; i <= 40; i++) { const a = (-120 + i * 6 - 90) * Math.PI / 180, m = i % 5 === 0, r1 = m ? 138 : 150, x = (r) => (200 + Math.cos(a) * r).toFixed(1), y = (r) => (200 + Math.sin(a) * r).toFixed(1); g += `<line x1="${x(r1)}" y1="${y(r1)}" x2="${x(164)}" y2="${y(164)}" stroke="${i >= 33 ? "#ff5a1f" : "#14171c"}" stroke-width="${m ? 5 : 2}"/>`; if (m) g += `<text x="${x(114)}" y="${(+y(114) + 7).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="19" fill="#14171c">${i / 5}</text>`; }
+    $("gradatii").innerHTML = g; const ac = document.querySelector(".ceas .ac"), pune = () => ac.style.setProperty("--u", (-120 + Math.min(1, .3 + scrollY / 700) * 240).toFixed(1) + "deg"); setTimeout(pune, 400); addEventListener("scroll", pune, { passive: true });
+    $("trei").innerHTML = ["ulei", "discuri", "distributie"].map((i, k) => { const l = C.dupaId[i]; return `<a class="fisa" href="deviz.html?l=${i}&c=medie" data-urca style="--k:${k}"><span class="cod">${C.ore(l[3])}</span><h3 style="margin-top:8px">${l[1]}</h3><p class="pr">${l[2][1].toLocaleString("ro-RO")}<small> lei</small></p><p>${l[4]}</p></a>`; }).join("");
+    const ITP = [["nou", "Sub 3 ani", "mașină nouă", "Primul ITP, la 3 ani", "O mașină nouă face primul ITP la trei ani de la prima înmatriculare."], ["mij", "Între 3 și 12 ani", "", "O dată la 2 ani", "Până la doisprezece ani de la prima înmatriculare, ITP-ul se face din doi în doi ani."], ["vechi", "Peste 12 ani", "", "În fiecare an", "După doisprezece ani, ITP-ul se face anual. O verificare înainte te scutește de drumul al doilea."]]; let itp = "mij";
+    function arataItp() { $("o-itp").innerHTML = ITP.map((x) => `<button type="button" data-v="${x[0]}" aria-pressed="${itp === x[0]}">${x[1]}${x[2] ? `<small>${x[2]}</small>` : ""}</button>`).join(""); const x = ITP.find((y) => y[0] === itp); $("itp-rez").innerHTML = `<span class="mono" style="font-size:.8rem;color:var(--port-d)">${x[1].toUpperCase()}</span><b class="m">${x[3]}</b><p>${x[4]}</p><p style="margin-top:18px"><a class="leg" href="programare.html?l=itp">Verificare înainte de ITP · 90 lei</a></p>`; }
+    $("o-itp").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; itp = b.dataset.v; arataItp(); document.querySelector(`#o-itp [data-v="${itp}"]`).focus(); }); arataItp();
+  })();
+  </script>
+</body>
+</html>
