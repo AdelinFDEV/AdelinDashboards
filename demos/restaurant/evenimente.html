@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Mese de grup și evenimente private · Ograda, Oradea</title>
+  <meta name="description" content="Evenimente private la bistroul Ograda din Oradea: trei spații de la 18 la 60 de locuri, pachete cu preț pe persoană și cerere de ofertă online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .spatii { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .spatii li { background: var(--alb); border: 1px solid var(--linie); border-radius: 22px 22px 22px 4px; overflow: hidden; } .spatii .ph { aspect-ratio: 4 / 3; } .spatii div { padding: 20px 22px 24px; }
+    .spatii p { color: var(--ink-2); margin-top: 6px; } .spatii dl { display: flex; gap: 26px; margin-top: 16px; } .spatii dt { font: 400 .76rem var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; } .spatii dd { font: 800 1.5rem var(--titlu); }
+    .pach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .pach button { text-align: left; padding: 22px; border-radius: 20px 20px 20px 4px; background: var(--pin-2); color: var(--hartie); box-shadow: inset 0 0 0 1.5px rgba(242,234,216,.2); transition: background .25s, color .25s; }
+    .pach button b { font: 800 1.5rem/1.1 var(--titlu); display: block; } .pach .pp { font: 500 1rem var(--mono); color: var(--mustar); display: block; margin: 6px 0 14px; } .pach li { padding: 5px 0 5px 20px; position: relative; font-size: .96rem; } .pach li::before { content: "+"; position: absolute; left: 0; color: var(--mustar); font-weight: 800; }
+    .pach [aria-pressed=true] { background: var(--hartie); color: var(--pin); box-shadow: none; } .pach [aria-pressed=true] .pp, .pach [aria-pressed=true] li::before { color: var(--rosie-d); }
+    .calc { display: flex; flex-wrap: wrap; gap: 20px 50px; align-items: center; margin-top: 30px; padding-top: 26px; border-top: 1px solid rgba(242,234,216,.2); }
+    .calc .pm button { background: var(--pin-2); color: var(--hartie); box-shadow: inset 0 0 0 1.5px rgba(242,234,216,.3); width: 44px; height: 44px; } .calc .pm output { font: 800 2rem var(--titlu); min-width: 70px; }
+    .calc .rez b { display: block; font: 800 clamp(2rem, 4vw, 3.2rem)/1 var(--titlu); color: var(--mustar); letter-spacing: -.03em; } .calc span { color: #b9c2b3; font: 400 .84rem var(--mono); }
+    .cer { max-width: 820px; }
+    @media (max-width: 900px) { .spatii, .pach { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Mese de grup și evenimente private</p><h1>Aduci oamenii. De restul ne ocupăm noi.</h1><p class="lead">Aniversări, botezuri, mese de firmă sau o seară cu prietenii. De la 12 la 60 de persoane, cu meniu stabilit dinainte și un singur om de legătură.</p></div>
+    <section style="padding-top:0"><div class="wrap">
+      <ul class="spatii">
+        <li data-reveal><figure class="ph"><img src="img/salon-cuptor.jpg" alt="Salonul cu cuptor, cu mese lungi aranjate" loading="lazy"></figure><div><h3>Salonul cu cuptor</h3><p>Mese lungi, lângă foc. Se poate închide doar pentru voi, de duminică până joi.</p><dl><div><dt>Locuri</dt><dd>40</dd></div><div><dt>Minim</dt><dd>20 pers.</dd></div></dl></div></li>
+        <li data-reveal><figure class="ph"><img src="img/pivnita.jpg" alt="Pivnița boltită, cu o singură masă mare" loading="lazy"></figure><div><h3>Pivnița</h3><p>O singură masă mare, sub boltă de cărămidă. Liniște, ușă separată, proiector.</p><dl><div><dt>Locuri</dt><dd>18</dd></div><div><dt>Minim</dt><dd>12 pers.</dd></div></dl></div></li>
+        <li data-reveal><figure class="ph"><img src="img/terasa.jpg" alt="Terasa acoperită seara, cu ghirlande de lumini" loading="lazy"></figure><div><h3>Terasa acoperită</h3><p>Încălzită iarna, deschisă vara. Loc pentru muzică live și pentru copii.</p><dl><div><dt>Locuri</dt><dd>60</dd></div><div><dt>Minim</dt><dd>30 pers.</dd></div></dl></div></li>
+      </ul>
+    </div></section>
+    <section class="intunecat"><div class="wrap">
+      <p class="eticheta">Pachete</p><h2 id="t-pach">Alege un pachet și vezi cât costă.</h2>
+      <div class="pach" id="pach" role="group" aria-labelledby="t-pach" style="margin-top:34px"></div>
+      <div class="calc"><div><span id="t-inv">Câți invitați</span><div class="pm" role="group" aria-labelledby="t-inv"><button type="button" data-inv="-5" aria-label="Cu cinci mai puțini">−</button><output id="inv">20</output><button type="button" data-inv="5" aria-label="Cu cinci mai mulți">+</button></div></div>
+        <div class="rez" aria-live="polite"><span>Cost estimat</span><b id="est"></b><span id="avans"></span></div>
+        <a class="btn" href="#cerere">Cere o ofertă</a></div>
+    </div></section>
+    <section id="cerere"><div class="wrap cer">
+      <p class="eticheta">Cerere de ofertă</p><h2>Spune-ne ce ai în minte.</h2>
+      <form class="pasi" id="form" novalidate style="margin-top:34px">
+        <div><i>1</i><div><h3 id="t1">Ce fel de eveniment</h3><div class="opt" id="fel" role="group" aria-labelledby="t1"></div></div></div>
+        <div><i>2</i><div><h3 id="t2">În ce lună</h3><div class="opt" id="luna" role="group" aria-labelledby="t2"></div><p class="lab" id="t2b" style="margin-top:16px">Ce zi preferi</p><div class="opt" id="zi" role="group" aria-labelledby="t2b"></div></div></div>
+        <div><i>3</i><div><h3 id="t3">În ce spațiu</h3><div class="opt" id="spatiu" role="group" aria-labelledby="t3"></div></div></div>
+        <div><i>4</i><div><h3>Datele tale</h3><div class="camp"><label for="nume">Nume</label><input type="text" id="nume" autocomplete="name" maxlength="50"></div><div class="camp"><label for="tel">Telefon</label><input type="tel" id="tel" autocomplete="tel" maxlength="20"></div><div class="camp"><label for="det">Detalii <span style="font-weight:400">tort, muzică, meniu de post, copii</span></label><textarea id="det" maxlength="400"></textarea></div>
+          <p style="margin-top:22px"><button class="btn" type="submit">Trimite cererea</button></p><p class="eroare" id="eroare" role="alert" hidden></p><p style="margin-top:12px;color:var(--ink-2)">Răspundem cu o ofertă scrisă în cel mult o zi lucrătoare.</p></div></div>
+      </form>
+    </div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i);
+    const PACH = [["Masă de familie", 119, ["gustări reci la mijlocul mesei", "un fel din cuptor, la alegere", "desert", "apă, cafea, limonadă"]], ["Aniversare", 149, ["tot ce are Masa de familie", "ciorbă sau supă", "vinul casei, două ore", "loc pentru tort, tăiat și servit"]], ["Seară de firmă", 179, ["tot ce are Aniversare", "platouri calde din cuptor", "bere artizanală și vin, trei ore", "proiector și microfon"]]];
+    const FEL = ["Aniversare", "Botez", "Masă de firmă", "Cununie civilă", "Altceva"], ZI = ["În timpul săptămânii", "Vineri seara", "Sâmbătă", "Duminică la prânz"], SP = ["Salonul cu cuptor", "Pivnița", "Terasa acoperită", "Nu știu încă"];
+    const LUNI = Array.from({ length: 6 }, (_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + i); const n = d.toLocaleDateString("ro-RO", { month: "long" }); return n[0].toUpperCase() + n.slice(1) + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : ""); });
+    const S = { p: 1, inv: 20, fel: null, luna: null, zi: null, sp: null };
+    const b = (k, v, t, on) => `<button type="button" data-${k}="${v}" aria-pressed="${!!on}">${t}</button>`;
+    function arata() {
+      $("pach").innerHTML = PACH.map(([n, p, L], i) => `<button type="button" data-p="${i}" aria-pressed="${S.p === i}"><b>${n}</b><span class="pp">${p} lei de persoană</span><ul>${L.map((x) => `<li>${x}</li>`).join("")}</ul></button>`).join("");
+      const t = PACH[S.p][1] * S.inv; $("inv").textContent = S.inv; $("est").textContent = t.toLocaleString("ro-RO") + " lei"; $("avans").textContent = `avans la rezervare: ${Math.round(t * .2).toLocaleString("ro-RO")} lei (20%)`;
+      $("fel").innerHTML = FEL.map((x) => b("fel", x, x, S.fel === x)).join(""); $("luna").innerHTML = LUNI.map((x) => b("luna", x, x, S.luna === x)).join(""); $("zi").innerHTML = ZI.map((x) => b("zi", x, x, S.zi === x)).join(""); $("spatiu").innerHTML = SP.map((x) => b("sp", x, x, S.sp === x)).join(""); $("eroare").hidden = true;
+    }
+    document.addEventListener("click", (e) => { const x = e.target.closest("button"); if (!x) return; const d = x.dataset, k = Object.keys(d)[0]; if (!k) return;
+      if (k === "inv") S.inv = Math.min(60, Math.max(12, S.inv + +d.inv)); else if (k === "p") S.p = +d.p; else if (k in S) S[k] = d[k]; else return;
+      arata(); document.querySelector(`[data-${k}="${d[k]}"]`)?.focus(); });
+    $("form").addEventListener("submit", (e) => {
+      e.preventDefault(); const nume = $("nume").value.trim(), tel = $("tel").value.trim();
+      const lipsa = !S.fel ? ["Alege ce fel de eveniment este.", "#fel button"] : !S.luna ? ["Alege luna în care ai vrea să fie.", "#luna button"] : !nume ? ["Scrie numele tău.", "#nume"] : tel.replace(/\D/g, "").length < 10 ? ["Scrie un număr de telefon la care te putem suna cu oferta.", "#tel"] : null;
+      if (lipsa) { $("eroare").textContent = lipsa[0]; $("eroare").hidden = false; return document.querySelector(lipsa[1]).focus(); }
+      Demo.openWa("Ograda", `Bună ziua! Aș vrea o ofertă pentru un eveniment la Ograda:\n\n• ${S.fel}, ${S.inv} persoane\n• Pachet: ${PACH[S.p][0]} (${PACH[S.p][1]} lei/pers.)\n• Când: ${S.luna}${S.zi ? ", " + S.zi.toLowerCase() : ""}\n• Spațiu: ${S.sp || "nu știu încă"}${$("det").value.trim() ? "\n• Detalii: " + $("det").value.trim() : ""}\n\nNume: ${nume}\nTelefon: ${tel}`);
+    });
+    arata();
+  })();
+  </script>
+</body>
+</html>

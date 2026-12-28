@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Carduri cadou · Ograda, Oradea</title>
+  <meta name="description" content="Card cadou pentru o masă la bistroul Ograda din Oradea: alegi suma, modelul și mesajul, iar cardul vine pe e-mail sau tipărit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .cad { padding: 0 0 clamp(56px, 8vw, 110px); }
+    .card { position: sticky; top: 100px; }
+    .card__f { aspect-ratio: 1.58; border-radius: 22px 22px 22px 4px; padding: clamp(20px, 2.6vw, 32px); display: flex; flex-direction: column; justify-content: space-between; background: var(--pin); color: var(--hartie); box-shadow: 0 30px 60px rgba(22,36,27,.3); transform: rotate(-2.5deg); transition: background .4s, color .4s, transform .5s var(--ease); overflow: hidden; position: relative; }
+    .card__f:hover { transform: rotate(0deg) scale(1.02); }
+    .card__f[data-stil="1"] { background: var(--rosie); } .card__f[data-stil="2"] { background: var(--mustar); color: var(--ink); } .card__f[data-stil="3"] { background: var(--alb); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink), 0 30px 60px rgba(22,36,27,.2); }
+    .card__f::after { content: ""; position: absolute; right: -18%; bottom: -46%; width: 62%; aspect-ratio: 1; border-radius: 50%; border: 2px solid currentColor; opacity: .25; box-shadow: 0 0 0 26px transparent, 0 0 0 28px currentColor; }
+    .card__f .sus { display: flex; justify-content: space-between; align-items: baseline; font: 800 1.5rem var(--titlu); letter-spacing: -.04em; } .card__f .sus small { font: 400 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .card__f .val { font: 800 clamp(3rem, 6vw, 4.6rem)/.9 var(--titlu); letter-spacing: -.04em; } .card__f .val small { font-size: .35em; letter-spacing: 0; }
+    .card__f .msg { font: 600 1.45rem/1.15 var(--creta); max-width: 78%; min-height: 2.3em; } .card__f .cine { font: 400 .8rem var(--mono); }
+    .card ul { margin-top: 44px; } .card li { padding: 10px 0; border-top: 1px solid var(--linie); display: flex; justify-content: space-between; gap: 16px; } .card li b { text-align: right; }
+    .card .btn { width: 100%; margin-top: 18px; }
+    .culori button { width: 62px; height: 46px; min-width: 0; padding: 0; } .culori [aria-pressed=true] { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: none; }
+    .numar { font: 400 .8rem var(--mono); color: var(--ink-2); margin-top: 6px; }
+    @media (max-width: 900px) { .card { position: static; order: -1; } .card__f { max-width: 460px; margin: 0 auto; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Carduri cadou</p><h1>Dăruiește o masă bună.</h1><p class="lead">Alegi suma, scrii un mesaj și îl trimitem pe e-mail sau ți-l tipărim. E valabil 12 luni, la orice preparat din meniu.</p></div>
+    <div class="wrap cad"><form class="cu-bilet" id="form" novalidate>
+      <div class="pasi">
+        <div><i>1</i><div><h3 id="t1">Ce sumă</h3><div class="opt" id="sume" role="group" aria-labelledby="t1"></div><div class="camp" id="alta-w" hidden><label for="alta">Altă sumă, în lei <span style="font-weight:400">între 50 și 2.000</span></label><input type="number" id="alta" min="50" max="2000" step="10" inputmode="numeric" style="max-width:180px"></div></div></div>
+        <div><i>2</i><div><h3 id="t2">Cum arată</h3><div class="opt culori" id="stiluri" role="group" aria-labelledby="t2"></div></div></div>
+        <div><i>3</i><div><h3>Pentru cine</h3><div class="camp"><label for="pentru">Numele celui care îl primește</label><input type="text" id="pentru" maxlength="30"></div><div class="camp"><label for="mesaj">Mesajul tău</label><textarea id="mesaj" maxlength="90" aria-describedby="nr"></textarea><p class="numar" id="nr">0 din 90 de caractere</p></div><div class="camp"><label for="dela">De la</label><input type="text" id="dela" maxlength="30"></div></div></div>
+        <div><i>4</i><div><h3 id="t4">Cum îl primești</h3><div class="opt" id="cum" role="group" aria-labelledby="t4"></div><div class="camp" id="mail-w"><label for="mail">E-mailul la care îl trimitem</label><input type="email" id="mail" autocomplete="email" maxlength="80"></div></div></div>
+      </div>
+      <aside class="card" aria-label="Cardul tău">
+        <div class="card__f" id="card" data-stil="0" aria-live="polite"><div class="sus"><span>Ograda</span><small>card cadou</small></div><p class="msg" id="k-msg"></p><div><p class="val" id="k-val"></p><p class="cine" id="k-cine"></p></div></div>
+        <ul><li><span>Valoare</span><b id="s-val"></b></li><li><span>Livrare</span><b id="s-cum"></b></li><li><span>De plată</span><b id="s-tot"></b></li></ul>
+        <button class="btn" type="submit">Comandă cardul</button>
+        <p class="eroare" id="eroare" role="alert" hidden></p>
+      </aside>
+    </form></div>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i);
+    const SUME = [100, 200, 300, 500], STIL = [["Verde pin", "#16241b"], ["Roșu", "#d9482b"], ["Muștar", "#e3ab33"], ["Hârtie", "#fbf7ec"]], CUM = [["mail", "Pe e-mail, pe loc", 0], ["tipar", "Tipărit, îl ridic din local", 0], ["curier", "Tipărit, prin curier", 19]];
+    const S = { suma: 200, stil: 0, cum: "mail" };
+    const val = () => S.suma === "alta" ? Math.min(2000, Math.max(0, Math.round(+$("alta").value || 0))) : S.suma;
+    function arata() {
+      $("sume").innerHTML = SUME.map((s) => `<button type="button" data-suma="${s}" aria-pressed="${S.suma === s}">${s} lei</button>`).join("") + `<button type="button" data-suma="alta" aria-pressed="${S.suma === "alta"}">Altă sumă</button>`;
+      $("alta-w").hidden = S.suma !== "alta";
+      $("stiluri").innerHTML = STIL.map(([n, c], i) => `<button type="button" data-stil="${i}" aria-pressed="${S.stil === i}" aria-label="${n}" title="${n}" style="background:${c}"></button>`).join("");
+      $("cum").innerHTML = CUM.map(([k, n, p]) => `<button type="button" data-cum="${k}" aria-pressed="${S.cum === k}">${n}<small>${p ? "+" + p + " lei" : "gratuit"}</small></button>`).join("");
+      $("mail-w").hidden = S.cum !== "mail"; scrie();
+    }
+    function scrie() {
+      const v = val(), c = CUM.find((x) => x[0] === S.cum);
+      $("card").dataset.stil = S.stil; $("k-val").innerHTML = `${v || "…"} <small>lei</small>`; $("k-msg").textContent = $("mesaj").value.trim() || "Poftă bună!";
+      $("k-cine").textContent = `pentru ${$("pentru").value.trim() || "…"} · de la ${$("dela").value.trim() || "…"}`;
+      $("s-val").textContent = v + " lei"; $("s-cum").textContent = c[2] ? c[2] + " lei" : "gratuită"; $("s-tot").textContent = v + c[2] + " lei"; $("nr").textContent = `${$("mesaj").value.length} din 90 de caractere`; $("eroare").hidden = true;
+    }
+    $("form").addEventListener("click", (e) => { const b = e.target.closest("button[data-suma],button[data-stil],button[data-cum]"); if (!b) return; const d = b.dataset, k = Object.keys(d)[0];
+      if (k === "suma") S.suma = d.suma === "alta" ? "alta" : +d.suma; else if (k === "stil") S.stil = +d.stil; else S.cum = d.cum;
+      arata(); (k === "suma" && S.suma === "alta" ? $("alta") : document.querySelector(`[data-${k}="${d[k]}"]`)).focus(); });
+    $("form").addEventListener("input", scrie);
+    $("form").addEventListener("submit", (e) => {
+      e.preventDefault(); const v = val(), c = CUM.find((x) => x[0] === S.cum), pentru = $("pentru").value.trim(), dela = $("dela").value.trim(), mail = $("mail").value.trim();
+      const lipsa = v < 50 ? ["Scrie o sumă între 50 și 2.000 de lei.", "#alta"] : !pentru ? ["Scrie numele celui care primește cardul.", "#pentru"] : !dela ? ["Scrie de la cine este cardul.", "#dela"] : S.cum === "mail" && !/^\S+@\S+\.\S+$/.test(mail) ? ["Scrie o adresă de e-mail validă, de exemplu nume@exemplu.ro.", "#mail"] : null;
+      if (lipsa) { $("eroare").textContent = lipsa[0]; $("eroare").hidden = false; return document.querySelector(lipsa[1]).focus(); }
+      Demo.openWa("Ograda", `Bună ziua! Aș vrea un card cadou Ograda:\n\n• Valoare: ${v} lei\n• Model: ${STIL[S.stil][0]}\n• Pentru: ${pentru}\n• De la: ${dela}\n• Mesaj: ${$("mesaj").value.trim() || "Poftă bună!"}\n• Livrare: ${c[1]}${S.cum === "mail" ? " (" + mail + ")" : ""}\n\nDe plată: ${v + c[2]} lei`);
+    });
+    arata();
+  })();
+  </script>
+</body>
+</html>

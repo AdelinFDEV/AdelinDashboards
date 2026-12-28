@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Meniu și prețuri · Ograda, bistro cu cuptor pe lemne în Oradea</title>
+  <meta name="description" content="Meniurile bistroului Ograda din Oradea: toată ziua, brunch, meniul zilei, băuturi și meniu pentru copii, cu prețuri și gramaje.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .file { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-top: 30px; border-bottom: 2px solid var(--ink); }
+    .file button { padding: 13px 20px; border-radius: 14px 14px 0 0; font-weight: 700; white-space: nowrap; color: var(--ink-2); } .file button small { font: 400 .76rem var(--mono); display: block; }
+    .file button:hover { background: var(--alb); color: var(--ink); } .file [aria-selected=true] { background: var(--ink); color: var(--hartie); }
+    .unelte { position: sticky; top: 74px; z-index: 20; background: var(--hartie); border-bottom: 1px solid var(--linie); padding: 12px 0; }
+    .unelte .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between; }
+    .sari, .filtre { display: flex; flex-wrap: wrap; gap: 6px; } .sari a { padding: 8px 14px; border-radius: 999px; text-decoration: none; font-weight: 600; } .sari a:hover { background: var(--alb); } .sari a.on { background: var(--pin); color: var(--hartie); }
+    .filtre button { display: flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--linie); font-size: .95rem; font-weight: 500; } .filtre button:hover { box-shadow: inset 0 0 0 1.5px var(--ink); } .filtre [aria-pressed=true] { background: var(--ink); color: var(--hartie); box-shadow: none; font-weight: 700; }
+    .semn { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: 500 .68rem var(--mono); font-style: normal; color: #fff; flex: none; } .semn.v { background: #3f7a35; } .semn.p { background: #7a5a3a; } .semn.g { background: #a8781a; } .semn.i { background: var(--rosie-d); }
+    .carte { padding: 10px 0 clamp(56px, 8vw, 100px); }
+    .cat { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px clamp(26px, 5vw, 80px); padding: clamp(30px, 4vw, 54px) 0; border-top: 2px solid var(--ink); }
+    .cat:first-of-type { border-top: 0; } .cat h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); position: sticky; top: 150px; align-self: start; } .cat h2 small { display: block; font: 400 .84rem/1.4 var(--mono); letter-spacing: 0; color: var(--ink-2); margin-top: 10px; font-variation-settings: normal; }
+    .fel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 15px 0; border-bottom: 1px solid var(--linie); }
+    .fel .n { display: flex; align-items: baseline; gap: 10px; font-weight: 700; font-size: 1.1rem; } .fel .n::after { content: ""; flex: 1; order: 1; border-bottom: 2px dotted var(--linie); min-width: 20px; transform: translateY(-4px); }
+    .fel .n span { display: inline-flex; gap: 4px; order: 2; align-self: center; }
+    .fel .pr { font: 500 1.1rem var(--mono); white-space: nowrap; } .fel .d { grid-column: 1 / -1; color: var(--ink-2); font-size: .96rem; max-width: 62ch; } .fel .d i { font: 400 .82rem var(--mono); font-style: normal; }
+    .fel.casa .n b::after { content: "al casei"; font: 600 1.25rem var(--creta); color: var(--rosie); margin-left: 10px; display: inline-block; transform: rotate(-4deg); }
+    .intro { padding: 26px 0 0; display: flex; gap: 14px 30px; flex-wrap: wrap; align-items: baseline; } .intro b { font: 800 1.5rem var(--titlu); }
+    .gol { padding: 26px 0; color: var(--ink-2); } .nota { margin-top: 40px; font: 400 .86rem/1.6 var(--mono); color: var(--ink-2); max-width: 70ch; }
+    @media (max-width: 900px) { .cat { grid-template-columns: minmax(0, 1fr); } .cat h2 { position: static; } .sari { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scrollbar-width: none; } .sari a { white-space: nowrap; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap" style="padding-bottom:0"><p class="eticheta">Meniu · valabil iarna aceasta</p><h1>Tot ce gătim, cu preț și gramaj.</h1><p class="lead">Cinci meniuri, după momentul zilei. Poți arăta doar ce e de post, fără carne, fără gluten sau iute.</p>
+      <div class="file" role="tablist" aria-label="Meniuri" id="file"></div></div>
+    <div class="unelte"><div class="wrap"><nav class="sari" id="sari" aria-label="Categorii"></nav><div class="filtre" id="filtre" role="group" aria-label="Arată doar"></div></div></div>
+    <div class="wrap carte" id="carte" role="tabpanel"></div>
+    <section class="intunecat" style="text-align:center"><div class="wrap"><h2 style="max-width:18ch;margin:0 auto 26px">Ți s-a făcut foame?</h2><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn" href="rezervare.html">Rezervă o masă</a><a class="btn btn--gol" href="comanda.html">Comandă acasă</a></div></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    /* [nume, descriere, preț, gramaj, semne: v fără carne · p de post · g fără gluten · i iute · c al casei] */
+    const M = {
+      zi: ["Toată ziua", "11:00–23:00", "Bucătăria gătește la comandă. Felurile din cuptor durează 15–25 de minute.", {
+        "Gustări": ["ca să începi", [["Zacuscă de vinete coaptă în cuptor", "cu pâine caldă de casă", 24, "200 g", "vp"], ["Platoul Ogrăzii", "brânzeturi din Bihor, slănină afumată, ceapă roșie, măsline", 58, "450 g", "c"], ["Plăcintă cu brânză și mărar", "foaie întinsă de mână, coaptă pe vatră", 26, "250 g", "v"], ["Fasole bătută", "cu ceapă caramelizată și boia", 22, "220 g", "vpg"], ["Ardei copți cu usturoi", "în ulei presat la rece", 19, "180 g", "vpg"]]],
+        "Ciorbe și supe": ["cu smântână și ardei iute, la cerere", [["Ciorbă de văcuță", "cu legume și leuștean", 26, "400 ml", "g"], ["Supă de găină cu tăiței de casă", "găină de țară, fiartă trei ore", 22, "400 ml", ""], ["Ciorbă de fasole în pâine", "cu afumătură, servită în pâine coaptă la noi", 28, "450 ml", "c"], ["Supă cremă de dovleac copt", "cu semințe prăjite", 21, "350 ml", "vpg"]]],
+        "Din cuptor": ["felurile care stau cel mai mult pe foc", [["Ciolan de porc la cuptor, șase ore", "cu varză călită și hrean proaspăt", 62, "650 g", "gc"], ["Pui de țară la cuptor", "cu cartofi noi și usturoi", 48, "500 g", "g"], ["Pastramă de berbecuț", "cu mămăliguță și murături", 59, "450 g", "g"], ["Păstrăv la cuptor", "cu lămâie, cimbru și legume", 52, "400 g", "g"], ["Vinete umplute cu legume și nuci", "gratinate pe vatră", 38, "380 g", "vpg"], ["Cârnați de casă cu fasole iahnie", "cârnați afumați, ușor iuți", 44, "420 g", "i"]]],
+        "Lipii": ["coapte la comandă, în patru minute", [["Lipie cu smântână, slănină și ceapă", "rețeta cu care am deschis", 34, "380 g", "c"], ["Lipie cu ciuperci de pădure", "și cașcaval afumat", 36, "380 g", "v"], ["Lipie cu roșii, usturoi și busuioc", "simplă, cu ulei bun", 29, "340 g", "vp"], ["Lipie iute cu cârnat uscat", "și ardei iute murat", 37, "380 g", "i"]]],
+        "Garnituri": ["lângă orice", [["Mămăliguță cu brânză și smântână", "", 18, "300 g", "vg"], ["Cartofi la cuptor cu rozmarin", "", 16, "250 g", "vpg"], ["Murături asortate de casă", "", 12, "200 g", "vpg"], ["Salată de roșii cu ceapă", "", 15, "250 g", "vpg"]]],
+        "Desert": ["păstrează loc", [["Papanași cu smântână și dulceață de afine", "doi papanași, făcuți când îi comanzi", 28, "2 buc.", "vc"], ["Plăcintă caldă cu mere și scorțișoară", "", 22, "220 g", "vp"], ["Clătite cu gem de prune", "", 20, "3 buc.", "v"], ["Lapte de pasăre", "", 21, "200 g", "vg"]]] }],
+      brunch: ["Brunch", "sâmbătă și duminică · 11:00–14:00", "Doar în weekend. Cafeaua de filtru se reumple gratuit până la ora 14.", {
+        "Cu ou": ["din ouă de țară", [["Ouă ochiuri în tigaie de fontă", "cu slănină afumată și pâine pe vatră", 27, "300 g", ""], ["Omletă cu brânză de burduf", "și ceapă verde", 25, "250 g", "vg"], ["Pâine pe vatră cu zacuscă și ou moale", "", 23, "260 g", "v"], ["Platou de brunch pentru doi", "ouă, brânzeturi, zacuscă, slănină, plăcintă, roșii", 69, "900 g", "c"]]],
+        "Dulci": ["calde, din cuptor", [["Clătite cu brânză dulce la cuptor", "cu smântână și stafide", 24, "280 g", "v"], ["Plăcintă cu urdă și mărar", "", 24, "250 g", "v"], ["Mămăligă cu lapte, ca la bunica", "", 16, "350 g", "vg"]]] }],
+      pranz: ["Meniul zilei", "luni–vineri · 11:00–16:00", "Ciorbă și fel principal la 39 de lei. Servit în cel mult 15 minute.", {
+        "Luni": ["39 lei", [["Ciorbă de văcuță", "", 39, "400 ml", "g"], ["Tocăniță de pui cu mămăliguță", "", 0, "350 g", "g"]]], "Marți": ["39 lei", [["Supă de găină cu tăiței de casă", "", 39, "400 ml", ""], ["Varză călită cu cârnați de casă", "", 0, "380 g", "g"]]], "Miercuri": ["39 lei", [["Ciorbă de fasole cu afumătură", "", 39, "400 ml", "g"], ["Pilaf cu ciuperci și pui la cuptor", "", 0, "350 g", "g"]]], "Joi": ["39 lei", [["Supă cremă de dovleac copt", "", 39, "350 ml", "vpg"], ["Tochitură bihoreană cu ou", "", 0, "380 g", "g"]]], "Vineri": ["39 lei", [["Ciorbă de pește", "", 39, "400 ml", "g"], ["Păstrăv la cuptor cu cartofi", "", 0, "350 g", "g"]]] }],
+      bauturi: ["Băuturi și vinuri", "toată ziua", "Vinurile vin de la trei crame mici din Bihor și Sălaj. Întreabă ce se potrivește cu ce ai comandat.", {
+        "Fără alcool": ["reci și calde", [["Limonadă cu mentă", "", 16, "400 ml", "vpg"], ["Socată de casă", "", 14, "300 ml", "vpg"], ["Sirop de zmeură cu apă minerală", "", 13, "300 ml", "vpg"], ["Cafea", "", 10, "40 ml", "vpg"], ["Ceai de plante din Apuseni", "", 12, "350 ml", "vpg"]]],
+        "Vin": ["la pahar sau la sticlă", [["Vinul casei, alb sau roșu", "cramă mică din Diosig", 17, "150 ml", "vpg"], ["Fetească Albă, sec", "Diosig · sticlă", 89, "750 ml", "vpg"], ["Fetească Neagră, sec", "Sălaj · sticlă", 112, "750 ml", "vpg"], ["Rosé de Burgund Mare", "Diosig · sticlă", 94, "750 ml", "vpg"]]],
+        "Bere și tării": ["de aproape", [["Bere artizanală din Bihor", "blondă sau nefiltrată", 19, "330 ml", "vp"], ["Pălincă de prune", "", 16, "50 ml", "vpg"], ["Afinată de casă", "", 15, "50 ml", "vpg"]]] }],
+      copii: ["Pentru copii", "până la 10 ani", "Porții mici, fără condimente iuți. Scaune înalte și creioane colorate la fiecare masă.", {
+        "Porții mici": ["gătite fără sare multă", [["Supiță de găină cu tăiței", "", 14, "250 ml", ""], ["Șnițel de pui cu piure", "", 26, "250 g", ""], ["Lipie mică cu cașcaval", "", 19, "200 g", "v"], ["Papanaș mic cu dulceață", "", 15, "1 buc.", "v"], ["Limonadă fără zahăr", "", 10, "250 ml", "vpg"]]] }]
+    };
+    const SEMNE = { v: ["V", "Fără carne"], p: ["P", "De post"], g: ["G", "Fără gluten"], i: ["I", "Iute"] }, F = new Set();
+    const id = (c) => c.toLowerCase().normalize("NFD").replace(/[^a-z]+/g, "-"), $ = (i) => document.getElementById(i);
+    let fila = M[location.hash.slice(1)] ? location.hash.slice(1) : "zi";
+    $("filtre").innerHTML = Object.entries(SEMNE).map(([k, [l, n]]) => `<button type="button" data-f="${k}" aria-pressed="false"><i class="semn ${k}" aria-hidden="true">${l}</i>${n}</button>`).join("");
+    function arata() {
+      const [, , intro, C] = M[fila]; let total = 0;
+      $("file").innerHTML = Object.entries(M).map(([k, [n, cand]]) => `<button type="button" role="tab" data-fila="${k}" aria-selected="${k === fila}">${n}<small>${cand}</small></button>`).join("");
+      const H = Object.entries(C).map(([c, [sub, L]]) => {
+        const A = L.filter((f) => [...F].every((k) => f[4].includes(k))); total += A.length;
+        return A.length ? `<section class="cat" id="${id(c)}"><h2>${c}<small>${sub}</small></h2><div>${A.map(([n, d, p, g, s]) => `<div class="fel ${s.includes("c") ? "casa" : ""}"><div class="n"><b>${n}</b><span>${[...s].filter((k) => SEMNE[k]).map((k) => `<i class="semn ${k}" title="${SEMNE[k][1]}" aria-label="${SEMNE[k][1]}">${SEMNE[k][0]}</i>`).join("")}</span></div><span class="pr">${fila === "pranz" ? "" : p + " lei"}</span><p class="d">${d}<i>${d ? " · " : ""}${g}</i></p></div>`).join("")}</div></section>` : "";
+      }).join("");
+      $("carte").innerHTML = `<p class="intro"><b>${M[fila][0]}</b><span>${intro}</span></p>` + H + (total ? "" : `<p class="gol">Niciun preparat din acest meniu nu se potrivește cu toate alegerile. Scoate una dintre ele.</p>`) + `<p class="nota">Prețurile sunt în lei și includ TVA. Pentru alergeni, întreabă ospătarul: avem lista completă pentru fiecare preparat. Semnele: V fără carne · P de post · G fără gluten · I iute.</p>`;
+      $("sari").innerHTML = Object.keys(C).filter((c) => document.getElementById(id(c))).map((c) => `<a href="#${id(c)}">${c}</a>`).join("");
+      document.querySelectorAll("#filtre button").forEach((b) => b.setAttribute("aria-pressed", F.has(b.dataset.f)));
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.f) { F.has(b.dataset.f) ? F.delete(b.dataset.f) : F.add(b.dataset.f); arata(); }
+      else if (b.dataset.fila) { fila = b.dataset.fila; history.replaceState(null, "", "#" + fila); arata(); document.querySelector(`[data-fila="${fila}"]`).focus(); }
+    });
+    arata();
+    addEventListener("scroll", () => { let on = null; document.querySelectorAll(".cat").forEach((c) => { if (c.getBoundingClientRect().top < 220) on = c.id; }); document.querySelectorAll("#sari a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + on)); }, { passive: true });
+  })();
+  </script>
+</body>
+</html>
