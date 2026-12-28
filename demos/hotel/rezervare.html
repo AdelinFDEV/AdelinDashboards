@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ro" data-moment="zi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Rezervare · Brumar, cabană-hotel în Munții Apuseni</title>
+  <meta name="description" content="Rezervă online la Brumar: calendar cu zilele libere și prețul pe noapte, alegerea camerei, servicii în plus și totalul calculat pe loc.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..600;1,300..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .rez { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, .6fr); gap: clamp(30px, 5vw, 80px); align-items: start; padding-bottom: clamp(70px, 9vw, 130px); }
+    .pas { padding: 34px 0; border-top: 1px solid var(--linie); } .pas:first-child { border-top: 1px solid var(--text); }
+    .pas > h2 { font: 500 1.9rem/1.15 var(--serif); display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; } .pas > h2 i { font: 300 italic 1.3rem var(--serif); color: var(--chihlimbar-d); min-width: 28px; } .pas > h2 small { font: 400 .9rem var(--sans); color: var(--text-2); margin-left: auto; text-align: right; }
+    .oaspeti { display: flex; flex-wrap: wrap; gap: 20px 60px; } .oaspeti > div { display: flex; align-items: center; gap: 18px; } .oaspeti .lab { margin: 0; } .oaspeti small { display: block; font: 400 .82rem var(--sans); letter-spacing: 0; text-transform: none; }
+    .spune { margin-top: 20px; min-height: 1.6em; color: var(--text-2); } .legenda { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: .86rem; color: var(--text-2); } .legenda i { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 8px; } .legenda .l1 { background: var(--ink); } .legenda .l2 { background: rgba(217,164,65,.3); } .legenda .l3 { background: linear-gradient(-20deg, transparent 46%, #a7afb6 47% 53%, transparent 54%); }
+    .camopt { display: grid; gap: 10px; }
+    .camopt button { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; width: 100%; text-align: left; padding: 12px 20px 12px 12px; background: var(--hartie); box-shadow: inset 0 0 0 1px var(--linie); transition: box-shadow .25s, background .25s, color .25s; }
+    .camopt .mini { grid-row: 1 / 3; aspect-ratio: 4 / 3; background: var(--foto); position: relative; overflow: hidden; } .camopt b { font: 500 1.5rem/1.15 var(--serif); align-self: end; } .camopt span.d { color: var(--text-2); font-size: .92rem; align-self: start; grid-column: 2; }
+    .camopt .pr { grid-row: 1 / 3; grid-column: 3; text-align: right; font: 500 1.4rem var(--serif); white-space: nowrap; } .camopt .pr small { display: block; font: 400 .8rem var(--sans); color: var(--text-2); }
+    .camopt button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--ink); } .camopt [aria-pressed=true] { background: var(--ink); color: var(--zapada); box-shadow: none; } .camopt [aria-pressed=true] span.d, .camopt [aria-pressed=true] .pr small { color: #9fabb6; }
+    .camopt button:disabled { cursor: not-allowed; color: #8b949c; background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(15,24,32,.05) 7px 8px); } .camopt button:disabled .mini { opacity: .4; }
+    .extra { display: grid; gap: 10px; } .extra button { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; width: 100%; text-align: left; padding: 14px 18px; background: var(--hartie); box-shadow: inset 0 0 0 1px var(--linie); transition: box-shadow .25s, background .25s; }
+    .extra .bifa { grid-row: 1 / 3; width: 22px; height: 22px; box-shadow: inset 0 0 0 1px var(--text-2); display: grid; place-items: center; font-size: .9rem; color: transparent; transition: background .2s, color .2s; } .extra b { font-weight: 500; } .extra span.d { grid-column: 2; font-size: .9rem; color: var(--text-2); } .extra .pr { grid-row: 1 / 3; grid-column: 3; text-align: right; font-weight: 500; white-space: nowrap; } .extra .pr small { display: block; font-weight: 400; font-size: .8rem; color: var(--text-2); }
+    .extra button:hover { box-shadow: inset 0 0 0 1px var(--ink); } .extra [aria-pressed=true] { box-shadow: inset 0 0 0 1.5px var(--ink); background: #fff; } .extra [aria-pressed=true] .bifa { background: var(--ink); color: var(--chihlimbar); box-shadow: none; }
+    .campuri { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 30px; } .campuri .lat { grid-column: 1 / -1; }
+    .bon { position: sticky; top: 24px; background: var(--ink); color: var(--zapada); padding: 30px 28px; } .bon h2 { font: 400 italic 2rem/1 var(--serif); margin-bottom: 20px; }
+    .bon dl div, .bon li { display: flex; justify-content: space-between; gap: 18px; padding: 11px 0; border-bottom: 1px solid rgba(243,241,236,.14); } .bon dt { color: #9fabb6; } .bon dd { text-align: right; font-weight: 500; } .bon ul { margin-top: 6px; } .bon li span:first-child { color: #c9d1d8; } .bon li.red span { color: var(--chihlimbar); }
+    .bon .tot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 20px; } .bon .tot b { font: 400 2.6rem/1 var(--serif); } .bon .avans { color: #9fabb6; font-size: .88rem; margin-top: 8px; } .bon .btn { width: 100%; margin-top: 22px; } .bon small { display: block; margin-top: 14px; color: #9fabb6; font-size: .84rem; line-height: 1.5; }
+    .bon .gol { color: #9fabb6; padding: 14px 0 4px; }
+    @media (max-width: 960px) { .rez { grid-template-columns: minmax(0, 1fr); } .bon { position: static; } .campuri { grid-template-columns: 1fr; } .camopt button { grid-template-columns: 76px minmax(0, 1fr); } .camopt .pr { grid-column: 2; grid-row: auto; text-align: left; } .pas > h2 small { display: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Rezervare</p><h1 data-cuvinte>Alege zilele. <em>Prețul</em> îl vezi pe loc.</h1><p class="lead" data-urca>În calendar, sub fiecare zi, e prețul nopții pentru cea mai ieftină cameră liberă. Zilele tăiate sunt ocupate. Nu plătești nimic acum.</p><p id="oferta" class="lead" style="margin-top:14px;color:var(--chihlimbar-d);font-weight:500" hidden></p></div>
+    <div class="wrap"><form class="rez" id="form" novalidate>
+      <div>
+        <section class="pas" style="padding-inline:0"><h2><i>1</i>Câți veniți</h2><div class="oaspeti"><div><p class="lab" id="t-a">Adulți</p><div class="pm" role="group" aria-labelledby="t-a"><button type="button" data-g="a:-1" aria-label="Un adult mai puțin">−</button><output id="g-a"></output><button type="button" data-g="a:1" aria-label="Un adult în plus">+</button></div></div><div><p class="lab" id="t-c">Copii <small>până la 12 ani</small></p><div class="pm" role="group" aria-labelledby="t-c"><button type="button" data-g="c:-1" aria-label="Un copil mai puțin">−</button><output id="g-c"></output><button type="button" data-g="c:1" aria-label="Un copil în plus">+</button></div></div></div></section>
+        <section class="pas" style="padding-inline:0"><h2><i>2</i>Când veniți<small>prețuri în lei, pe noapte</small></h2><div id="cal"></div><p class="spune" id="spune" aria-live="polite">Apasă pe ziua sosirii, apoi pe ziua plecării.</p><p class="legenda"><span><i class="l1"></i>sosire și plecare</span><span><i class="l2"></i>nopțile voastre</span><span><i class="l3"></i>ocupat</span></p></section>
+        <section class="pas" style="padding-inline:0"><h2><i>3</i>În ce cameră<small id="cam-nota"></small></h2><div class="camopt" id="camopt" role="group" aria-label="Camera"></div></section>
+        <section class="pas" style="padding-inline:0"><h2><i>4</i>Mai vrei ceva?<small>nu e obligatoriu</small></h2><div class="extra" id="extra" role="group" aria-label="Servicii în plus"></div></section>
+        <section class="pas" style="padding-inline:0"><h2><i>5</i>Datele tale</h2><div class="campuri"><div><label for="nume">Nume și prenume</label><input type="text" id="nume" autocomplete="name" maxlength="60"></div><div><label for="tel">Telefon</label><input type="tel" id="tel" autocomplete="tel" maxlength="20"></div><div class="lat"><label for="mail">E-mail, pentru confirmare</label><input type="email" id="mail" autocomplete="email" maxlength="80"></div><div class="lat"><label for="obs">Ceva ce ar trebui să știm?</label><textarea id="obs" maxlength="300" placeholder="O aniversare, o alergie, ora la care ajungeți"></textarea></div></div></section>
+      </div>
+      <aside class="bon" aria-label="Rezumatul sejurului">
+        <h2>Sejurul vostru</h2>
+        <dl><div><dt>Sosire</dt><dd id="b-a">–</dd></div><div><dt>Plecare</dt><dd id="b-b">–</dd></div><div><dt>Oaspeți</dt><dd id="b-g"></dd></div><div><dt>Camera</dt><dd id="b-c">–</dd></div></dl>
+        <ul id="b-linii" aria-live="polite"></ul>
+        <p class="tot"><span>Total</span><b id="b-tot">–</b></p><p class="avans" id="b-avans"></p>
+        <button class="btn" type="submit">Trimite cererea <i>→</i></button>
+        <p class="eroare" id="eroare" role="alert" hidden></p>
+        <small>Răspundem în cel mult două ore, între 8:00 și 22:00. Anulare gratuită cu cel puțin 7 zile înainte de sosire.</small>
+      </aside>
+    </form></div>
+  </main>
+  <script src="site.js"></script>
+  <script src="sejur.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), q = new URLSearchParams(location.search), C = Brumar.CAMERE, lei = Brumar.lei;
+    const S = { a: Math.min(4, Math.max(1, +q.get("ad") || 2)), c: Math.min(3, Math.max(0, +q.get("co") || 0)), cam: C.find((c) => c[0] === q.get("camera")) || null, extra: new Set(), oferta: q.get("oferta") };
+    const potrivite = () => C.filter((c) => Brumar.incape(c, S.a, S.c));
+    const libera = (c, a, b) => { for (let d = a; d < b; d = Sejur.plus(d, 1)) if (Brumar.ocupat(c, d)) return false; return true; };
+    const total = (c, a, b) => { let t = 0; for (let d = a; d < b; d = Sejur.plus(d, 1)) t += Brumar.pret(c, d); return t; };
+    const cal = Sejur.calendar($("cal"), { luni: "auto", lunimax: 11, a: Sejur.dinCheie(q.get("a")), b: Sejur.dinCheie(q.get("b")), minim: Brumar.minim,
+      ocupat: (d) => !potrivite().some((c) => !Brumar.ocupat(c, d)),
+      liber: (a, b) => potrivite().some((c) => libera(c, a, b)),
+      pret: (d) => { const L = potrivite().filter((c) => !Brumar.ocupat(c, d)); return L.length ? Math.min(...L.map((c) => Brumar.pret(c, d))) : null; },
+      schimba: (a, b, n, mesaj) => { $("spune").textContent = mesaj; arata(); if (b) $("camopt").scrollIntoView({ behavior: Brumar.redus ? "auto" : "smooth", block: "center" }); } });
+    if (S.oferta === "iarna") { $("oferta").hidden = false; $("oferta").textContent = "Ofertă de iarnă: alege cel puțin trei nopți între duminică și joi, iar cea mai ieftină noapte e din partea casei."; }
+    function socoteste() {
+      const a = cal.a, b = cal.b, n = cal.nopti, L = [];
+      if (!a || !b || !S.cam) return { L, tot: 0, n };
+      const cazare = total(S.cam, a, b); L.push([`${n} ${n === 1 ? "noapte" : "nopți"} · ${S.cam[1]}`, cazare]);
+      let red = 0;
+      if (S.oferta === "iarna" && n >= 3) { let ok = true, min = Infinity; for (let d = a; d < b; d = Sejur.plus(d, 1)) { if (Brumar.weekend(d) || Brumar.plin(d)) ok = false; min = Math.min(min, Brumar.pret(S.cam, d)); } if (ok) { red = min; L.push(["Ofertă de iarnă · o noapte din partea casei", -min, 1]); } }
+      Brumar.EXTRA.filter((e) => S.extra.has(e[0])).forEach((e) => L.push([e[1], pretExtra(e, n)]));
+      return { L, tot: L.reduce((s, l) => s + l[1], 0), n };
+    }
+    const pretExtra = (e, n) => e[4] === "persoană și noapte" ? e[3] * (S.a + S.c) * Math.max(1, n) : e[4] === "noapte" ? e[3] * Math.max(1, n) : e[3];
+    function arata() {
+      const a = cal.a, b = cal.b, n = cal.nopti, P = potrivite();
+      $("g-a").textContent = S.a; $("g-c").textContent = S.c; document.querySelector('[data-g="a:-1"]').disabled = S.a <= 1; document.querySelector('[data-g="a:1"]').disabled = S.a >= 2; document.querySelector('[data-g="c:-1"]').disabled = S.c <= 0; document.querySelector('[data-g="c:1"]').disabled = S.c >= 2;
+      if (S.cam && (!P.includes(S.cam) || (b && !libera(S.cam, a, b)))) S.cam = null;
+      $("cam-nota").textContent = b ? `${P.filter((c) => libera(c, a, b)).length} libere în zilele alese` : "alege întâi zilele, ca să vezi prețul";
+      $("camopt").innerHTML = P.map((c) => { const ok = !b || libera(c, a, b); return `<button type="button" data-cam="${c[0]}" aria-pressed="${S.cam === c}" ${ok ? "" : "disabled"}><span class="mini" aria-hidden="true" style="background:url(img/${c[0]}-1.jpg) center / cover"></span><b>${c[1]}</b><span class="d">${c[3]} m² · ${c[6]} · ${c[7]}</span><span class="pr">${!ok ? "ocupată<small>în zilele alese</small>" : b ? `${lei(total(c, a, b))}<small>${n} ${n === 1 ? "noapte" : "nopți"}, cu mic dejun</small>` : `de la ${lei(c[8])}<small>pe noapte</small>`}</span></button>`; }).join("") + (P.length < C.length ? `<p style="color:var(--text-2);margin-top:6px">${C.length - P.length} ${C.length - P.length === 1 ? "cameră nu apare" : "camere nu apar"} pentru că sunt prea mici pentru ${S.a + S.c} oaspeți.</p>` : "");
+      $("extra").innerHTML = Brumar.EXTRA.map((e) => `<button type="button" data-extra="${e[0]}" aria-pressed="${S.extra.has(e[0])}"><span class="bifa" aria-hidden="true">✓</span><b>${e[1]}</b><span class="d">${e[2]}</span><span class="pr">${lei(pretExtra(e, n))}<small>${e[4] === "o dată" ? "o singură dată" : n ? "pentru tot sejurul" : "pe " + e[4]}</small></span></button>`).join("");
+      const lung = (d) => d.toLocaleDateString("ro-RO", { weekday: "short", day: "numeric", month: "long" });
+      $("b-a").textContent = a ? lung(a) + ", de la 15:00" : "–"; $("b-b").textContent = b ? lung(b) + ", până la 11:00" : "–"; $("b-g").textContent = `${S.a} ${S.a === 1 ? "adult" : "adulți"}${S.c ? `, ${S.c} ${S.c === 1 ? "copil" : "copii"}` : ""}`; $("b-c").textContent = S.cam ? S.cam[1] : "–";
+      const r = socoteste();
+      $("b-linii").innerHTML = r.L.map(([t, p, red]) => `<li class="${red ? "red" : ""}"><span>${t}</span><span>${p < 0 ? "−" + lei(-p) : lei(p)}</span></li>`).join("") || `<li class="gol" style="border:0">${!b ? "Alege zilele ca să vezi prețul." : "Alege camera."}</li>`;
+      $("b-tot").textContent = r.tot ? lei(r.tot) : "–"; $("b-avans").textContent = r.tot ? `Avans la confirmare: ${lei(Math.round(r.tot * .3))} (30%). Restul, la cabană.` : ""; $("eroare").hidden = true;
+    }
+    $("form").addEventListener("click", (e) => {
+      const x = e.target.closest("button[data-g],button[data-cam],button[data-extra]"); if (!x) return; const d = x.dataset;
+      if (d.g) { const [k, n] = d.g.split(":"); S[k] = Math.max(k === "a" ? 1 : 0, Math.min(2, S[k] + +n)); if (!cal.reface() || !cal.b) $("spune").textContent = cal.a ? "Alege acum ziua plecării." : "Pentru câți sunteți acum, zilele alese nu mai erau libere. Alege din nou."; arata(); }
+      else if (d.cam) { S.cam = C.find((c) => c[0] === d.cam); arata(); document.querySelector(`[data-cam="${d.cam}"]`).focus(); }
+      else { S.extra.has(d.extra) ? S.extra.delete(d.extra) : S.extra.add(d.extra); arata(); document.querySelector(`[data-extra="${d.extra}"]`).focus(); }
+    });
+    $("form").addEventListener("submit", (e) => {
+      e.preventDefault(); const nume = $("nume").value.trim(), tel = $("tel").value.trim(), mail = $("mail").value.trim(), r = socoteste();
+      const lipsa = !cal.b ? ["Alege în calendar ziua sosirii și ziua plecării.", ".cal__zi:not(:disabled)"] : !S.cam ? ["Alege camera.", "#camopt button:not(:disabled)"] : !nume ? ["Scrie numele tău.", "#nume"] : tel.replace(/\D/g, "").length < 10 ? ["Scrie un număr de telefon la care te putem suna.", "#tel"] : !/^\S+@\S+\.\S+$/.test(mail) ? ["Scrie o adresă de e-mail validă, de exemplu nume@exemplu.ro.", "#mail"] : null;
+      if (lipsa) { $("eroare").textContent = lipsa[0]; $("eroare").hidden = false; const t = document.querySelector(lipsa[1]); t.focus({ preventScroll: true }); return t.scrollIntoView({ behavior: Brumar.redus ? "auto" : "smooth", block: "center" }); }
+      Demo.openWa("Brumar", `Bună ziua! Aș vrea să rezerv la Brumar:\n\n• ${Sejur.lung(cal.a)} – ${Sejur.lung(cal.b)} (${r.n} ${r.n === 1 ? "noapte" : "nopți"})\n• ${$("b-g").textContent}\n• ${S.cam[1]}\n${r.L.slice(1).map(([t, p]) => `• ${t}: ${p < 0 ? "−" : ""}${lei(Math.abs(p))}`).join("\n")}${r.L.length > 1 ? "\n" : ""}\nTotal: ${lei(r.tot)} · avans ${lei(Math.round(r.tot * .3))}\n\nNume: ${nume}\nTelefon: ${tel}\nE-mail: ${mail}${$("obs").value.trim() ? "\nDe știut: " + $("obs").value.trim() : ""}`);
+    });
+    arata();
+    if (cal.b) $("spune").textContent = `${Sejur.lung(cal.a)} – ${Sejur.lung(cal.b)}, ${cal.nopti} nopți. Alege camera mai jos.`;
+  })();
+  </script>
+</body>
+</html>

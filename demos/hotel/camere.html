@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ro" data-moment="zi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Camere · Brumar, cabană-hotel în Munții Apuseni</title>
+  <meta name="description" content="Cele cinci tipuri de camere de la Brumar: suprafață, pat, vedere, dotări și preț pe noapte. Vezi care vi se potrivește după numărul de oaspeți.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..600;1,300..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .cati { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; margin-top: 40px; padding: 22px 26px; background: var(--hartie); border: 1px solid var(--linie); } .cati .lab { margin: 0; } .cati > div { display: flex; align-items: center; gap: 16px; } .cati p { color: var(--text-2); margin-left: auto; }
+    .sub { position: sticky; top: 0; z-index: 30; background: var(--zapada); border-block: 1px solid var(--linie); } .sub .wrap { display: flex; gap: 6px 30px; overflow-x: auto; scrollbar-width: none; }
+    .sub a { padding: 18px 0; white-space: nowrap; text-decoration: none; font: 500 .78rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); box-shadow: inset 0 -2px transparent; transition: color .3s, box-shadow .3s; } .sub a:hover { color: var(--text); } .sub a.on { color: var(--text); box-shadow: inset 0 -2px var(--chihlimbar); }
+    .camera { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(30px, 6vw, 100px); align-items: center; padding: clamp(60px, 9vw, 130px) 0; border-bottom: 1px solid var(--linie); transition: opacity .5s; }
+    .camera:nth-of-type(even) .gal { order: 2; } .camera.nu { opacity: .38; }
+    .gal { display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(8px, 1vw, 14px); aspect-ratio: 5 / 4; } .gal .cadru:first-child { grid-row: 1 / 3; }
+    .camera .nr { font: 300 1.1rem var(--serif); color: var(--text-2); letter-spacing: .1em; } .camera h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); margin: 6px 0 18px; }
+    .fisa { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; margin: 30px 0; border-top: 1px solid var(--linie); } .fisa div { padding: 14px 0; border-bottom: 1px solid var(--linie); } .fisa dt { font: 500 .72rem var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--text-2); } .fisa dd { font: 500 1.35rem/1.25 var(--serif); margin-top: 2px; }
+    .dot li { padding: 6px 0 6px 26px; position: relative; } .dot li::before { content: ""; position: absolute; left: 0; top: 1em; width: 14px; height: 1px; background: var(--chihlimbar-d); }
+    .jos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; margin-top: 34px; } .jos .p b { font: 400 2.4rem/1 var(--serif); } .jos .p span { display: block; font-size: .88rem; color: var(--text-2); margin-top: 4px; }
+    .nuincape { display: none; color: #a3341c; font-weight: 500; margin-top: 14px; } .camera.nu .nuincape { display: block; }
+    .comp { overflow-x: auto; margin-top: 40px; } table { width: 100%; border-collapse: collapse; min-width: 720px; } th, td { text-align: left; padding: 16px 14px 16px 0; border-bottom: 1px solid rgba(243,241,236,.16); vertical-align: top; }
+    thead th { font: 500 .72rem var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #9fabb6; } tbody th { font: 500 1.4rem var(--serif); } td.da::before { content: "●"; color: var(--chihlimbar); font-size: .7em; } td.nu2::before { content: "–"; color: #6f7b86; }
+    @media (max-width: 900px) { .camera { grid-template-columns: minmax(0, 1fr); } .camera:nth-of-type(even) .gal { order: 0; } .cati p { margin-left: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Camerele</p><h1 data-cuvinte>Nouă camere. <em>Niciuna</em> la fel.</h1><p class="lead" data-urca>Toate au podea încălzită, lenjerie de in, pături de lână de la Beiuș și fereastră care se deschide. Niciuna nu are televizor.</p>
+      <div class="cati" data-urca><p class="lab" id="t-ad">Câți adulți</p><div class="pm" role="group" aria-labelledby="t-ad"><button type="button" data-g="a:-1" aria-label="Un adult mai puțin">−</button><output id="g-a">2</output><button type="button" data-g="a:1" aria-label="Un adult în plus">+</button></div><p class="lab" id="t-co">Câți copii</p><div class="pm" role="group" aria-labelledby="t-co"><button type="button" data-g="c:-1" aria-label="Un copil mai puțin">−</button><output id="g-c">0</output><button type="button" data-g="c:1" aria-label="Un copil în plus">+</button></div><p id="g-rez" aria-live="polite"></p></div></div>
+    <nav class="sub" aria-label="Camere"><div class="wrap" id="sub"></div></nav>
+    <div class="wrap" id="camere"></div>
+    <section class="noapte"><div class="wrap"><p class="eticheta">Pe scurt</p><h2 data-cuvinte>Toate cinci, <em>una lângă alta</em>.</h2><div class="comp" data-urca><table><thead><tr><th scope="col">Camera</th><th scope="col">Suprafață</th><th scope="col">Oaspeți</th><th scope="col">Balcon sau terasă</th><th scope="col">Cadă</th><th scope="col">Foc</th><th scope="col">De la</th></tr></thead><tbody id="comp"></tbody></table></div></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), C = Brumar.CAMERE, G = { a: 2, c: 0 };
+    const POVESTE = { brad: "Cea mai liniștită cameră din casă: dă spre pădure, nu spre poiană. Dimineața vezi căprioarele la marginea brazilor, dacă te trezești devreme.", creasta: "Balconul prinde tot apusul. Sunt două scaune și o pătură; restul îl face creasta, care se înroșește pe la cinci iarna și pe la nouă vara.", mansarda: "Patul stă chiar sub luminator. Noaptea numeri stele, iar când ninge auzi fulgii pe geam. Cada de lemn e lângă fereastră.", familie: "Două încăperi cu ușă între ele: cei mari dorm, cei mici se joacă. Paturile copiilor sunt joase, iar colțul de joacă are cărți, nu ecrane.", semineu: "Lemnele sunt tăiate și așezate lângă șemineu. Cada e lipită de fereastră, terasa e doar a voastră. Mulți îl cer pentru o aniversare." };
+    const ARE = { brad: [0, 0, 0], creasta: [1, 0, 0], mansarda: [0, 1, 0], familie: [0, 1, 0], semineu: [1, 1, 1] }, FOTO = { brad: ["patul, cu pădurea în fereastră", "baia cu duș", "pătura de lână"], creasta: ["camera, cu ușa de balcon deschisă", "balconul la apus", "fotoliul de lângă fereastră"], mansarda: ["patul sub luminator, noaptea", "cada de lemn", "bârnele acoperișului"], familie: ["cele două încăperi, văzute prin ușă", "colțul de joacă", "paturile copiilor"], semineu: ["șemineul aprins și canapeaua", "cada lângă fereastră", "terasa privată"] };
+    $("sub").innerHTML = C.map((c) => `<a href="#${c[0]}">${c[1]}</a>`).join("");
+    $("camere").innerHTML = C.map((c, i) => `<section class="camera" id="${c[0]}" style="padding-left:0;padding-right:0">
+      <div class="gal">${FOTO[c[0]].map((f, k) => `<figure class="cadru" style="--k:${k}"><img src="img/${c[0]}-${k + 1}.jpg" alt="${c[1]}: ${f}" loading="lazy"></figure>`).join("")}</div>
+      <div><p class="nr">0${i + 1} / 05 · ${c[9]} ${c[9] === 1 ? "cameră" : "camere"}</p><h2>${c[1]}</h2><p class="lead">${POVESTE[c[0]]}</p>
+        <dl class="fisa"><div><dt>Suprafață</dt><dd>${c[3]} m²</dd></div><div><dt>Oaspeți</dt><dd>${c[4]} adulți${c[5] ? ` + ${c[5]} ${c[5] === 1 ? "copil" : "copii"}` : ""}</dd></div><div><dt>Pat</dt><dd>${c[6]}</dd></div><div><dt>Vedere</dt><dd>${c[7]}</dd></div></dl>
+        <ul class="dot">${c[10].map((d) => `<li>${d}</li>`).join("")}<li>mic dejun inclus</li></ul>
+        <div class="jos"><p class="p"><b>de la ${Brumar.lei(c[8])}</b><span>pe noapte, de duminică până joi</span></p><a class="btn" data-rez="${c[0]}" href="rezervare.html?camera=${c[0]}">Vezi zilele libere <i>→</i></a></div>
+        <p class="nuincape">Nu încape pentru câți sunteți. Vezi o cameră mai mare.</p></div></section>`).join("");
+    $("comp").innerHTML = C.map((c) => `<tr><th scope="row">${c[1]}</th><td>${c[3]} m²</td><td>${c[4]}${c[5] ? " + " + c[5] : ""}</td>${ARE[c[0]].map((x) => `<td class="${x ? "da" : "nu2"}"><span style="position:absolute;clip:rect(0 0 0 0)">${x ? "da" : "nu"}</span></td>`).join("")}<td>${Brumar.lei(c[8])}</td></tr>`).join("");
+    function arata() {
+      $("g-a").textContent = G.a; $("g-c").textContent = G.c; let n = 0;
+      C.forEach((c) => { const ok = Brumar.incape(c, G.a, G.c); n += ok; const s = $(c[0]); s.classList.toggle("nu", !ok); s.querySelector("[data-rez]").href = `rezervare.html?camera=${c[0]}&ad=${G.a}&co=${G.c}`; });
+      $("g-rez").textContent = n === C.length ? "Încăpeți în oricare dintre ele." : n ? `Vi se potrivesc ${n} din 5 camere.` : "Pentru atâția oaspeți aveți nevoie de două camere. Sunați-ne și le alegem împreună.";
+      document.querySelector('[data-g="a:-1"]').disabled = G.a <= 1; document.querySelector('[data-g="a:1"]').disabled = G.a >= 4; document.querySelector('[data-g="c:-1"]').disabled = G.c <= 0; document.querySelector('[data-g="c:1"]').disabled = G.c >= 3;
+    }
+    document.addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (!b) return; const [k, d] = b.dataset.g.split(":"); G[k] = Math.max(k === "a" ? 1 : 0, Math.min(k === "a" ? 4 : 3, G[k] + +d)); arata(); });
+    arata();
+    addEventListener("scroll", () => { let on = null; document.querySelectorAll(".camera").forEach((c) => { if (c.getBoundingClientRect().top < innerHeight * .5) on = c.id; }); document.querySelectorAll("#sub a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + on)); }, { passive: true });
+    dispatchEvent(new Event("scroll"));
+  })();
+  </script>
+</body>
+</html>

@@ -75,7 +75,7 @@ input[type=text], input[type=tel], input[type=email], input[type=number], textar
 @media (max-width: 900px) { .cu-bilet { grid-template-columns: minmax(0, 1fr); } .bilet { position: static; } .opt--mari { grid-template-columns: minmax(0, 1fr); } .pasi > div { grid-template-columns: 40px minmax(0, 1fr); } }
 
 /* Capul paginilor interioare */
-.cap { padding: clamp(40px, 6vw, 80px) 0 clamp(30px, 4vw, 50px); }
+.cap { padding-block: clamp(40px, 6vw, 80px) clamp(30px, 4vw, 50px); }
 .cap .lead { margin-top: 18px; }
 
 @media (max-width: 1140px) {

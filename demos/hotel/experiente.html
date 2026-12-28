@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ro" data-moment="zi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Experiențe · bucătărie, ciubăr și trasee · Brumar</title>
+  <meta name="description" content="Ce faci la Brumar: cină cu meniu fix la masa comună, ciubăr și saună cu vedere spre creastă și patru trasee marcate, cu hartă și profil de altitudine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..600;1,300..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .doua { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 100px); align-items: center; } .doua.inv > :first-child { order: 2; }
+    .doua .cadru { aspect-ratio: 4 / 5; } .pereche { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(8px, 1vw, 14px); align-items: end; } .pereche .cadru:last-child { aspect-ratio: 3 / 4; margin-bottom: -12%; }
+    .lista { margin-top: 30px; border-top: 1px solid var(--linie); } .lista li { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--linie); } .lista b { font: 500 1.3rem var(--serif); } .lista span { color: var(--text-2); text-align: right; }
+    .noapte .lista, .noapte .lista li { border-color: rgba(243,241,236,.16); } .noapte .lista span { color: #9fabb6; }
+    /* harta potecilor */
+    .trasee__in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(24px, 4vw, 60px); align-items: start; margin-top: clamp(34px, 5vw, 60px); }
+    .anotimp { display: inline-flex; margin-top: 26px; box-shadow: inset 0 0 0 1px var(--linie); } .anotimp button { padding: 12px 22px; font: 500 .78rem var(--sans); letter-spacing: .16em; text-transform: uppercase; transition: background .3s, color .3s; } .anotimp [aria-pressed=true] { background: var(--ink); color: var(--zapada); }
+    .harta { position: relative; background: #e7e9e4; aspect-ratio: 8 / 5.4; overflow: hidden; transition: background 1s; } .harta.iarna { background: #eef1f3; } .harta svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .harta .nivel { fill: none; stroke: rgba(15,24,32,.13); stroke-width: 1; } .harta .padure { fill: rgba(60,90,70,.1); transition: fill 1s; } .harta.iarna .padure { fill: rgba(90,110,130,.09); } .harta .apa { fill: none; stroke: #8fb4c9; stroke-width: 2.5; stroke-linecap: round; }
+    .harta .drum { fill: none; stroke: rgba(15,24,32,.28); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+    .harta .ruta { fill: none; stroke: rgba(15,24,32,.34); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; transition: stroke .4s, stroke-width .4s, opacity .4s; } .harta .ruta.inchis { opacity: .25; stroke-dasharray: 3 7; }
+    .harta .ruta.on { stroke: #c8791d; stroke-width: 4.5; } .harta .prinde { fill: none; stroke: transparent; stroke-width: 22; cursor: pointer; }
+    .harta text { font: 500 11px var(--sans); letter-spacing: .08em; fill: #55616d; } .harta .loc circle { fill: var(--zapada); stroke: #55616d; stroke-width: 1.5; } .harta .casa { fill: var(--ink); } .harta .casa-t { font: 500 15px var(--serif); letter-spacing: .2em; fill: var(--ink); }
+    .harta .umbla { fill: #c8791d; stroke: #fff; stroke-width: 2; }
+    .rute { display: grid; gap: 8px; } .rute button { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; width: 100%; text-align: left; padding: 16px 18px; background: var(--hartie); box-shadow: inset 0 0 0 1px var(--linie); transition: background .3s, color .3s, box-shadow .3s; }
+    .rute i { font: 300 italic 1.2rem var(--serif); color: var(--text-2); } .rute b { font: 500 1.4rem/1.15 var(--serif); } .rute .km { font-weight: 500; white-space: nowrap; } .rute .d { grid-column: 2 / -1; font-size: .9rem; color: var(--text-2); }
+    .rute button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--ink); } .rute [aria-pressed=true] { background: var(--ink); color: var(--zapada); box-shadow: none; } .rute [aria-pressed=true] .d, .rute [aria-pressed=true] i { color: #9fabb6; } .rute button:disabled { cursor: not-allowed; color: #98a1a9; } .rute button:disabled b { text-decoration: line-through; }
+    .fisa-r { margin-top: 20px; padding: 24px; background: var(--hartie); border: 1px solid var(--linie); } .fisa-r p { color: var(--text-2); } .fisa-r dl { display: grid; grid-template-columns: repeat(4, auto); gap: 6px 22px; justify-content: start; margin: 18px 0; } .fisa-r dt { font: 500 .7rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); } .fisa-r dd { font: 500 1.4rem var(--serif); }
+    .profil { width: 100%; height: 90px; display: block; } .profil path.z { fill: rgba(200,121,29,.16); } .profil path.l { fill: none; stroke: #c8791d; stroke-width: 2; vector-effect: non-scaling-stroke; } .profil-t { display: flex; justify-content: space-between; font-size: .8rem; color: var(--text-2); margin-top: 6px; }
+    @media (max-width: 900px) { .doua, .trasee__in { grid-template-columns: minmax(0, 1fr); } .doua.inv > :first-child { order: 0; } .fisa-r dl { grid-template-columns: 1fr 1fr; } .harta { aspect-ratio: 1; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Experiențe</p><h1 data-cuvinte>Mâncare bună, apă caldă, <em>poteci goale</em>.</h1><p class="lead" data-urca>Nu avem program de animație. Avem o bucătărie care gătește o dată pe seară, un ciubăr cu vedere spre creastă și patru trasee care pleacă din fața ușii.</p></div>
+
+    <section id="bucatarie" style="padding-top:0"><div class="wrap doua">
+      <div class="pereche"><figure class="cadru"><img src="img/masa.jpg" alt="Masa lungă din sala cu foc, cu supa aburind" loading="lazy"></figure><figure class="cadru" style="--k:1"><img src="img/paine.jpg" alt="Pâinea de casă, abia scoasă din cuptor" loading="lazy"></figure></div>
+      <div><p class="eticheta">Bucătăria</p><h2 data-cuvinte>O singură masă, <em>un singur meniu</em>.</h2><p class="lead" style="margin-top:22px" data-urca>Seara, la 19:30, mâncăm toți la masa lungă din sala cu foc. Gătește Maria, din ce au adus în ziua aceea vecinii din Budureasa. Spune-ne dinainte dacă nu mănânci ceva.</p>
+        <ul class="lista" data-urca><li><b>Micul dejun</b><span>7:30–10:30 · inclus în preț</span></li><li><b>Cina cu meniu fix</b><span>19:30 · trei feluri · 95 lei</span></li><li><b>Coșul de drumeție</b><span>sandviș, măr, termos cu ceai · 35 lei</span></li><li><b>Vin și pălincă</b><span>de la două crame din Bihor</span></li></ul></div>
+    </div></section>
+
+    <section id="apa-si-foc" class="noapte"><div class="wrap doua inv">
+      <figure class="cadru"><img src="img/ciubar.jpg" alt="Ciubărul aburind în zăpadă la apus, cu creasta roșie în spate" loading="lazy"></figure>
+      <div><p class="eticheta">Apă și foc</p><h2 data-cuvinte>Afară, minus opt. În ciubăr, <em>treizeci și opt</em>.</h2><p class="lead" style="margin-top:22px" data-urca>Ciubărul e din lemn de larice și se încălzește cu foc de fag. Încap șase oameni. Sauna e la zece pași, iar între ele e zăpadă curată, pentru cine are curaj.</p>
+        <ul class="lista" data-urca><li><b>Ciubărul comun</b><span>zilnic 16:00–21:00 · inclus</span></li><li><b>Ciubărul privat</b><span>90 de minute, doar voi · 180 lei</span></li><li><b>Sauna finlandeză</b><span>zilnic 16:00–21:00 · inclusă</span></li><li><b>Liniște</b><span>după ora 22:00, peste tot</span></li></ul></div>
+    </div></section>
+
+    <section id="trasee"><div class="wrap">
+      <p class="eticheta">Trasee</p><h2 data-cuvinte>Patru poteci pleacă din <em>fața ușii</em>.</h2>
+      <div class="anotimp" id="anotimp" role="group" aria-label="Anotimp"><button type="button" data-an="iarna">Iarnă</button><button type="button" data-an="vara">Vară</button></div>
+      <div class="trasee__in">
+        <div><div class="harta" id="harta"><svg id="svg" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Harta celor patru trasee din jurul cabanei"></svg></div>
+          <div class="fisa-r" id="fisa" aria-live="polite"></div></div>
+        <div class="rute" id="rute" role="group" aria-label="Trasee"></div>
+      </div>
+    </div></section>
+
+    <section class="noapte" style="text-align:center"><div class="wrap"><h2 data-cuvinte style="max-width:16ch;margin:0 auto 34px">Restul îl afli când <em>ajungi</em>.</h2><a class="btn" href="rezervare.html">Vezi zilele libere <i>→</i></a></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), R = Brumar.zar, casa = [300, 330];
+    /* [nume, km, timp, greutate, urcare în m, deschis iarna, descriere, ce iei, traseul desenat, profilul de altitudine] */
+    const T = [
+      ["Bucla Poienii", "3,2", "1 h", "ușor", 90, 1, "Ocolește poiana pe la marginea pădurii. Bună pentru copii și pentru prima dimineață, cât se încălzește ciubărul.", "bocanci, atât", "M300 330 C 250 300, 210 330, 215 380 S 290 440, 350 410 S 380 350, 300 330", [1104, 1120, 1150, 1180, 1194, 1170, 1140, 1115, 1104]],
+      ["Vârful Brumarului", "8,4", "3 h 30", "mediu", 420, 1, "Urcă pe muchie până la 1.524 m. De sus se văd, în zilele senine, Oradea și Vlădeasa. Iarna se face cu rachete de zăpadă, pe care ți le dăm noi.", "rachete iarna, apă, ceva dulce", "M300 330 C 340 280, 400 270, 440 220 S 520 150, 580 120", [1104, 1160, 1230, 1290, 1340, 1410, 1470, 1500, 1524]],
+      ["Cascada Ascunsă", "6,1", "2 h 15", "mediu", 210, 0, "Coboară prin pădure până la o cădere de apă de 14 metri. Iarna poteca e închisă: îngheață și alunecă.", "bocanci cu talpă bună, haină de ploaie", "M300 330 C 360 360, 430 380, 480 430 S 590 470, 650 440", [1104, 1080, 1040, 990, 950, 920, 894, 900, 894]],
+      ["Peștera cu Gheață", "12,5", "5 h", "greu", 610, 0, "Cel mai lung drum și cel mai frumos. Peștera păstrează gheață tot anul; ai nevoie de lanternă frontală și de o haină groasă, chiar și în august.", "frontală, haină groasă, mâncare pentru o zi", "M300 330 C 240 280, 180 250, 150 190 S 190 90, 280 70 S 420 60, 470 100", [1104, 1150, 1240, 1330, 1400, 1380, 1460, 1560, 1640, 1714]]
+    ];
+    const S = { an: [11, 0, 1, 2].includes(new Date().getMonth()) ? "iarna" : "vara", r: 1 };
+    /* curbele de nivel: cercuri strâmbe în jurul celor două vârfuri */
+    const curba = (cx, cy, r, k) => { let d = ""; for (let a = 0; a <= 360; a += 12) { const t = a * Math.PI / 180, rr = r * (1 + .16 * Math.sin(t * 3 + k) + .1 * Math.sin(t * 5 + k * 2.1)); d += `${a ? "L" : "M"}${(cx + rr * Math.cos(t)).toFixed(0)} ${(cy + rr * .72 * Math.sin(t)).toFixed(0)}`; } return d + "Z"; };
+    let nivel = ""; for (let i = 1; i <= 9; i++) nivel += `<path class="nivel" d="${curba(580, 120, i * 34, i)}"/><path class="nivel" d="${curba(150, 160, i * 30, i + 4)}"/>`;
+    $("svg").innerHTML = `<path class="padure" d="${curba(420, 300, 330, 2)}"/>${nivel}<path class="apa" d="M800 300 C 700 330, 690 420, 650 440 S 560 500, 520 540"/><path class="drum" d="M300 330 C 260 400, 180 450, 60 540"/>
+      ${T.map((t, i) => `<path class="ruta" data-ruta="${i}" id="r${i}" d="${t[8]}"/><path class="prinde" data-ruta="${i}" d="${t[8]}"/>`).join("")}
+      <g class="loc"><circle cx="580" cy="120" r="5"/><text x="592" y="116">Vf. Brumarului · 1.524 m</text><circle cx="650" cy="440" r="5"/><text x="662" y="444">Cascada Ascunsă</text><circle cx="470" cy="100" r="5"/><text x="390" y="88">Peștera cu Gheață</text><text x="74" y="520">spre Budureasa</text></g>
+      <path class="casa" d="M286 336 v-12 l14 -10 l14 10 v12Z"/><text class="casa-t" x="322" y="336">BRUMAR</text><circle class="umbla" id="umbla" r="7" cx="300" cy="330"/>`;
+    let anim;
+    function arata(mut) {
+      const iarna = S.an === "iarna"; if (iarna && !T[S.r][5]) S.r = 1;
+      const t = T[S.r]; $("harta").classList.toggle("iarna", iarna);
+      document.querySelectorAll("#anotimp button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.an === S.an));
+      $("rute").innerHTML = T.map((x, i) => { const inchis = iarna && !x[5]; return `<button type="button" data-ruta="${i}" aria-pressed="${i === S.r}" ${inchis ? "disabled" : ""}><i>0${i + 1}</i><b>${x[0]}</b><span class="km">${x[1]} km</span><span class="d">${inchis ? "închis iarna · se redeschide în mai" : `${x[2]} · ${x[3]} · urcare ${x[4]} m`}</span></button>`; }).join("");
+      document.querySelectorAll(".ruta").forEach((p, i) => { p.classList.toggle("on", i === S.r); p.classList.toggle("inchis", iarna && !T[i][5]); });
+      const P = t[9], min = Math.min(...P), max = Math.max(...P), pt = P.map((y, i) => `${(i / (P.length - 1) * 100).toFixed(1)} ${(36 - (y - min) / (max - min || 1) * 30).toFixed(1)}`);
+      $("fisa").innerHTML = `<h3>${t[0]}</h3><dl><div><dt>Lungime</dt><dd>${t[1]} km</dd></div><div><dt>Durată</dt><dd>${t[2]}</dd></div><div><dt>Dificultate</dt><dd>${t[3]}</dd></div><div><dt>Urcare</dt><dd>${t[4]} m</dd></div></dl><p>${t[6]}</p><svg class="profil" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="z" d="M0 40 L${pt.join(" L")} L100 40Z"/><path class="l" d="M${pt.join(" L")}"/></svg><p class="profil-t"><span>${min.toLocaleString("ro-RO")} m · cabana</span><span>${max === min ? "" : (P.indexOf(max) === P.length - 1 ? "sosire" : "cel mai sus") + " · " + max.toLocaleString("ro-RO") + " m"}</span></p><p style="margin-top:14px"><b style="font-weight:500;color:var(--text)">Ce iei cu tine:</b> ${t[7]}.</p>`;
+      /* poteca aleasă se desenează, iar punctul portocaliu o parcurge */
+      const p = $("r" + S.r), L = p.getTotalLength(), u = $("umbla"); cancelAnimationFrame(anim);
+      if (Brumar.redus) { const e = p.getPointAtLength(L); u.setAttribute("cx", e.x); u.setAttribute("cy", e.y); p.style.strokeDasharray = ""; }
+      else { p.style.strokeDasharray = L; const t0 = performance.now(); (function pas(n) { const k = Math.min(1, (n - t0) / 1800), e = 1 - Math.pow(1 - k, 3), pt2 = p.getPointAtLength(L * e); p.style.strokeDashoffset = L * (1 - e); u.setAttribute("cx", pt2.x); u.setAttribute("cy", pt2.y); if (k < 1) anim = requestAnimationFrame(pas); else p.style.strokeDasharray = ""; })(t0); }
+      if (mut) document.querySelector(`#rute [data-ruta="${S.r}"]`)?.focus({ preventScroll: true });
+    }
+    document.addEventListener("click", (e) => { const x = e.target.closest("[data-ruta],[data-an]"); if (!x) return; if (x.dataset.an) { S.an = x.dataset.an; arata(); document.querySelector(`[data-an="${S.an}"]`).focus(); } else { const i = +x.dataset.ruta; if (S.an === "iarna" && !T[i][5]) return; S.r = i; arata(true); } });
+    arata();
+  })();
+  </script>
+</body>
+</html>

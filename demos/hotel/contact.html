@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ro" data-moment="zi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Cum ajungi și întrebări frecvente · Brumar</title>
+  <meta name="description" content="Cum ajungi la Brumar din Oradea, pe etape, ce trebuie să știi iarna, programul de sosire și plecare și răspunsuri la întrebările frecvente.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..600;1,300..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .drum2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 100px); align-items: start; }
+    .etape { position: relative; padding-left: 44px; --f: 0; } .etape::before, .etape::after { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px; background: var(--linie); } .etape::after { background: var(--chihlimbar-d); transform-origin: top; transform: scaleY(var(--f)); }
+    .etape li { position: relative; padding: 0 0 44px; } .etape li:last-child { padding-bottom: 0; } .etape li::before { content: ""; position: absolute; left: -44px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--zapada); box-shadow: inset 0 0 0 2px var(--text-2); z-index: 1; transition: background .4s, box-shadow .4s; }
+    .etape li.trecut::before { background: var(--chihlimbar); box-shadow: inset 0 0 0 2px var(--chihlimbar-d); } .etape .km { font: 500 .76rem var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--text-2); } .etape h3 { margin: 4px 0 6px; } .etape p { color: var(--text-2); max-width: 44ch; }
+    .lipit { position: sticky; top: 110px; } .harta2 { aspect-ratio: 1 / 1.05; background: #e7e9e4; position: relative; overflow: hidden; } .harta2 svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .harta2 .sosea { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; } .harta2 .parcurs { fill: none; stroke: var(--chihlimbar-d); stroke-width: 3; stroke-linecap: round; } .harta2 .forestier { fill: none; stroke: #8a6a3c; stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
+    .harta2 text { font: 500 12px var(--sans); letter-spacing: .08em; fill: #55616d; } .harta2 circle { fill: var(--zapada); stroke: #55616d; stroke-width: 1.5; } .harta2 .munte { fill: rgba(60,90,70,.12); } .harta2 .tinta { fill: var(--ink); stroke: none; }
+    .iarna-n { margin-top: 20px; padding: 22px 24px; background: var(--ink); color: var(--zapada); } .iarna-n b { font: 500 1.4rem var(--serif); display: block; margin-bottom: 6px; } .iarna-n p { color: #c9d1d8; }
+    .stiut { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: clamp(30px, 5vw, 60px); border-top: 1px solid rgba(243,241,236,.16); } .stiut div { padding: 26px 26px 26px 0; border-bottom: 1px solid rgba(243,241,236,.16); } .stiut dt { font: 500 .72rem var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #9fabb6; } .stiut dd { font: 400 1.5rem/1.25 var(--serif); margin-top: 6px; } .stiut dd small { display: block; font: 400 .9rem/1.5 var(--sans); color: #9fabb6; margin-top: 6px; }
+    .faq { max-width: 880px; margin-top: 40px; border-top: 1px solid var(--text); } details { border-bottom: 1px solid var(--linie); } summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; font: 500 1.5rem/1.25 var(--serif); } summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; flex: none; width: 16px; height: 16px; margin-top: 8px; background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat; transition: transform .4s var(--lent); } details[open] summary::after { transform: rotate(135deg); } details p { padding: 0 0 24px; color: var(--text-2); max-width: 64ch; }
+    .scrie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 100px); } .scrie form { display: grid; gap: 26px; } .scrie .mare a { display: block; font: 300 clamp(1.8rem, 3.6vw, 3rem)/1.2 var(--serif); text-decoration: none; } .scrie .mare a:hover { color: var(--chihlimbar-d); }
+    @media (max-width: 900px) { .drum2, .scrie { grid-template-columns: minmax(0, 1fr); } .lipit { position: static; } .stiut { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Cum ajungi</p><h1 data-cuvinte>86 de kilometri de la Oradea. Ultimii trei, <em>încet</em>.</h1><p class="lead" data-urca>Drumul durează cam o oră și patruzeci de minute. Nu te lua după navigație la final: după barieră urmezi doar săgețile de lemn.</p></div>
+    <section style="padding-top:0"><div class="wrap drum2">
+      <ol class="etape" id="etape">
+        <li><p class="km">Kilometrul 0</p><h3>Oradea</h3><p>Ieși din oraș pe DN76, spre Beiuș și Deva. Fă plinul aici, dacă n-ai apucat.</p></li>
+        <li><p class="km">Kilometrul 52 · 55 de minute</p><h3>Beiuș</h3><p>Ultima benzinărie și ultimul supermarket. Dacă vrei ceva anume de băut sau de ronțăit, ia-l de aici.</p></li>
+        <li><p class="km">Kilometrul 74 · 1 h 20</p><h3>Budureasa</h3><p>Faci stânga la biserica de lemn, spre Stâna de Vale. De aici drumul urcă prin pădure, cu serpentine.</p></li>
+        <li><p class="km">Kilometrul 83 · 1 h 30</p><h3>Bariera și parcarea</h3><p>Se termină asfaltul. Sună-ne când ajungi aici: fie urci singur, fie te luăm noi cu mașina de teren.</p></li>
+        <li><p class="km">Kilometrul 86 · 1 h 40</p><h3>Brumar</h3><p>Ai ajuns. Lași bagajele la ușă, iar ceaiul e deja pe sobă.</p></li>
+      </ol>
+      <div class="lipit"><div class="harta2"><svg viewBox="0 0 400 420" role="img" aria-label="Schema drumului de la Oradea la Brumar, prin Beiuș și Budureasa"><path class="munte" d="M210 60 Q300 20 390 70 L400 300 Q300 330 230 250Z"/><path class="sosea" id="sosea" d="M40 380 C 70 320, 90 300, 120 250 S 170 200, 200 190 S 250 170, 280 150"/><path class="parcurs" id="parcurs" d="M40 380 C 70 320, 90 300, 120 250 S 170 200, 200 190 S 250 170, 280 150"/><path class="forestier" d="M280 150 C 300 130, 300 110, 322 96"/>
+        <circle cx="40" cy="380" r="6"/><text x="54" y="392">Oradea</text><circle cx="120" cy="250" r="6"/><text x="134" y="262">Beiuș</text><circle cx="200" cy="190" r="6"/><text x="150" y="176">Budureasa</text><circle cx="280" cy="150" r="5"/><text x="292" y="166">bariera</text>
+        <path class="tinta" d="M312 100 v-10 l10 -8 l10 8 v10Z"/><text x="304" y="84" text-anchor="end" style="font:500 15px var(--serif);letter-spacing:.2em;fill:var(--ink)">BRUMAR</text></svg></div>
+        <div class="iarna-n"><b>Iarna, din noiembrie până în aprilie</b><p>După barieră ai nevoie de 4×4 sau de lanțuri. Transferul nostru de la barieră e gratuit; din Oradea costă 600 de lei, dus și întors.</p></div></div>
+    </div></section>
+    <section class="noapte"><div class="wrap"><p class="eticheta">De știut înainte</p><h2 data-cuvinte>Câteva lucruri care <em>contează</em>.</h2>
+      <dl class="stiut"><div data-urca><dt>Sosire</dt><dd>de la 15:00<small>Dacă ajungi mai devreme, lași bagajele și ieși pe potecă.</small></dd></div><div data-urca style="--k:1"><dt>Plecare</dt><dd>până la 11:00<small>Sau la 15:00, cu plecare târzie, dacă e liberă camera.</small></dd></div><div data-urca style="--k:2"><dt>Plată</dt><dd>card sau numerar<small>Avans de 30% la confirmare, prin transfer bancar.</small></dd></div><div data-urca><dt>Liniște</dt><dd>după ora 22:00<small>Fără muzică afară. Pentru asta vin oamenii aici.</small></dd></div><div data-urca style="--k:1"><dt>Cel mai apropiat magazin</dt><dd>34 km, în Beiuș<small>La cabană găsești vin, bere și lucruri de bază.</small></dd></div><div data-urca style="--k:2"><dt>Coordonate</dt><dd>46.6903, 22.6217<small>Pune-le în navigație doar până la barieră.</small></dd></div></dl></div></section>
+    <section><div class="wrap"><p class="eticheta">Întrebări frecvente</p><h2 data-cuvinte>Ce ne întreabă oamenii <em>înainte să vină</em>.</h2><div class="faq" data-urca><details><summary>Pot ajunge cu o mașină obișnuită?</summary><p>Din mai până în octombrie, da: ultimii trei kilometri sunt drum forestier pietruit, se merge încet. Din noiembrie până în aprilie ai nevoie de 4×4 sau de lanțuri. Dacă nu ai, lași mașina la barieră, în parcarea păzită, și te urcăm noi.</p></details><details><summary>Există semnal și internet?</summary><p>Semnal la telefon prinzi pe terasă și, cu noroc, în camerele dinspre creastă. Wi-Fi este doar în sala cu foc. Camerele nu au nici Wi-Fi, nici televizor: asta e ideea.</p></details><details><summary>Pot veni cu copii?</summary><p>Da. Camera Familiei și Apartamentul cu Șemineu primesc câte doi copii, Camera Creastă unul. Avem pătuț, scaun înalt, sănii și un colț cu cărți. Copiii sub 3 ani stau gratuit.</p></details><details><summary>Pot veni cu câinele?</summary><p>Da, în Camera Brad și în Apartamentul cu Șemineu, pentru 40 de lei pe noapte. Primește pătură, bol și un loc lângă sobă. În sala de mese stă în lesă.</p></details><details><summary>Ce se întâmplă dacă ninge mult și nu pot pleca?</summary><p>Se întâmplă de două-trei ori pe iarnă. Drumul e curățat de obicei până la prânz. Dacă rămâi o noapte în plus din cauza zăpezii, noaptea aceea e din partea casei.</p></details><details><summary>Mănânc fără carne, fără gluten sau am o alergie.</summary><p>Scrie la rezervare, la «Ceva ce ar trebui să știm». Maria gătește separat, dar are nevoie să afle cu o zi înainte, fiindcă cel mai apropiat magazin e la 34 de kilometri.</p></details></div></div></section>
+    <section id="scrie" style="padding-top:0"><div class="wrap scrie">
+      <div class="mare"><p class="eticheta">Scrie-ne</p><a href="tel:+40750210645">0750 210 645</a><a href="#scrie">salut@brumar.example</a><p class="lead" style="margin-top:22px">Răspundem zilnic între 8:00 și 22:00. La telefon răspunde Ana sau Mihai, cei care țin cabana.</p></div>
+      <form id="form" novalidate><div><label for="nume">Nume</label><input type="text" id="nume" autocomplete="name" maxlength="60"></div><div><label for="tel">Telefon sau e-mail</label><input type="text" id="tel" maxlength="80"></div><div><label for="msg">Ce vrei să afli</label><textarea id="msg" maxlength="500"></textarea></div><div><button class="btn" type="submit">Trimite mesajul <i>→</i></button><p class="eroare" id="eroare" role="alert" hidden></p></div></form>
+    </div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), et = $("etape"), li = [...et.children], p = $("parcurs"), L = p.getTotalLength(); p.style.strokeDasharray = L;
+    /* linia drumului se umple pe măsură ce cobori prin etape */
+    function mergi() { const r = et.getBoundingClientRect(), f = Brumar.redus ? 1 : Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height)); et.style.setProperty("--f", f.toFixed(3)); p.style.strokeDashoffset = L * (1 - Math.min(1, f * 1.1)); li.forEach((x) => x.classList.toggle("trecut", x.getBoundingClientRect().top < innerHeight * .6)); }
+    addEventListener("scroll", mergi, { passive: true }); addEventListener("resize", mergi); mergi();
+    $("form").addEventListener("submit", (e) => { e.preventDefault(); const n = $("nume").value.trim(), t = $("tel").value.trim(), m = $("msg").value.trim(), lipsa = !n ? ["Scrie numele tău.", "nume"] : !t ? ["Scrie un telefon sau un e-mail la care îți putem răspunde.", "tel"] : !m ? ["Scrie ce vrei să afli.", "msg"] : null;
+      if (lipsa) { $("eroare").textContent = lipsa[0]; $("eroare").hidden = false; return $(lipsa[1]).focus(); } $("eroare").hidden = true;
+      Demo.openWa("Brumar", `Bună ziua! Sunt ${n}.\n\n${m}\n\nÎmi puteți răspunde la: ${t}`); });
+  })();
+  </script>
+</body>
+</html>

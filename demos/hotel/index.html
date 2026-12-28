@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ro" data-moment="zi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Brumar · Cabană-hotel cu nouă camere în Munții Apuseni</title>
+  <meta name="description" content="Brumar este o cabană-hotel cu nouă camere la 1.104 m în Munții Apuseni, Bihor: ciubăr, saună, bucătărie locală și rezervare online cu zilele libere la vedere.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..600;1,300..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    @property --cer-1 { syntax: "<color>"; inherits: true; initial-value: #6fa8d6; }
+    @property --cer-2 { syntax: "<color>"; inherits: true; initial-value: #dcebf5; }
+    html { transition: --cer-1 2.2s ease, --cer-2 2.2s ease; }
+    :root { --cabana: #3b2c22; } [data-moment=zori] { --cabana: #32261f; } [data-moment=apus] { --cabana: #140f1c; } [data-moment=noapte] { --cabana: #04070d; }
+
+    /* ---------- Intrarea: cerul, munții și cabana ---------- */
+    .intrare { height: 230vh; --p: 0; --mx: 0; position: relative; }
+    .cer { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; background: linear-gradient(var(--cer-1), var(--cer-2) 78%); color: var(--pe-cer); transition: color 1.6s; }
+    .astru { position: absolute; left: var(--astru-x); top: var(--astru-y); width: clamp(54px, 7vw, 96px); aspect-ratio: 1; border-radius: 50%; background: var(--astru); box-shadow: var(--astru-r); transform: translate(-50%, calc(-50% + var(--p) * -60px)); transition: left 2.2s var(--lent), top 2.2s var(--lent), background 2.2s, box-shadow 2.2s; }
+    .scena { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .scena g[data-strat] { transform-box: view-box; transform-origin: 1012px 688px; transition: fill 2.2s ease; }
+    .scena .s1 { fill: var(--m1); transform: translateX(calc(var(--mx) * -4px)) scale(calc(1 + var(--p) * .06)); }
+    .scena .s2 { fill: var(--m2); transform: translateX(calc(var(--mx) * -9px)) scale(calc(1 + var(--p) * .14)); }
+    .scena .s3 { fill: var(--m3); transform: translateX(calc(var(--mx) * -16px)) scale(calc(1 + var(--p) * .42)); }
+    .scena .s4 { fill: var(--m4); transform: translateX(calc(var(--mx) * -26px)) scale(calc(1 + var(--p) * 2.6)); }
+    .scena .cab { fill: var(--cabana); transition: fill 2.2s; } .scena .geam { fill: var(--geam); transition: fill 2.2s; } .scena .halou { fill: #ffcc66; opacity: calc(var(--lumina) * .55); transition: opacity 2.2s; }
+    .scena .stele { opacity: var(--stele); transition: opacity 2.2s; fill: #fff; } .stea { animation: clipeste 3.4s ease-in-out infinite; } @keyframes clipeste { 50% { opacity: .25; } }
+    .scena .cazatoare { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 90 400; stroke-dashoffset: 90; opacity: var(--stele); animation: cade 11s linear infinite; } @keyframes cade { 0%, 86% { stroke-dashoffset: 90; } 94%, 100% { stroke-dashoffset: -400; } }
+    .fum circle { fill: var(--ceata); filter: blur(4px); animation: fum 7s linear infinite; transform-box: fill-box; transform-origin: center; } @keyframes fum { from { transform: translate(0, 0) scale(.4); opacity: .0; } 15% { opacity: .8; } to { transform: translate(46px, -150px) scale(2.6); opacity: 0; } }
+    .ceata { position: absolute; left: -30%; width: 160%; height: 22%; background: radial-gradient(ellipse at center, var(--ceata), transparent 68%); filter: blur(10px); animation: plutire 46s linear infinite alternate; transition: background 2.2s; pointer-events: none; }
+    .ceata.a { bottom: 26%; } .ceata.b { bottom: 12%; animation-duration: 64s; animation-direction: alternate-reverse; opacity: .8; } @keyframes plutire { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+    .ninsoare { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .ninsoare i { position: absolute; top: -12px; border-radius: 50%; background: #fff; animation: ninge linear infinite; } @keyframes ninge { to { transform: translate3d(var(--dx), 104vh, 0); } }
+    .cer__text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; padding-bottom: 22vh; opacity: calc(1 - var(--p) * 3.2); transform: translateY(calc(var(--p) * -110px)); }
+    .cer h1 { max-width: 11ch; } .cer h1 em { color: inherit; }
+    .acum { margin-top: 26px; font: 400 1.15rem/1.5 var(--sans); max-width: 36ch; min-height: 3em; } .acum b { display: block; font: 500 .78rem var(--sans); letter-spacing: .22em; text-transform: uppercase; margin-bottom: 8px; opacity: .8; }
+    .cer .eticheta { color: inherit; opacity: .85; }
+    /* comutatorul de oră: un panou cu patru butoane, ca să fie limpede că se apasă */
+    .momente { position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); z-index: 3; width: 190px; padding: 14px; background: rgba(15,24,32,.62); backdrop-filter: blur(14px); color: var(--zapada); opacity: calc(1 - var(--p) * 3.2); }
+    .momente > p { font: 500 .72rem/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #c9d1d8; margin: 2px 2px 12px; display: flex; align-items: center; gap: 8px; }
+    .momente > p::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--chihlimbar); animation: bate 2s ease-in-out infinite; } @keyframes bate { 50% { transform: scale(1.7); opacity: .35; } }
+    #momente { display: grid; gap: 6px; }
+    #momente button { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; text-align: left; box-shadow: inset 0 0 0 1px rgba(243,241,236,.3); font: 500 .95rem/1 var(--sans); transition: background .25s, color .25s, box-shadow .25s, transform .25s var(--ease); }
+    #momente button small { font: 400 .8rem var(--sans); color: #9fabb6; font-variant-numeric: tabular-nums; transition: color .25s; } #momente svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    #momente button:hover { background: rgba(243,241,236,.16); box-shadow: inset 0 0 0 1px var(--zapada); transform: translateX(-4px); }
+    #momente [aria-pressed=true] { background: var(--chihlimbar); color: var(--ink); box-shadow: none; } #momente [aria-pressed=true] small { color: var(--ink); }
+    .rapid { position: absolute; left: 0; right: 0; bottom: clamp(18px, 4vh, 44px); z-index: 3; opacity: calc(1 - var(--p) * 4); }
+    .rapid .in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; background: rgba(15,24,32,.78); backdrop-filter: blur(14px); color: var(--zapada); padding: 16px 16px 16px 26px; }
+    .rapid b { font: 500 .76rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #9fabb6; } .rapid ul { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+    .rapid ul a { display: block; padding: 10px 16px; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(243,241,236,.28); line-height: 1.25; transition: background .25s, color .25s; } .rapid ul a small { display: block; font-size: .8rem; color: #9fabb6; } .rapid ul a:hover { background: var(--zapada); color: var(--ink); } .rapid ul a:hover small { color: var(--text-2); }
+    .coboara { position: absolute; left: 50%; bottom: 150px; width: 1px; height: 54px; background: currentColor; opacity: calc(.5 - var(--p) * 3); transform-origin: top; animation: coboara 2.4s var(--lent) infinite; } @keyframes coboara { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+    /* fereastra aprinsă prin care „intri” în pagină */
+    .fereastra { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--zapada); transform: scale(0); pointer-events: none; z-index: 4; will-change: transform; }
+
+    /* ---------- Bun venit ---------- */
+    .bun { padding-top: clamp(40px, 6vw, 80px); } .bun__in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(30px, 6vw, 100px); align-items: end; }
+    .bun h2 { font-size: clamp(2.1rem, 4.4vw, 4rem); line-height: 1.08; } .bun .lead { margin-bottom: 26px; }
+    .cifre { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; margin-top: clamp(50px, 7vw, 100px); padding-top: 34px; border-top: 1px solid var(--linie); }
+    .cifre b { display: block; font: 300 clamp(2.6rem, 5vw, 4.6rem)/1 var(--serif); } .cifre span { font-size: .92rem; color: var(--text-2); }
+
+    /* ---------- Camere: șir care se trage cu mouse-ul ---------- */
+    .cam { overflow: hidden; } .cam__cap { display: flex; justify-content: space-between; align-items: end; gap: 20px 40px; flex-wrap: wrap; margin-bottom: clamp(34px, 5vw, 60px); }
+    .sageti { display: flex; gap: 10px; } .sageti button { width: 54px; height: 54px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(243,241,236,.3); transition: background .25s, color .25s; } .sageti button:hover { background: var(--zapada); color: var(--ink); }
+    .sir { display: flex; gap: clamp(16px, 2vw, 30px); overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--pad) 10px; scrollbar-width: none; cursor: grab; } .sir::-webkit-scrollbar { display: none; } .sir.trage { cursor: grabbing; scroll-snap-type: none; } .sir.trage a { pointer-events: none; }
+    .sir article { flex: 0 0 clamp(270px, 28vw, 400px); scroll-snap-align: start; } .sir .cadru { aspect-ratio: 4 / 5; margin-bottom: 22px; } .sir a { text-decoration: none; display: block; }
+    .sir .cadru::after { content: "Vezi camera →"; position: absolute; inset: auto 0 0; padding: 18px; font: 500 .78rem var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink); background: var(--chihlimbar); transform: translateY(101%); transition: transform .5s var(--lent); z-index: 2; } .sir a:hover .cadru::after, .sir a:focus-visible .cadru::after { transform: none; }
+    .sir h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; } .sir h3 small { font: 400 .9rem var(--sans); color: #9fabb6; white-space: nowrap; } .sir p { color: #9fabb6; margin-top: 6px; } .sir .de-la { margin-top: 14px; font: 500 .8rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--chihlimbar); }
+    .mers { height: 1px; background: rgba(243,241,236,.2); margin: 40px var(--pad) 0; } .mers i { display: block; height: 3px; margin-top: -1px; background: var(--chihlimbar); width: 20%; transform-origin: left; }
+
+    /* ---------- O zi la Brumar ---------- */
+    .ozi__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 100px); align-items: center; }
+    .ozi ol { margin-top: 40px; border-top: 1px solid var(--linie); } .ozi li button { width: 100%; text-align: left; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 18px; padding: 22px 0; border-bottom: 1px solid var(--linie); transition: padding .5s var(--lent); }
+    .ozi time { font: 400 1.5rem var(--serif); color: var(--text-2); } .ozi li b { font: 500 1.5rem/1.2 var(--serif); } .ozi li span { grid-column: 2; color: var(--text-2); max-height: 0; overflow: hidden; opacity: 0; transition: max-height .6s var(--lent), opacity .5s; }
+    .ozi [aria-pressed=true] { padding-left: 18px; box-shadow: inset 3px 0 var(--chihlimbar); } .ozi [aria-pressed=true] span { max-height: 8em; opacity: 1; } .ozi [aria-pressed=true] time { color: var(--chihlimbar-d); }
+    .mic-cer { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(var(--cer-1), var(--cer-2)); } .mic-cer .astru { width: 64px; } .mic-cer svg { position: absolute; inset: auto 0 0; width: 100%; height: 62%; }
+    .mic-cer .f1 { fill: var(--m2); transition: fill 2.2s; } .mic-cer .f2 { fill: var(--m3); transition: fill 2.2s; } .mic-cer .f3 { fill: var(--m4); transition: fill 2.2s; } .mic-cer .stele { opacity: var(--stele); transition: opacity 2.2s; fill: #fff; }
+    .mic-cer p { position: absolute; left: 24px; top: 22px; font: 500 .76rem var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--pe-cer); transition: color 1.6s; }
+
+    /* ---------- Experiențe ---------- */
+    .exp__gr { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: clamp(40px, 6vw, 80px); align-items: start; }
+    .exp__gr a { text-decoration: none; display: block; } .exp__gr a:nth-child(1) { grid-column: 1 / 6; } .exp__gr a:nth-child(2) { grid-column: 6 / 10; margin-top: 16%; } .exp__gr a:nth-child(3) { grid-column: 10 / 13; margin-top: 6%; }
+    .exp__gr .cadru { aspect-ratio: 3 / 4; margin-bottom: 20px; } .exp__gr a:nth-child(2) .cadru { aspect-ratio: 1; } .exp__gr p { color: var(--text-2); margin-top: 6px; } .exp__gr a:hover h3 { color: var(--chihlimbar-d); }
+
+    /* ---------- Recenzii ---------- */
+    .voci { text-align: center; } .voci blockquote { margin: 0 auto; max-width: 22ch; font: 300 italic clamp(1.9rem, 4vw, 3.6rem)/1.12 var(--serif); min-height: 4.6em; display: grid; place-items: center; }
+    .voci cite { display: block; margin-top: 26px; font: 500 .78rem var(--sans); letter-spacing: .2em; text-transform: uppercase; font-style: normal; color: #9fabb6; }
+    .voci .puncte { display: flex; justify-content: center; gap: 10px; margin-top: 36px; } .voci .puncte button { width: 34px; height: 24px; display: grid; place-items: center; } .voci .puncte button::before { content: ""; width: 100%; height: 1px; background: #9fabb6; transition: height .3s, background .3s; } .voci .puncte [aria-pressed=true]::before { height: 3px; background: var(--chihlimbar); }
+    .voci .q { transition: opacity .5s, transform .6s var(--ease); } .voci .q.schimb { opacity: 0; transform: translateY(14px); }
+
+    .oferta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 50px; align-items: center; padding: clamp(30px, 5vw, 60px); background: var(--hartie); border: 1px solid var(--linie); } .oferta h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); }
+
+    @media (max-width: 900px) {
+      .bun__in, .ozi__in, .oferta { grid-template-columns: minmax(0, 1fr); } .cifre { grid-template-columns: 1fr 1fr; }
+      .momente { top: auto; bottom: 150px; left: var(--pad); right: var(--pad); width: auto; transform: none; padding: 10px; } .momente > p { margin-bottom: 8px; } #momente { grid-template-columns: repeat(4, 1fr); } #momente button { grid-template-columns: 1fr; justify-items: center; gap: 5px; padding: 9px 2px; font-size: .84rem; } #momente button small { display: none; } #momente button:hover { transform: none; }
+      .cer__text { justify-content: flex-start; padding-top: 110px; } .coboara { display: none; } .rapid .in { padding: 12px; gap: 10px; } .rapid b { display: none; } .rapid ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1 1 100%; } .rapid ul a { padding: 8px 12px; font-size: .92rem; white-space: nowrap; } .rapid .btn { flex: 1; padding: 13px; }
+      .exp__gr a:nth-child(n) { grid-column: 1 / -1; margin-top: 0; } .mic-cer { aspect-ratio: 5 / 4; }
+    }
+    @media (prefers-reduced-motion: reduce) { .intrare { height: auto; } .cer { position: relative; } .fereastra, .ninsoare { display: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="intrare" id="intrare">
+      <section class="cer" aria-label="Brumar, cabană-hotel în Munții Apuseni" style="padding:0">
+        <div class="astru" aria-hidden="true"></div>
+        <svg class="scena" id="scena" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+        <div class="ceata a" aria-hidden="true"></div><div class="ceata b" aria-hidden="true"></div>
+        <div class="ninsoare" id="ninsoare" aria-hidden="true"></div>
+        <div class="wrap cer__text">
+          <p class="eticheta">Cabană-hotel · Munții Apuseni · 1.104 m</p>
+          <h1 data-cuvinte>Aici se aude <em>zăpada</em> căzând.</h1>
+          <p class="acum" aria-live="polite"><b id="acum-t"></b><span id="acum-s"></span></p>
+        </div>
+        <div class="momente" role="group" aria-labelledby="mom-t"><p id="mom-t">Schimbă ora zilei</p><div id="momente"></div></div>
+        <i class="coboara" aria-hidden="true"></i>
+        <div class="rapid"><div class="wrap"><div class="in"><b>Când vii?</b><ul id="rapid"></ul><a class="btn" href="rezervare.html">Alte zile <i>→</i></a></div></div></div>
+        <i class="fereastra" id="fereastra" aria-hidden="true"></i>
+      </section>
+    </div>
+
+    <section class="bun">
+      <div class="wrap">
+        <div class="bun__in">
+          <h2 data-cuvinte>Nouă camere, un foc în mijlocul casei și <em>niciun televizor</em>. Restul e pădure.</h2>
+          <div data-urca><p class="lead">Brumar e o cabană de lemn ridicată în 2019 într-o poiană din Apuseni, la o oră și jumătate de Oradea. Ultimii trei kilometri sunt drum forestier: tocmai de aceea e liniște.</p><a class="leg" href="contact.html">Cum ajungi</a></div>
+        </div>
+        <div class="cifre"><div data-urca><b><span data-numar="1104">0</span> m</b><span>altitudine, deasupra ceții din vale</span></div><div data-urca style="--k:1"><b data-numar="9">0</b><span>camere, cel mult 22 de oaspeți</span></div><div data-urca style="--k:2"><b><span data-numar="3">0</span> km</b><span>de drum forestier până la asfalt</span></div><div data-urca style="--k:3"><b data-numar="0">0</b><span>televizoare. Semnal la telefon, cu noroc.</span></div></div>
+      </div>
+    </section>
+
+    <section class="cam noapte">
+      <div class="wrap cam__cap"><div><p class="eticheta">Camerele</p><h2 data-cuvinte>Cinci feluri de a <em>dormi bine</em>.</h2></div><div class="sageti"><button type="button" data-sir="-1" aria-label="Camerele dinainte">←</button><button type="button" data-sir="1" aria-label="Camerele următoare">→</button></div></div>
+      <div class="sir" id="sir" tabindex="0" aria-label="Camerele, se derulează pe orizontală"></div>
+      <div class="mers" aria-hidden="true"><i id="mers"></i></div>
+    </section>
+
+    <section class="ozi">
+      <div class="wrap ozi__in">
+        <div><p class="eticheta">O zi la Brumar</p><h2 data-cuvinte>Ceasul îl dă <em>lumina</em>.</h2><ol id="ozi"></ol></div>
+        <div class="mic-cer cadru" aria-hidden="true"><div class="in" style="background:linear-gradient(var(--cer-1), var(--cer-2));transition:none"></div><div class="astru"></div><p id="ozi-et"></p>
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none"><g class="stele" id="stele-mici"></g><path class="f1" d="M0 120 L40 90 L90 130 L150 60 L210 120 L260 80 L320 130 L370 100 L400 120 V300 H0Z"/><path class="f2" d="M0 190 L60 150 L120 180 L190 130 L250 180 L310 150 L400 190 V300 H0Z"/><path class="f3" d="M0 250 Q100 200 200 236 T400 226 V300 H0Z"/></svg></div>
+      </div>
+    </section>
+
+    <section class="exp" style="padding-top:0">
+      <div class="wrap">
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap"><div><p class="eticheta">Ce faci aici</p><h2 data-cuvinte>Puțin. Și e <em>destul</em>.</h2></div><a class="leg" href="experiente.html" data-urca>Toate experiențele</a></div>
+        <div class="exp__gr">
+          <a href="experiente.html#bucatarie"><figure class="cadru"><img src="img/masa.jpg" alt="Masa lungă din sala cu foc, seara, cu supă aburind și pâine" loading="lazy"></figure><h3>Bucătăria</h3><p>Micul dejun e inclus. Seara, un singur meniu, gătit din ce aduc sătenii din vale.</p></a>
+          <a href="experiente.html#apa-si-foc"><figure class="cadru" style="--k:1"><img src="img/ciubar.jpg" alt="Ciubărul aburind în zăpadă, la apus, cu creasta în spate" loading="lazy"></figure><h3>Ciubărul și sauna</h3><p>Apă la 38 de grade, afară sunt minus opt. Sauna e la zece pași.</p></a>
+          <a href="experiente.html#trasee"><figure class="cadru" style="--k:2"><img src="img/rachete.jpg" alt="Doi oameni cu rachete de zăpadă pe o creastă" loading="lazy"></figure><h3>Trasee</h3><p>Patru poteci pleacă din fața ușii.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="voci noapte">
+      <div class="wrap"><p class="eticheta" style="justify-content:center">Nota 4,9 din 318 recenzii</p>
+        <div class="q" id="voce" aria-live="polite"><blockquote></blockquote><cite></cite></div>
+        <div class="puncte" id="puncte" role="group" aria-label="Alege recenzia"></div></div>
+    </section>
+
+    <section><div class="wrap"><div class="oferta" data-urca><div><p class="eticheta">Ofertă de iarnă</p><h2>Trei nopți la preț de două, de duminică până joi.</h2><p class="lead" style="margin-top:14px">Până la 15 martie, cu mic dejun și o seară de ciubăr incluse.</p></div><a class="btn" href="oferte.html">Vezi ofertele <i>→</i></a></div></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="sejur.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), R = Brumar.zar;
+    /* ---------- Scena: patru creste, brazi și cabana, desenate din calcul ---------- */
+    const creasta = (baza, amp, f, faza, ascutit) => { let d = `M-80 900 L-80 ${baza}`; for (let x = -80; x <= 1520; x += 16) { const s = Math.sin(x * f + faza) * .55 + Math.sin(x * f * 2.3 + faza * 1.7) * .3 + Math.sin(x * f * 5.1 + faza) * .15; d += ` L${x} ${(baza - amp * (ascutit ? 1 - Math.abs(s) * 1.6 + .2 : s)).toFixed(1)}`; } return d + " L1520 900Z"; };
+    const yFata = (x) => 742 - 30 * (Math.sin(x * .0042 + 1.1) * .55 + Math.sin(x * .00966 + 1.87) * .3 + Math.sin(x * .0214 + 1.1) * .15);
+    const brad = (x, y, h) => { const w = h * .34; let d = ""; for (let i = 0; i < 4; i++) { const yy = y - h * .16 - i * h * .2, ww = w * (1 - i * .2); d += `M${x - ww} ${yy} L${x} ${yy - h * .34} L${x + ww} ${yy}Z`; } return d + `M${x - 2} ${y} h4 v${-h * .2} h-4Z`; };
+    let brazi3 = "", brazi4 = "";
+    for (let i = 0; i < 46; i++) { const x = -40 + R(i + 3) * 1520, y = 640 - 44 * (Math.sin(x * .0052 + 2.4) * .55 + Math.sin(x * .01196 + 4.08) * .3 + Math.sin(x * .02652 + 2.4) * .15); brazi3 += brad(x, y + 6, 26 + R(i + 90) * 30); }
+    for (let i = 0; i < 34; i++) { const x = -40 + R(i + 40) * 1520; if (x > 890 && x < 1140) continue; brazi4 += brad(x, yFata(x) + 8, 60 + R(i + 200) * 80); }
+    const cx = 1012, cy = yFata(1012) + 4;
+    let stele = ""; for (let i = 0; i < 120; i++) stele += `<circle class="stea" cx="${(R(i + 500) * 1440).toFixed(0)}" cy="${(R(i + 700) * 520).toFixed(0)}" r="${(.5 + R(i + 900) * 1.3).toFixed(1)}" style="animation-delay:${(R(i + 30) * -4).toFixed(1)}s"/>`;
+    $("scena").innerHTML = `<g class="stele">${stele}</g><path class="cazatoare" d="M260 90 L560 250"/>
+      <g data-strat class="s1"><path d="${creasta(470, 120, .0031, .4, true)}"/></g><g data-strat class="s2"><path d="${creasta(545, 84, .0044, 3.1, true)}"/></g>
+      <g data-strat class="s3"><path d="${creasta(640, 44, .0052, 2.4)}"/><path d="${brazi3}"/></g>
+      <g data-strat class="s4"><path d="${creasta(742, 30, .0042, 1.1)}"/><path d="${brazi4}"/>
+        <g transform="translate(${cx} ${cy})"><g class="fum"><circle cx="46" cy="-96" r="7"/><circle cx="46" cy="-96" r="7" style="animation-delay:-2.3s"/><circle cx="46" cy="-96" r="7" style="animation-delay:-4.6s"/></g>
+          <ellipse class="halou" cx="0" cy="-30" rx="130" ry="70" style="filter:blur(22px)"/>
+          <path class="cab" d="M-86 0 V-46 L0 -104 L86 -46 V0Z M-104 -40 L0 -112 L104 -40 L96 -30 L0 -98 L-96 -30Z M38 -106 h16 v34 h-16Z"/>
+          <rect class="geam" id="geam" x="-13" y="-70" width="26" height="24" rx="1"/><rect class="geam" x="-64" y="-34" width="22" height="22"/><rect class="geam" x="-30" y="-34" width="22" height="22"/><rect class="geam" x="42" y="-34" width="22" height="22"/><path class="cab" d="M-1.2 -70 h2.4 v24 h-2.4Z M-13 -59 h26 v2.4 h-26Z" style="opacity:.6"/></g></g>`;
+    /* ninge doar iarna, după calendarul adevărat */
+    if ([11, 0, 1, 2].includes(new Date().getMonth()) && !Brumar.redus) $("ninsoare").innerHTML = Array.from({ length: innerWidth < 700 ? 26 : 54 }, (_, i) => { const s = 2 + R(i + 11) * 4; return `<i style="left:${(R(i + 60) * 104 - 2).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;opacity:${(.35 + R(i + 5) * .6).toFixed(2)};--dx:${(R(i + 8) * 120 - 40).toFixed(0)}px;animation-duration:${(9 + R(i + 77) * 14).toFixed(1)}s;animation-delay:${(R(i + 21) * -20).toFixed(1)}s"></i>`; }).join("");
+
+    /* ---------- Momentul zilei ---------- */
+    const ACUM = { zori: "Se face cafeaua. Ceața încă stă în vale.", zi: "Soare pe creastă și zăpadă neatinsă pe poteci.", apus: "Se aprind ferestrele. Ciubărul e deja cald.", noapte: "Doar focul și vreo trei mii de stele." };
+    const ZI = [["zori", "07:30", "Mic dejun fără grabă", "Pâine coaptă în casă, ouă de la vecini, miere de salcâm și cafea la ibric. Servim până la 10:30."], ["zi", "11:00", "Poteci din fața ușii", "Rachete de zăpadă iarna, bocanci vara. Îți dăm hartă, termos cu ceai și un sandviș pentru drum."], ["apus", "17:30", "Ciubăr și saună", "Apa are 38 de grade. Te uiți cum se înroșește creasta, apoi treci în saună."], ["noapte", "21:00", "Foc și stele", "După cină rămâi lângă șemineu sau ieși pe terasă. Fără lumini în jur, Calea Lactee se vede cu ochiul liber."]];
+    const ICO = { zori: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.2 10.2l1.6 1.6M18.8 10.2l-1.6 1.6M12 3l-2 2M12 3l2 2"/>', zi: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>', apus: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 3v6M5.2 10.2l1.6 1.6M18.8 10.2l-1.6 1.6M10 7l2 2 2-2"/>', noapte: '<path d="M20 14.5A8 8 0 0 1 9.500 4a7 7 0 1 0 10.500 10.500Z"/><path d="M17 4v3M15.500 5.500h3"/>' };
+    function moment(m, deMana) {
+      Brumar.pune(m); const real = Brumar.dupaCeas() === m;
+      $("acum-t").textContent = real ? "Acum, la Brumar" : Brumar.MOMENTE[m] + " la Brumar"; $("acum-s").textContent = ACUM[m];
+      $("momente").innerHTML = Object.entries(Brumar.MOMENTE).map(([k, n]) => `<button type="button" data-moment-b="${k}" aria-pressed="${k === m}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>${n}<small>${ZI.find((z) => z[0] === k)[1]}</small></button>`).join("");
+      $("ozi").innerHTML = ZI.map(([k, ora, t, d]) => `<li><button type="button" data-moment-b="${k}" aria-pressed="${k === m}"><time>${ora}</time><b>${t}</b><span>${d}</span></button></li>`).join("");
+      $("ozi-et").textContent = ZI.find((z) => z[0] === m)[1] + " · " + Brumar.MOMENTE[m];
+      if (deMana) deMana.querySelector(`[data-moment-b="${m}"]`)?.focus({ preventScroll: true });
+    }
+    document.addEventListener("click", (e) => { const b = e.target.closest("[data-moment-b]"); if (b) moment(b.dataset.momentB, b.closest("#momente, #ozi")); });
+    $("stele-mici").innerHTML = Array.from({ length: 40 }, (_, i) => `<circle cx="${(R(i + 1) * 400).toFixed(0)}" cy="${(R(i + 50) * 150).toFixed(0)}" r="${(.4 + R(i + 9)).toFixed(1)}"/>`).join("");
+    moment(Brumar.moment);
+
+    /* ---------- Coborâre: camera se apropie și intră pe fereastra aprinsă ---------- */
+    const intrare = $("intrare"), fer = $("fereastra");
+    function apropie() {
+      const r = intrare.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      intrare.style.setProperty("--p", p.toFixed(4));
+      if (Brumar.redus) return;
+      const g = $("geam").getBoundingClientRect(), c = document.querySelector(".cer").getBoundingClientRect(), q = Math.max(0, (p - .5) / .5);
+      fer.style.left = g.left + g.width / 2 - c.left + "px"; fer.style.top = g.top + g.height / 2 - c.top + "px";
+      fer.style.transform = `scale(${(q * q * Math.hypot(innerWidth, innerHeight) / 8).toFixed(2)})`;
+    }
+    addEventListener("scroll", apropie, { passive: true }); addEventListener("resize", apropie); apropie();
+    if (matchMedia("(hover: hover)").matches && !Brumar.redus) addEventListener("mousemove", (e) => intrare.style.setProperty("--mx", (e.clientX / innerWidth - .5).toFixed(3)), { passive: true });
+
+    /* ---------- Zile gata alese: următoarele weekenduri ---------- */
+    const azi = Sejur.zi(new Date()), vineri = Sejur.plus(azi, ((5 - azi.getDay() + 7) % 7) || 7), scurt = (d) => d.toLocaleDateString("ro-RO", { day: "numeric", month: "short" }).replace(".", "");
+    $("rapid").innerHTML = [0, 7, 14].map((s, i) => { const a = Sejur.plus(vineri, s), n = Math.max(2, Brumar.minim(a)), b = Sejur.plus(a, n); return `<li><a href="rezervare.html?a=${Sejur.cheie(a)}&b=${Sejur.cheie(b)}">${["Weekendul acesta", "Weekendul viitor", "Peste două săptămâni"][i]}<small>${scurt(a)} – ${scurt(b)} · ${n} nopți</small></a></li>`; }).join("");
+
+    /* ---------- Camere ---------- */
+    const sir = $("sir");
+    sir.innerHTML = Brumar.CAMERE.map((c, i) => `<article><a href="camere.html#${c[0]}"><figure class="cadru" style="--k:${i % 3}"><img src="img/${c[0]}-1.jpg" alt="${c[1]}, cu vedere ${c[7]}" loading="lazy" draggable="false"></figure><h3>${c[1]}<small>${c[3]} m² · ${c[4] + c[5]} ${c[4] + c[5] === 1 ? "oaspete" : "oaspeți"}</small></h3><p>${c[2]}</p><p class="de-la">de la ${Brumar.lei(c[8])} pe noapte</p></a></article>`).join("");
+    const mers = () => { const m = sir.scrollWidth - sir.clientWidth; $("mers").style.transform = `translateX(${(m ? sir.scrollLeft / m : 0) * 400}%)`; };
+    sir.addEventListener("scroll", mers, { passive: true }); mers();
+    document.querySelectorAll("[data-sir]").forEach((b) => b.addEventListener("click", () => sir.scrollBy({ left: +b.dataset.sir * sir.clientWidth * .7, behavior: Brumar.redus ? "auto" : "smooth" })));
+    let x0 = null, s0 = 0; sir.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; x0 = e.clientX; s0 = sir.scrollLeft; });
+    addEventListener("pointermove", (e) => { if (x0 === null) return; if (Math.abs(e.clientX - x0) > 6) sir.classList.add("trage"); sir.scrollLeft = s0 - (e.clientX - x0); });
+    addEventListener("pointerup", () => { x0 = null; setTimeout(() => sir.classList.remove("trage"), 0); });
+
+    /* ---------- Recenzii ---------- */
+    const V = [["„Am dormit zece ore. Nu mi s-a mai întâmplat de la facultate.”", "Ioana și Radu · Mansarda, ianuarie"], ["„Copiii au întrebat de tabletă o singură dată. Apoi au găsit sania.”", "Familia Crișan · Camera Familiei"], ["„Ciubăr la minus opt grade, cu creasta roșie în față. Atât.”", "Tudor M. · Apartamentul cu Șemineu"]];
+    let v = 0, ceas;
+    const voce = (i, auto) => { v = i; const q = $("voce"); q.classList.add("schimb"); setTimeout(() => { q.querySelector("blockquote").textContent = V[i][0]; q.querySelector("cite").textContent = V[i][1]; q.classList.remove("schimb"); }, Brumar.redus ? 0 : 420); $("puncte").innerHTML = V.map((_, k) => `<button type="button" data-v="${k}" aria-pressed="${k === i}" aria-label="Recenzia ${k + 1} din ${V.length}"></button>`).join(""); if (!auto) { clearInterval(ceas); document.querySelector(`[data-v="${i}"]`).focus(); } };
+    $("puncte").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); b && voce(+b.dataset.v); });
+    voce(0, true); if (!Brumar.redus) ceas = setInterval(() => voce((v + 1) % V.length, true), 6500);
+  })();
+  </script>
+</body>
+</html>
