@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Copertă · Antrenor personal</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <style>
+    /* Coperta din portofoliu: se vede la 1280 px, micșorată. La hover, cardul derulează 560 px și cuvântul slăbește. */
+    * { box-sizing: border-box; margin: 0; }
+    body { height: calc(100vh + 560px); background: #ffd21f; color: #14161a; font-family: "Archivo", system-ui, sans-serif; }
+    .c { position: fixed; inset: 0; overflow: hidden; }
+    .w { position: absolute; left: 34px; top: 14px; font-size: 284px; font-weight: 900; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+    .w i { font-style: normal; font-stretch: var(--s); }
+    img { position: absolute; right: 60px; top: 150px; width: 480px; height: auto; }
+    .r { position: absolute; left: 44px; bottom: 158px; font-weight: 850; font-stretch: 70%; font-size: 300px; line-height: .74; letter-spacing: -.055em; white-space: nowrap; }
+    .r small { font-size: 104px; letter-spacing: -.03em; margin-left: 18px; }
+    .t { position: absolute; left: 0; right: 0; bottom: 0; height: 118px; background: #ffd21f; border-top: 5px solid #14161a; }
+    .t svg { display: block; transform: translateX(calc((1 - var(--p, 0)) * -480px)); }
+    .t text { font: 800 46px "Archivo", sans-serif; fill: #14161a; }
+    .t::after { content: ""; position: absolute; left: 50%; top: -26px; bottom: 0; width: 10px; background: #d62518; }
+  </style>
+</head>
+<body>
+  <div class="c">
+    <p class="w" aria-label="Slăbești."></p>
+    <img src="img/vlad-decupat.webp" width="900" height="1800" alt="Vlad Ionescu, antrenor personal">
+    <p class="r">−14<small>kg</small></p>
+    <div class="t" aria-hidden="true"></div>
+  </div>
+  <script>
+    const from = [125, 117, 109, 101, 94, 86, 78, 70, 62], w = document.querySelector(".w"), t = document.querySelector(".t");
+    w.innerHTML = [..."Slăbești."].map((c, i) => `<i aria-hidden="true" style="--s:${from[i]}%">${c}</i>`).join("");
+    let g = "";
+    for (let n = 0; n <= 16; n++) { const x = n * 120 + 40; g += `<path d="M${x} 0v44M${x + 60} 0v28M${x + 30} 0v16M${x + 90} 0v16"/><text x="${x}" y="94" text-anchor="middle">${n + 84}</text>`; }
+    t.innerHTML = `<svg width="2000" height="118" stroke="none"><g>${g.replaceAll("<path", '<path stroke="#14161a" stroke-width="5"')}</g></svg>`;
+    const draw = () => { const p = Math.min(1, scrollY / 560); t.style.setProperty("--p", p); [...w.children].forEach((l, i) => l.style.setProperty("--s", from[i] + (62 - from[i]) * p + "%")); };
+    addEventListener("scroll", draw, { passive: true }); draw();
+  </script>
+</body>
+</html>
