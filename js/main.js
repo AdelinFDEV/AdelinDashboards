@@ -118,6 +118,7 @@
     const btn = $(`[data-filter="${filter}"]`, tabs) || $("button", tabs);
     $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
     [["--x", btn.offsetLeft], ["--y", btn.offsetTop], ["--w", btn.offsetWidth], ["--h", btn.offsetHeight]].forEach(([k, v]) => glider.style.setProperty(k, v + "px"));
+    $$("[data-intro]").forEach((el) => (el.hidden = el.dataset.intro !== btn.dataset.filter));
     let k = 0;
     demos.forEach((d) => { const off = d.dataset.cat !== btn.dataset.filter; d.classList.toggle("is-hidden", off); if (!off) d.style.setProperty("--k", k++); });
     if (animate && !reduced) { grid.classList.remove("is-switching"); void grid.offsetWidth; grid.classList.add("is-switching"); }
@@ -127,7 +128,7 @@
   tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.getAttribute("aria-selected") !== "true") selectTab(b.dataset.filter, false, true); });
   const fromHash = { "#dashboarduri": "dashboard", "#site-uri": "web", "#automatizari": "auto", "#ambalaje": "pack" }[location.hash];
   const placeLine = () => selectTab($('[aria-selected="true"]', tabs).dataset.filter);
-  selectTab(fromHash || "dashboard", !!fromHash);
+  selectTab(fromHash || "web", !!fromHash);
   addEventListener("resize", placeLine);
   document.fonts && document.fonts.ready.then(placeLine);
 })();

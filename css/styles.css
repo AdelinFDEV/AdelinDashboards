@@ -206,6 +206,16 @@ button { font: inherit; color: inherit; }
 @keyframes demoIn { from { opacity: 0; transform: translateY(22px); } }
 .demos.is-switching .demo:not(.is-hidden) { animation: demoIn .6s var(--ease) both; animation-delay: calc(var(--k, 0) * 80ms); }
 
+/* text scurt deasupra demo-urilor, doar pentru fila deschisă */
+.intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem 3rem; align-items: start; margin: 0 0 2.4rem; padding: 0 .4rem; }
+.intro[hidden] { display: none; }
+.intro__title { font-size: clamp(1.6rem, 2.7vw, 2.2rem); line-height: 1.15; }
+.intro__title em { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.1em; letter-spacing: 0; color: var(--accent); }
+.intro__text { display: grid; gap: .8rem; color: var(--text-2); font-size: 1.05rem; line-height: 1.6; }
+.intro__text b { font-weight: 500; color: var(--text); }
+.intro__promise { font-family: var(--head); font-weight: 500; color: var(--text); }
+.intro__promise strong { font-weight: 700; color: var(--accent); }
+.intro__promise em { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.4em; line-height: 1.2; color: var(--accent); }
 .demos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .demo { position: relative; display: flex; flex-direction: column; border-radius: var(--radius); padding: 10px 10px 0; border: 1px solid var(--line); background: linear-gradient(180deg, var(--card-2), var(--card)); transition: transform .4s var(--ease), border-color .3s, box-shadow .4s; }
 .demo.is-hidden { display: none; }
@@ -339,6 +349,7 @@ body.is-focusing .fab { opacity: 0; pointer-events: none; transform: scale(.6); 
   .tabs__ic { width: 36px; height: 36px; border-radius: 11px; } .tabs__txt b { font-size: 1rem; white-space: normal; } .tabs__txt small { display: none; }
   @media (max-width: 520px) { .tabs__txt b { font-size: .96rem; } }
   .demos { grid-template-columns: minmax(0, 1fr); }
+  .intro { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.8rem; } .intro__text { font-size: 1rem; }
   .cta { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1.5rem 1.1rem; border-radius: 26px; }
   .cta { transform: none; }
   #contact { min-height: 0; padding-block: 90px 30px; }

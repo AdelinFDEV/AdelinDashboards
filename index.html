@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>Adelin Solutions · Dashboard-uri, site-uri web, automatizări cu AI și ambalaje</title>
-  <meta name="description" content="Dashboard-uri care îți arată unde pierzi bani, site-uri care aduc programări, automatizări cu AI care răspund clienților în locul tău și ambalaje proiectate complet, gata de tipar. Testează 10 demo-uri live.">
+  <title>Adelin Solutions · Site-uri web, dashboard-uri, automatizări cu AI și ambalaje</title>
+  <meta name="description" content="Site-uri care aduc programări, dashboard-uri care îți arată unde pierzi bani, automatizări cu AI care răspund clienților în locul tău și ambalaje proiectate complet, gata de tipar. Testează 10 demo-uri live.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20">
+  <link rel="stylesheet" href="css/styles.css?v=24">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
       <div class="stage" id="stage" aria-hidden="true">
         <div class="stage__tilt">
           <div class="win win--left"><div class="win__bar"><i></i><i></i><i></i><span>site-ul tău</span></div><div class="pv" data-src="demos/salon/index.html" data-eager></div></div>
-          <div class="win win--right"><div class="win__bar"><i></i><i></i><i></i><span>automatizare cu AI</span></div><div class="pv" data-src="automatizari/lead-uri.html" data-eager></div></div>
+          <div class="win win--right"><div class="win__bar"><i></i><i></i><i></i><span>site · antrenor personal</span></div><div class="pv" data-src="demos/antrenor/coperta.html" data-eager></div></div>
           <div class="win win--main"><div class="win__bar"><i></i><i></i><i></i><span>dashboard-ul afacerii tale</span></div><div class="pv" data-src="dashboards/vanzari.html" data-eager></div></div>
           <div class="float float--a"><b>+10,3%</b><span>vânzări față de luna trecută</span></div>
           <div class="float float--b"><span class="float__ic">⚡</span><div><b>Client nou</b><span>răspuns trimis în 4 secunde</span></div></div>
@@ -71,13 +71,13 @@
       <div class="filter">
         <div class="tabs" role="tablist" id="tabs" aria-label="Alege tipul de demo">
           <span class="tabs__glider" aria-hidden="true"></span>
-          <button role="tab" aria-selected="true" data-filter="dashboard">
-            <i class="tabs__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20h20"/><path class="ic-bar" d="M6 20v-8"/><path class="ic-bar" d="M12 20V5"/><path class="ic-bar" d="M18 20v-11"/></svg></i>
-            <span class="tabs__txt"><b>Dashboard-uri</b><small>cifrele tale, pe un ecran</small></span>
-          </button>
-          <button role="tab" aria-selected="false" data-filter="web">
+          <button role="tab" aria-selected="true" data-filter="web">
             <i class="tabs__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.500" y="4" width="19" height="16" rx="3"/><path d="M2.500 9h19M6 6.500h.01M9 6.500h.01"/><path class="ic-line" pathLength="1" d="M6.500 13h11"/><path class="ic-line" pathLength="1" d="M6.500 16.500h6.500"/></svg></i>
             <span class="tabs__txt"><b>Site-uri</b><small>care aduc programări</small></span>
+          </button>
+          <button role="tab" aria-selected="false" data-filter="dashboard">
+            <i class="tabs__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20h20"/><path class="ic-bar" d="M6 20v-8"/><path class="ic-bar" d="M12 20V5"/><path class="ic-bar" d="M18 20v-11"/></svg></i>
+            <span class="tabs__txt"><b>Dashboard-uri</b><small>cifrele tale, pe un ecran</small></span>
           </button>
           <button role="tab" aria-selected="false" data-filter="auto">
             <i class="tabs__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ic-star" d="M12 3l2.200 5.800L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200z"/><path class="ic-twinkle" d="M19 16.500l.700 1.800 1.800.700-1.800.700-.700 1.800-.700-1.800-1.800-.700 1.800-.700z"/></svg></i>
@@ -90,20 +90,15 @@
         </div>
       </div>
 
-      <div class="demos" id="demos">
-        <article class="demo reveal" data-cat="dashboard">
-          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>dashboard · vânzări</span></div><div class="pv" data-src="dashboards/vanzari.html"></div></div>
-          <div class="demo__body"><span class="tag">Dashboard · Magazine</span><h3><a href="dashboards/vanzari.html">Vânzări și profit dintr-o privire</a></h3><p>Cât ai încasat, cât îți rămâne, ce produse aduc profitul și câți bani pierzi din coșuri abandonate.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
-        </article>
-        <article class="demo reveal" data-cat="dashboard">
-          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>dashboard · programări</span></div><div class="pv" data-src="dashboards/programari.html"></div></div>
-          <div class="demo__body"><span class="tag">Dashboard · Saloane și clinici</span><h3><a href="dashboards/programari.html">Programări și locuri goale</a></h3><p>Grad de ocupare pe ore, neprezentări transformate în lei și clienții care nu au mai revenit.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
-        </article>
-        <article class="demo reveal" data-cat="dashboard">
-          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>dashboard · reclame</span></div><div class="pv" data-src="dashboards/marketing.html"></div></div>
-          <div class="demo__body"><span class="tag">Dashboard · Reclame</span><h3><a href="dashboards/marketing.html">Care reclamă îți aduce clienți</a></h3><p>Cost pe client pentru fiecare canal și un simulator care arată unde să muți bugetul.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
-        </article>
+      <div class="intro" data-intro="web">
+        <h3 class="intro__title">Site-ul tău, de la zero. <em>Simplu sau complex.</em></h3>
+        <div class="intro__text">
+          <p>De la o pagină de prezentare până la un magazin online complet, cu <b>plată automată</b>, <b>programări automate</b>, <b>notificări pe e-mail</b> și <b>bază de date</b> cu clienții tăi.</p>
+          <p class="intro__promise"><strong>Eu mă ocup de tot:</strong> creare, securitate și mentenanță constantă. <em>Tu te ocupi doar de afacerea ta.</em></p>
+        </div>
+      </div>
 
+      <div class="demos" id="demos">
         <article class="demo reveal" data-cat="web">
           <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>site · antrenor personal</span></div><div class="pv" data-src="demos/antrenor/coperta.html"></div></div>
           <div class="demo__body"><span class="tag">Site web · Fitness</span><h3><a href="demos/antrenor/index.html">Antrenor personal</a></h3><p>Rezultate în cifre, un calculator de calorii pe care îl tragi ca pe o bandă de croitorie și rezervarea primei ședințe.</p><span class="go">Deschide site-ul <i>→</i></span></div>
@@ -115,6 +110,19 @@
         <article class="demo reveal" data-cat="web">
           <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>site · salon de unghii</span></div><div class="pv" data-src="demos/salon/index.html"></div></div>
           <div class="demo__body"><span class="tag">Site web · Beauty</span><h3><a href="demos/salon/index.html">Salon de unghii</a></h3><p>Clienta alege serviciile, vede totalul, își alege ziua și ora, iar mesajul de rezervare se scrie singur.</p><span class="go">Deschide site-ul <i>→</i></span></div>
+        </article>
+
+        <article class="demo reveal" data-cat="dashboard">
+          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>dashboard · vânzări</span></div><div class="pv" data-src="dashboards/vanzari.html"></div></div>
+          <div class="demo__body"><span class="tag">Dashboard · Magazine</span><h3><a href="dashboards/vanzari.html">Vânzări și profit dintr-o privire</a></h3><p>Cât ai încasat, cât îți rămâne, ce produse aduc profitul și câți bani pierzi din coșuri abandonate.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
+        </article>
+        <article class="demo reveal" data-cat="dashboard">
+          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>dashboard · programări</span></div><div class="pv" data-src="dashboards/programari.html"></div></div>
+          <div class="demo__body"><span class="tag">Dashboard · Saloane și clinici</span><h3><a href="dashboards/programari.html">Programări și locuri goale</a></h3><p>Grad de ocupare pe ore, neprezentări transformate în lei și clienții care nu au mai revenit.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
+        </article>
+        <article class="demo reveal" data-cat="dashboard">
+          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>dashboard · reclame</span></div><div class="pv" data-src="dashboards/marketing.html"></div></div>
+          <div class="demo__body"><span class="tag">Dashboard · Reclame</span><h3><a href="dashboards/marketing.html">Care reclamă îți aduce clienți</a></h3><p>Cost pe client pentru fiecare canal și un simulator care arată unde să muți bugetul.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
         </article>
 
         <article class="demo reveal" data-cat="auto">
@@ -152,15 +160,15 @@
             <p class="composer__step" id="choices-t"><i>1</i>Alege ce te interesează<small>o singură opțiune</small></p>
             <div class="opts">
               <label class="opt">
-                <input type="radio" name="interes" value="un dashboard pentru afacerea mea">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>
-                <span><span class="opt__t">Dashboard</span><span class="opt__d">cifrele tale, pe un ecran</span></span>
-                <i class="opt__r" aria-hidden="true"></i>
-              </label>
-              <label class="opt">
                 <input type="radio" name="interes" value="un site web">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4" width="19" height="16" rx="3"/><path d="M2.500 9h19M6 6.500h.01M9 6.500h.01"/></svg>
                 <span><span class="opt__t">Site web</span><span class="opt__d">care aduce programări</span></span>
+                <i class="opt__r" aria-hidden="true"></i>
+              </label>
+              <label class="opt">
+                <input type="radio" name="interes" value="un dashboard pentru afacerea mea">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>
+                <span><span class="opt__t">Dashboard</span><span class="opt__d">cifrele tale, pe un ecran</span></span>
                 <i class="opt__r" aria-hidden="true"></i>
               </label>
               <label class="opt">
@@ -195,12 +203,12 @@
 
   <footer class="footer">
     <a href="#acasa" class="nav__brand"><span class="mark">A</span><span>Adelin <b>Solutions</b></span></a>
-    <p>Dashboard-uri · Site-uri web · Automatizări cu AI · Ambalaje</p>
+    <p>Site-uri web · Dashboard-uri · Automatizări cu AI · Ambalaje</p>
     <p>© <span id="year"></span> Adelin Solutions · WhatsApp <a href="https://wa.me/40750210645" target="_blank" rel="noopener">0750 210 645</a></p>
   </footer>
 
   <a class="fab" href="https://wa.me/40750210645" data-wa="Salut, Adelin! Am văzut site-ul tău și aș vrea să discutăm despre un proiect." target="_blank" rel="noopener" aria-label="Scrie-mi pe WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
-  <script src="js/main.js?v=13"></script>
+  <script src="js/main.js?v=15"></script>
 </body>
 </html>
