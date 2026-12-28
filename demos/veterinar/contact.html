@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Echipă, program și contact · Patru Labe, cabinet veterinar Oradea</title>
+  <meta name="description" content="Medicii cabinetului veterinar Patru Labe din Oradea, zilele în care lucrează fiecare, adresa, programul și telefonul de urgențe.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .medici { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .medici article { text-align: center; } .medici .foto { aspect-ratio: 1; max-width: 280px; margin: 0 auto 22px; } .medici .sp { color: var(--pruna); font-weight: 700; font-size: .92rem; } .medici h2 { font-size: 1.9rem; margin: 4px 0 10px; } .medici p { color: var(--ink-2); max-width: 34ch; margin-inline: auto; }
+    .medici .zl { display: flex; justify-content: center; gap: 5px; margin: 16px 0; } .medici .zl span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 700; background: var(--alb); box-shadow: inset 0 0 0 2px var(--linie); color: #a39a8d; } .medici .zl .da { background: var(--galben); box-shadow: none; color: var(--ink); }
+    .ct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 70px); align-items: start; } .date div { display: grid; grid-template-columns: 120px 1fr; padding: 12px 0; border-top: 2px dashed var(--linie); } .date dt { color: var(--ink-2); } .date dd { font-weight: 600; } .date .azi dd, .date .azi dt { color: var(--pruna); font-weight: 700; }
+    .harta { aspect-ratio: 5 / 4; border-radius: 40px 40px 40px 12px; overflow: hidden; background: #ece4d2; } .harta svg { width: 100%; height: 100%; display: block; }
+    .scrie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 70px); } .pruna label { color: #fbf3ff; } .pruna input, .pruna textarea { color: var(--ink); }
+    @media (max-width: 900px) { .medici, .ct, .scrie { grid-template-columns: minmax(0, 1fr); } .medici article { padding-bottom: 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Echipă și contact</p><h1>Trei medici, <em class="gal">același</em> carnet.</h1><p class="lead" data-sare>Oricare dintre noi îl vede, are în față tot ce i s-a făcut până acum. Bulinele galbene arată zilele în care lucrează fiecare.</p></div>
+    <section style="padding-top:0"><div class="wrap medici" id="medici"></div></section>
+    <section class="lila"><div class="wrap ct"><div><p class="eticheta">Unde ne găsești</p><h2>Pe <em class="gal">Cantemir</em>, cu parcare în față.</h2><dl class="date" id="date" style="margin-top:26px"></dl></div>
+      <div class="harta" data-sare><svg viewBox="0 0 500 400" role="img" aria-label="Hartă simplificată: cabinetul este pe strada Dimitrie Cantemir, lângă Parcul 1 Decembrie" preserveAspectRatio="xMidYMid slice"><path d="M300 -10h220v150H330Z" fill="#cfdcb8"/><g stroke="#fffdf8" stroke-linecap="round" fill="none"><path d="M-10 220 L 510 190" stroke-width="22"/><path d="M150 -10 L 190 410" stroke-width="14"/><path d="M330 140 L 360 410" stroke-width="12"/><path d="M-10 330 L 510 310" stroke-width="9"/></g><g font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="#63594f"><text x="356" y="70">Parcul 1 Decembrie</text><text x="24" y="208" transform="rotate(-3 24 208)">Str. Dimitrie Cantemir</text></g><g transform="translate(250 205)"><circle r="24" fill="#f6bd3a" opacity=".5"><animate attributeName="r" values="16;30;16" dur="2.2s" repeatCount="indefinite"/></circle><circle r="14" fill="#57285f"/><g transform="translate(-8 -8) scale(.68)" fill="#f6bd3a"><ellipse cx="6" cy="9.5" rx="2.2" ry="3"/><ellipse cx="10.3" cy="5.5" rx="2.2" ry="3"/><ellipse cx="15" cy="5.8" rx="2.2" ry="3"/><ellipse cx="18.8" cy="10.2" rx="2.2" ry="3"/><path d="M12.3 11.5c-3 0-6 3.3-6 6 0 2 1.6 3 3.300 3 1.200 0 1.800-.6 2.800-.6s1.600.6 2.800.6c1.700 0 3.200-1 3.200-3 0-2.700-3-6-6.100-6Z"/></g></g><g transform="translate(206 140)"><rect width="100" height="32" rx="12" fill="#211d1a"/><text x="50" y="21" text-anchor="middle" font-family="Fraunces, serif" font-weight="600" font-size="15" fill="#faf5ea">Patru Labe</text></g></svg></div></div></section>
+    <section class="pruna" id="scrie"><div class="wrap scrie"><div><p class="eticheta">Scrie-ne</p><h2>Ai o <em>întrebare</em>?</h2><p class="lead" style="margin-top:20px">Pentru întrebări care pot aștepta. Dacă e urgent, sună la 0750 210 645.</p></div>
+      <form id="form" novalidate><div class="camp"><label for="nume">Numele tău</label><input type="text" id="nume" autocomplete="name" maxlength="50"></div><div class="camp"><label for="tel">Telefon</label><input type="tel" id="tel" autocomplete="tel" maxlength="20"></div><div class="camp"><label for="msg">Întrebarea ta</label><textarea id="msg" maxlength="400"></textarea></div><p style="margin-top:20px"><button class="btn btn--gal" type="submit">Trimite mesajul</button></p><p class="eroare" id="eroare" role="alert" hidden></p></form></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), L = Labe, azi = new Date().getDay(), SC = ["", "L", "Ma", "Mi", "J", "V", "S"];
+    $("medici").innerHTML = L.MEDICI.map((m, i) => `<article id="${m[0]}" data-sare style="--k:${i}"><figure class="foto"><figcaption>foto · ${m[1]}</figcaption></figure><p class="sp">${m[2]} · ${m[3]} ani de practică</p><h2>${m[1]}</h2><p>${m[5]}</p><p class="zl" aria-label="Lucrează: ${m[4].map((z) => L.ZILE[z].toLowerCase()).join(", ")}">${[1, 2, 3, 4, 5, 6].map((z) => `<span class="${m[4].includes(z) ? "da" : ""}" aria-hidden="true">${SC[z]}</span>`).join("")}</p><a class="btn" href="programare.html?medic=${m[0]}">Programează la dr. ${m[1].split(" ")[2]}</a></article>`).join("");
+    $("date").innerHTML = `<div><dt>Adresă</dt><dd>Str. Dimitrie Cantemir 18, Oradea</dd></div><div><dt>Telefon</dt><dd><a href="tel:+40750210645">0750 210 645</a> · și urgențe</dd></div>` + [1, 2, 3, 4, 5, 6, 0].map((z) => `<div class="${z === azi ? "azi" : ""}"><dt>${L.ZILE[z]}${z === azi ? " · azi" : ""}</dt><dd>${L.PROGRAM[z] ? `${L.PROGRAM[z][0]}:00–${L.PROGRAM[z][1]}:00` : "doar urgențe, la telefon"}</dd></div>`).join("");
+    $("form").addEventListener("submit", (e) => { e.preventDefault(); const n = $("nume").value.trim(), t = $("tel").value.trim(), m = $("msg").value.trim(), l = !n ? ["Scrie numele tău.", "nume"] : t.replace(/\D/g, "").length < 10 ? ["Scrie un număr de telefon la care îți putem răspunde.", "tel"] : !m ? ["Scrie întrebarea.", "msg"] : null;
+      if (l) { $("eroare").textContent = l[0]; $("eroare").hidden = false; return $(l[1]).focus(); } $("eroare").hidden = true; Demo.openWa("Patru Labe", `Bună ziua! Sunt ${n}.\n\n${m}\n\nTelefon: ${t}`); });
+  })();
+  </script>
+</body>
+</html>

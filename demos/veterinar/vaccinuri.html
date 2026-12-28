@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Calendar de vaccinuri pentru câini, pisici și iepuri · Patru Labe Oradea</title>
+  <meta name="description" content="Alege animalul și luna în care s-a născut: vezi ce vaccinuri îi trebuie, în ce zile și cât costă fiecare.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .alege { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); } .alege h3 { margin-bottom: 14px; } .alege .camp { margin-top: 26px; }
+    .luni { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .luni button { text-align: center; padding: 12px 6px; } .luni .tot { grid-column: 1 / -1; }
+    .fir { position: relative; margin-top: 10px; padding-left: 46px; } .fir::before { content: ""; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 4px; border-radius: 4px; background: var(--lila); } .fir .umplut { position: absolute; left: 15px; top: 10px; width: 4px; border-radius: 4px; background: var(--pruna); height: var(--h, 0%); max-height: calc(100% - 20px); transition: height 1.4s var(--lin); }
+    .fir li { position: relative; padding: 0 0 26px; } .fir li::before { content: ""; position: absolute; left: -42px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: var(--hartie); box-shadow: inset 0 0 0 4px var(--lila); } .fir li.trecut::before { background: var(--pruna); box-shadow: none; } .fir li.urm::before { background: var(--galben); box-shadow: 0 0 0 6px rgba(246,189,58,.35); animation: puls 1.8s ease-in-out infinite; } @keyframes puls { 50% { box-shadow: 0 0 0 12px rgba(246,189,58,0); } }
+    .fir time { font-weight: 700; color: var(--pruna); display: block; } .fir li.trecut { color: var(--ink-2); } .fir li.trecut time { color: var(--ink-2); } .fir b { font: 600 1.35rem/1.2 var(--titlu); display: block; margin: 2px 0; } .fir .st { display: inline-block; font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 10px 10px 10px 3px; background: var(--galben); margin-left: 8px; vertical-align: middle; } .fir li.trecut .st { background: var(--lila); }
+    .cal { background: var(--alb); border-radius: 36px 36px 36px 10px; padding: clamp(22px, 3.5vw, 40px); box-shadow: inset 0 0 0 2px var(--linie); } .cal h3 { font-size: 1.8rem; margin-bottom: 20px; }
+    @media (max-width: 860px) { .alege { grid-template-columns: minmax(0, 1fr); } .luni { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Vaccinuri</p><h1>Calendarul <em class="gal">lui</em>, nu unul general.</h1><p class="lead" data-sare>Spune-ne când s-a născut și îți arătăm ce vaccinuri îi trebuie, în ce zile și cât costă fiecare.</p></div>
+    <section style="padding-top:0"><div class="wrap alege">
+      <div><h3 id="v1">Ce animal este</h3><div class="opt" id="o-animal" role="group" aria-labelledby="v1"></div>
+        <div class="camp"><h3 id="v2">În ce lună s-a născut</h3><div class="opt luni" id="o-luna" role="group" aria-labelledby="v2"></div></div>
+        <div class="camp" id="c-parte"><h3 id="v3">Cam când în lună</h3><div class="opt" id="o-parte" role="group" aria-labelledby="v3"></div></div></div>
+      <div class="cal" aria-live="polite"><h3 id="cal-t"></h3><div id="cal"></div></div>
+    </div></section>
+    <section class="lila"><div class="wrap" style="max-width:860px"><p class="eticheta">Bine de știut</p><h2>Înainte de <em class="gal">vaccin</em>.</h2><ul style="margin-top:26px">
+      <li style="padding:14px 0;border-top:2px dashed var(--linie)" data-sare>Vaccinul se face doar unui animal sănătos și deparazitat cu cel puțin o săptămână înainte.</li>
+      <li style="padding:14px 0;border-top:2px dashed var(--linie)" data-sare>Vaccinul antirabic este obligatoriu prin lege la câini și pisici, de la 3 luni.</li>
+      <li style="padding:14px 0;border-top:2px dashed var(--linie)" data-sare>După vaccin poate fi mai somnoros o zi. Dacă i se umflă botul sau vomită, sună-ne imediat.</li>
+      <li style="padding:14px 0;border-top:2px dashed var(--linie)" data-sare>Calendarul de aici este orientativ. Schema exactă o stabilește medicul la prima vizită.</li></ul></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), L = Labe, azi = new Date(); azi.setHours(0, 0, 0, 0);
+    /* [săptămâni de la naștere, ce se face, detaliu, preț] */
+    const SCHEME = { caine: [[6, "Prima deparazitare la cabinet", "și cântărire", 40], [8, "Primul vaccin polivalent", "jigodie, parvoviroză, hepatită", 110], [12, "Al doilea vaccin polivalent", "plus leptospiroză", 130], [16, "Al treilea vaccin și antirabic", "de acum poate ieși printre alți câini după 10 zile", 140], [52, "Rapel anual", "polivalent și antirabic, apoi o dată pe an", 140]], pisica: [[8, "Primul vaccin trivalent", "panleucopenie, rinotraheită, calicivirus", 100], [12, "Al doilea vaccin trivalent", "plus leucemie felină, dacă iese afară", 120], [16, "Vaccin antirabic", "obligatoriu și la pisicile de apartament", 90], [52, "Rapel anual", "trivalent și antirabic, apoi o dată pe an", 130]], iepure: [[6, "Vaccin mixomatoză și boala hemoragică", "un singur vaccin pentru amândouă", 110], [10, "Vaccin boala hemoragică tip 2", "", 90], [58, "Rapel anual", "apoi o dată pe an, primăvara", 110]] };
+    const S = { animal: "caine", luna: null, parte: 15 };
+    const LUNI = Array.from({ length: 11 }, (_, i) => new Date(azi.getFullYear(), azi.getMonth() - i, 1));
+    const zi = (d) => d.toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" });
+    function deseneaza() {
+      $("o-animal").innerHTML = ["caine", "pisica", "iepure"].map((i) => `<button type="button" data-k="animal" data-v="${i}" aria-pressed="${S.animal === i}">${L.ANIMALE[i][0]}</button>`).join("");
+      $("o-luna").innerHTML = LUNI.map((d, i) => `<button type="button" data-k="luna" data-v="${i}" aria-pressed="${S.luna === i}">${d.toLocaleDateString("ro-RO", { month: "short" }).replace(".", "")}<small>${d.getFullYear()}</small></button>`).join("") + `<button type="button" class="tot" data-k="luna" data-v="-1" aria-pressed="${S.luna === -1}">Mai demult sau nu știu<small>are peste un an</small></button>`;
+      $("c-parte").hidden = S.luna === null || S.luna === -1;
+      $("o-parte").innerHTML = [[5, "La început"], [15, "La mijloc"], [25, "La sfârșit"]].map((p) => `<button type="button" data-k="parte" data-v="${p[0]}" aria-pressed="${S.parte === p[0]}">${p[1]}</button>`).join("");
+      const an = L.ANIMALE[S.animal], P = SCHEME[S.animal];
+      if (S.luna === null) { $("cal-t").textContent = "Calendarul apare aici"; return $("cal").innerHTML = `<p style="color:var(--ink-2)">Alege luna în care s-a născut ${an[1]}.</p>`; }
+      if (S.luna === -1) { const r = P[P.length - 1]; $("cal-t").textContent = `${an[0]} adult`; return $("cal").innerHTML = `<ol class="fir"><li class="urm"><time>O dată pe an</time><b>${r[1]}<span class="st">${L.lei(r[3])}</span></b>${r[2]}</li></ol><p style="color:var(--ink-2);margin:6px 0 22px">Dacă nu știi când a fost vaccinat ultima dată sau nu are carnet, vino la o consultație: medicul hotărăște dacă reia schema de la început.</p><a class="btn" href="programare.html?animal=${S.animal}&serv=vaccin">Programează vaccinul</a>`; }
+      const n = new Date(LUNI[S.luna]); n.setDate(S.parte); if (n > azi) n.setTime(azi.getTime());
+      const sapt = Math.floor((azi - n) / 6048e5); let urm = -1, total = 0;
+      const R = P.map((p, i) => { const d = new Date(n); d.setDate(d.getDate() + p[0] * 7); const trecut = d < azi; if (!trecut && urm < 0) urm = i; if (!trecut) total += p[3]; return { p, d, trecut }; });
+      $("cal-t").textContent = `${an[0]} de ${sapt < 1 ? "câteva zile" : sapt < 9 ? sapt + (sapt === 1 ? " săptămână" : " săptămâni") : Math.round(sapt / 4.35) + " luni"}`;
+      $("cal").innerHTML = `<ol class="fir"><span class="umplut" style="--h:0%"></span>${R.map((r, i) => `<li class="${r.trecut ? "trecut" : i === urm ? "urm" : ""}"><time>${zi(r.d)} · la ${r.p[0] < 20 ? r.p[0] + " săptămâni" : "un an"}</time><b>${r.p[1]}<span class="st">${r.trecut ? "ar trebui făcut deja" : L.lei(r.p[3])}</span></b>${r.p[2]}</li>`).join("")}</ol>
+        <p style="margin:4px 0 20px"><b>${urm < 0 ? "Toate datele au trecut." : `Următorul: ${zi(R[urm].d)}.`}</b> ${urm < 0 ? "Vino la un control ca să vedem ce îi lipsește." : `Până la un an mai ai de plătit ${L.lei(total)}.`}${R.some((r) => r.trecut) ? " Dacă cele trecute nu au fost făcute, medicul reface calendarul de la prima vizită." : ""}</p><a class="btn" href="programare.html?animal=${S.animal}&serv=vaccin">Programează ${urm <= 0 ? "primul vaccin" : "următorul vaccin"}</a>`;
+      requestAnimationFrame(() => requestAnimationFrame(() => { const u = document.querySelector(".fir .umplut"); u && u.style.setProperty("--h", (urm < 0 ? 100 : urm / (R.length - 1) * 100) + "%"); }));
+    }
+    document.querySelector(".alege").addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (!b) return; S[b.dataset.k] = b.dataset.k === "animal" ? b.dataset.v : +b.dataset.v; deseneaza(); const n = document.querySelector(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`); n && n.focus(); });
+    deseneaza();
+  })();
+  </script>
+</body>
+</html>

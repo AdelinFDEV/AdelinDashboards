@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Contul meu · Tempo, sală de antrenament în Oradea</title>
+  <meta name="description" content="Contul de membru Tempo: ședințe rămase, data la care expiră abonamentul, clasele rezervate, prelungire și programul sălii.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .intra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(24px, 6vw, 90px); align-items: center; padding-bottom: clamp(60px, 8vw, 120px); }
+    .intra ul { margin-top: 26px; } .intra li { padding: 12px 0 12px 34px; border-top: 1px solid var(--linie); position: relative; } .intra li::before { content: ""; position: absolute; left: 0; top: 1.25em; width: 18px; height: 4px; background: var(--ultra); transform: skewX(-30deg); }
+    .usa { background: var(--asfalt); color: var(--creta); padding: 30px 28px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); } .usa h2 { font-size: 2.600rem; margin-bottom: 20px; } .usa label { color: var(--creta); } .usa input { background: var(--asfalt-2); border-color: rgba(242,240,233,.35); color: var(--creta); }
+    .usa .btn { width: 100%; justify-content: center; margin-top: 20px; } .usa .sau { text-align: center; margin: 16px 0; color: #8d8f98; font-size: .9rem; } .usa small { display: block; margin-top: 16px; color: #a8aab3; font-size: .86rem; line-height: 1.5; }
+    .panou { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; padding-bottom: clamp(60px, 8vw, 120px); }
+    .card { background: var(--alb); padding: 24px; box-shadow: inset 0 0 0 2px var(--linie); } .card > h2 { font-size: 1.900rem; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .card > h2 small { font: 500 .9rem var(--corp); text-transform: none; letter-spacing: 0; color: var(--text-2); }
+    .c-ab { grid-column: span 7; background: var(--asfalt); color: var(--creta); box-shadow: none; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 26px; align-items: center; } .c-rez { grid-column: span 5; } .c-luna { grid-column: span 5; } .c-tip { grid-column: span 7; } .c-prog { grid-column: span 5; } .c-date { grid-column: span 7; }
+    .inel { position: relative; width: 170px; aspect-ratio: 1; } .inel svg { width: 100%; height: 100%; transform: rotate(-90deg); } .inel circle { fill: none; stroke-width: 12; } .inel .f { stroke: rgba(242,240,233,.16); } .inel .v { stroke: var(--ultra); stroke-linecap: butt; transition: stroke-dashoffset 1.2s var(--ease); }
+    .inel div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; } .inel b { font: 900 4rem/.9 var(--titlu); } .inel span { font-size: .8rem; color: #a8aab3; }
+    .c-ab h2 { font-size: 2.600rem; margin: 0 0 4px; } .c-ab .exp { font-weight: 700; } .c-ab .exp.curand { color: #ff8ab3; } .c-ab .zile { height: 8px; background: rgba(242,240,233,.16); margin: 14px 0 18px; position: relative; } .c-ab .zile i { position: absolute; inset: 0; background: var(--creta); transform-origin: left; transform: scaleX(var(--z, 0)); transition: transform 1.2s var(--ease); }
+    .c-ab .act { display: flex; flex-wrap: wrap; gap: 10px; } .c-ab .btn { padding: 13px 20px; font-size: 1.100rem; } .prel { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid rgba(242,240,233,.16); } .prel .opt { margin: 12px 0 16px; }
+    .lista li { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 13px 0; border-top: 1px solid var(--linie); } .lista li:first-child { border: 0; padding-top: 0; }
+    .lista .zi { text-align: center; background: var(--creta); padding: 6px 0; line-height: 1; } .lista .zi b { display: block; font: 900 1.700rem var(--titlu); } .lista .zi small { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; } .lista b.n { font: 800 1.300rem/1.1 var(--titlu); text-transform: uppercase; display: block; } .lista span.d { color: var(--text-2); font-size: .9rem; }
+    .lista button { font-weight: 700; font-size: .88rem; border-bottom: 2px solid var(--roz); padding-bottom: 1px; } .lista button:hover { background: var(--roz); color: #fff; } .golit { color: var(--text-2); }
+    .stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; } .stat div { background: var(--creta); padding: 14px; } .stat b { display: block; font: 900 2.600rem/.9 var(--titlu); } .stat span { font-size: .84rem; color: var(--text-2); }
+    .ist li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px solid var(--linie); font-size: .95rem; } .ist span { color: var(--text-2); }
+    .tipuri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .tipuri div { padding: 16px 14px; background: var(--creta); position: relative; } .tipuri b { font: 800 1.400rem/1 var(--titlu); text-transform: uppercase; display: block; } .tipuri .p { font: 900 2.400rem/1 var(--titlu); margin: 10px 0 6px; } .tipuri span { font-size: .86rem; color: var(--text-2); display: block; }
+    .tipuri .al-tau { background: var(--ultra); color: #fff; } .tipuri .al-tau span { color: #d6d6ff; } .tipuri .al-tau::after { content: "al tău"; position: absolute; right: 8px; top: 8px; font: 700 .7rem var(--corp); letter-spacing: .1em; text-transform: uppercase; background: var(--asfalt); padding: 4px 7px; }
+    .prog li { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--linie); } .prog li:first-child { border: 0; } .prog .azi { font-weight: 700; color: var(--ultra-d); }
+    .date dl div { display: grid; grid-template-columns: 130px 1fr; padding: 10px 0; border-top: 1px solid var(--linie); } .date dl div:first-child { border: 0; } .date dt { color: var(--text-2); } .date dd { font-weight: 600; }
+    .mesaj { grid-column: 1 / -1; background: var(--ultra); color: #fff; padding: 14px 18px; font-weight: 600; }
+    @media (max-width: 980px) { .intra { grid-template-columns: minmax(0, 1fr); } .panou > * { grid-column: 1 / -1 !important; } .c-ab { grid-template-columns: minmax(0, 1fr); } .tipuri { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Contul meu</p><h1 data-taie id="titlu">Contul <em>tău</em>.</h1></div>
+    <div class="wrap" id="loc"></div>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), T = Tempo, loc = $("loc");
+    const data = (k) => { const [a, l, z] = k.split("-").map(Number); return new Date(a, l - 1, z); }, zileP = (k) => Math.round((data(k) - new Date().setHours(0, 0, 0, 0)) / 864e5);
+    const lung = (k) => data(k).toLocaleDateString("ro-RO", { weekday: "long", day: "numeric", month: "long" });
+    let prel = false, mesaj = "";
+    function usa() {
+      $("titlu").innerHTML = "Intră în <em>cont</em>.";
+      loc.innerHTML = `<div class="intra"><div><p class="lead">Contul îl primești la recepție, când îți faci primul abonament. Din el:</p><ul><li>vezi câte ședințe ți-au rămas și când expiră abonamentul</li><li>rezervi și anulezi clase fără să suni</li><li>prelungești sau îngheți abonamentul</li><li>vezi la ce clase ai fost luna aceasta</li></ul></div>
+        <form class="usa" id="usa" novalidate><h2>Bine ai revenit</h2><div class="camp" style="margin-top:0"><label for="mail">E-mail</label><input type="text" id="mail" autocomplete="username" inputmode="email"></div><div class="camp"><label for="par">Parolă</label><input type="password" id="par" autocomplete="current-password" style="width:100%;font:inherit;padding:13px 14px;border:2px solid rgba(242,240,233,.35)"></div>
+          <button class="btn" type="submit">Intră în cont</button><p class="eroare" id="er" role="alert" hidden></p><p class="sau">sau</p><button class="btn btn--alb" type="button" id="exemplu">Intră cu contul de exemplu</button>
+          <small>Aceasta este o demonstrație: nu există conturi adevărate și nimic nu pleacă de pe acest dispozitiv. Orice e-mail și parolă deschid contul de exemplu.</small></form></div>`;
+      $("usa").addEventListener("submit", (e) => { e.preventDefault(); if (!$("mail").value.trim() || !$("par").value) { $("er").textContent = "Scrie e-mailul și parola, sau intră cu contul de exemplu."; $("er").hidden = false; return (!$("mail").value.trim() ? $("mail") : $("par")).focus(); } T.cont.intra(); location.reload(); });
+      $("exemplu").addEventListener("click", () => { T.cont.intra(); location.reload(); });
+    }
+    function panou() {
+      const C = T.cont.get(), a = T.ABON.find((x) => x[0] === C.abon.tip), zr = zileP(C.abon.expira), tot = a[3] || 1, frac = a[3] ? C.abon.ramase / a[3] : 1, R = 70, L = 2 * Math.PI * R;
+      $("titlu").innerHTML = `Salut, <em>${C.nume.split(" ")[0]}</em>.`;
+      const azi = new Date().getDay(), luna = C.trecute.filter((r) => zileP(r.zi) > -31), fav = Object.entries(luna.reduce((m, r) => (m[r.tip] = (m[r.tip] || 0) + 1, m), {})).sort((x, y) => y[1] - x[1])[0];
+      loc.innerHTML = `<div class="panou">${mesaj ? `<p class="mesaj" role="status">${mesaj}</p>` : ""}
+        <section class="card c-ab" style="padding:28px"><div class="inel"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="f" cx="80" cy="80" r="${R}"/><circle class="v" cx="80" cy="80" r="${R}" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L * (1 - frac)).toFixed(1)}"/></svg><div><b>${a[3] ? C.abon.ramase : "∞"}</b><span>${a[3] ? `din ${a[3]} ședințe` : "ședințe"}</span></div></div>
+          <div><p class="lab" style="color:#a8aab3">Abonamentul tău</p><h2>${a[1]}</h2><p class="exp ${zr <= 10 ? "curand" : ""}">${zr < 0 ? "A expirat" : zr === 0 ? "Expiră azi" : `Expiră în ${zr} ${zr === 1 ? "zi" : "zile"}`} · ${lung(C.abon.expira)}</p><div class="zile" aria-hidden="true"><i style="--z:${Math.max(0, Math.min(1, zr / a[4])).toFixed(2)}"></i></div>
+            <div class="act"><button type="button" class="btn" data-a="prel">${prel ? "Renunță" : "Prelungește"}</button><button type="button" class="btn btn--gol" data-a="ingheata" ${C.inghetat ? "disabled style='opacity:.5;cursor:not-allowed'" : ""}>${C.inghetat ? "Înghețat o dată luna asta" : "Îngheață 7 zile"}</button></div></div>
+          ${prel ? `<div class="prel"><p class="lab" id="t-p" style="color:#a8aab3">Cu ce abonament continui</p><div class="opt" id="alege" role="group" aria-labelledby="t-p">${T.ABON.filter((x) => x[0] !== "zi").map((x) => `<button type="button" data-ab="${x[0]}" aria-pressed="${x[0] === (window._ab || C.abon.tip)}">${x[1]}<small>${x[2]} lei · ${x[4]} de zile</small></button>`).join("")}</div><button type="button" class="btn btn--alb" data-a="confirma">Confirmă prelungirea</button><p style="margin-top:12px;color:#a8aab3;font-size:.9rem">Plătești la recepție, la următoarea clasă. Zilele rămase din abonamentul de acum nu se pierd.</p></div>` : ""}</section>
+        <section class="card c-rez"><h2>Clasele mele<small>${C.rez.length} rezervate</small></h2>${C.rez.length ? `<ul class="lista">${C.rez.map((r) => `<li><span class="zi"><b>${data(r.zi).getDate()}</b><small>${data(r.zi).toLocaleDateString("ro-RO", { weekday: "short" }).replace(".", "")}</small></span><span><b class="n">${T.TIP[r.tip]}</b><span class="d">${r.ora} · cu ${T.antr(r.antr)[1]}</span></span><button type="button" data-an="${r.zi}|${r.ora}" aria-label="Anulează ${T.TIP[r.tip]} de ${lung(r.zi)}">anulează</button></li>`).join("")}</ul>` : `<p class="golit">Nu ai nicio clasă rezervată.</p>`}<p style="margin-top:18px"><a class="btn" href="orar.html" style="padding:13px 20px;font-size:1.100rem">Rezervă o clasă</a></p></section>
+        <section class="card c-luna"><h2>Ultimele 30 de zile</h2><div class="stat"><div><b>${luna.length}</b><span>clase la care ai fost</span></div><div><b>${Math.max(1, Math.round(luna.length / 4.3 * 10) / 10)}</b><span>pe săptămână, în medie</span></div><div><b style="font-size:1.600rem;line-height:1.1;padding-top:6px">${fav ? T.TIP[fav[0]] : "–"}</b><span>clasa ta preferată</span></div></div><ul class="ist">${C.trecute.slice(0, 5).map((r) => `<li><b style="font-weight:600">${T.TIP[r.tip]}</b><span>${data(r.zi).toLocaleDateString("ro-RO", { day: "numeric", month: "short" })} · ${r.ora}</span></li>`).join("")}</ul></section>
+        <section class="card c-tip"><h2>Tipuri de abonament<small><a class="leg" href="abonamente.html">Compară-le</a></small></h2><div class="tipuri">${T.ABON.map((x) => `<div class="${x[0] === C.abon.tip ? "al-tau" : ""}"><b>${x[1]}</b><p class="p">${x[2]} lei</p><span>${x[3] ? (x[3] === 1 ? "o clasă" : x[3] + " ședințe") : "ședințe nelimitate"}${x[4] > 1 ? ` · ${x[4]} de zile` : ""}</span><span>${x[5]}</span></div>`).join("")}</div></section>
+        <section class="card c-prog prog"><h2>Programul sălii</h2><ul>${[1, 2, 3, 4, 5, 6, 0].map((z) => `<li class="${z === azi ? "azi" : ""}"><span>${T.ZILE[z]}${z === azi ? " · azi" : ""}</span><span>${z === 0 ? "închis" : z === 6 ? "08:00–14:00" : "06:30–21:30"}</span></li>`).join("")}</ul></section>
+        <section class="card c-date date"><h2>Datele mele</h2><dl><div><dt>Nume</dt><dd>${C.nume}</dd></div><div><dt>E-mail</dt><dd>${C.mail}</dd></div><div><dt>Membru din</dt><dd>${C.din}</dd></div><div><dt>Anulare gratuită</dt><dd>până cu 3 ore înainte de clasă</dd></div></dl><p style="margin-top:20px"><button type="button" class="btn btn--gol" data-a="iesi">Ieși din cont</button></p></section></div>`;
+      T.recauta();
+    }
+    loc.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset, C = T.cont.get(); if (!C) return; mesaj = "";
+      if (d.an) { const [z, o] = d.an.split("|"); T.cont.anuleaza(z, o); mesaj = "Rezervarea a fost anulată. Ședința s-a întors pe abonament."; }
+      else if (d.ab) { window._ab = d.ab; panou(); return document.querySelector(`[data-ab="${d.ab}"]`).focus(); }
+      else if (d.a === "prel") prel = !prel;
+      else if (d.a === "confirma") { const n = T.ABON.find((x) => x[0] === (window._ab || C.abon.tip)), baza = zileP(C.abon.expira) > 0 ? data(C.abon.expira) : new Date(); baza.setDate(baza.getDate() + n[4]); C.abon = { tip: n[0], ramase: n[3] ? (n[0] === C.abon.tip ? C.abon.ramase : 0) + n[3] : 0, expira: T.cheie(baza) }; T.cont.pune(C); prel = false; mesaj = `Abonamentul „${n[1]}” e valabil până ${lung(C.abon.expira)}. Plătești ${n[2]} lei la recepție, la următoarea clasă.`; }
+      else if (d.a === "ingheata") { const x = data(C.abon.expira); x.setDate(x.getDate() + 7); C.abon.expira = T.cheie(x); C.inghetat = T.cheie(new Date()); T.cont.pune(C); mesaj = `Abonamentul e înghețat șapte zile. Noua dată de expirare: ${lung(C.abon.expira)}.`; }
+      else if (d.a === "iesi") { T.cont.iesi(); return location.reload(); }
+      panou(); scrollTo({ top: 0, behavior: T.redus ? "auto" : "smooth" }); });
+    T.cont.get() ? panou() : usa();
+  })();
+  </script>
+</body>
+</html>

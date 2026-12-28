@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Ce vizită îi trebuie · Patru Labe, cabinet veterinar Oradea</title>
+  <meta name="description" content="Alege animalul, vârsta și ce ai observat: afli ce fel de vizită îi trebuie, cât durează, cât costă și cum îl pregătești.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .rez { background: var(--pruna); color: #fbf3ff; border-radius: 40px 40px 40px 12px; padding: clamp(26px, 4vw, 46px); margin-top: 10px; } .rez h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); } .rez h2 em { color: var(--galben); } .rez .trei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 26px 0; } .rez .trei div { background: var(--pruna-2); border-radius: 22px 22px 22px 6px; padding: 18px; } .rez .trei span { color: #dcc8e4; font-size: .9rem; } .rez .trei b { display: block; font: 500 1.9rem/1.1 var(--titlu); margin-top: 6px; }
+    .rez ul { margin: 0 0 26px; } .rez li { padding: 11px 0 11px 34px; border-top: 1px dashed rgba(251,243,255,.3); position: relative; } .rez li svg { position: absolute; left: 0; top: 14px; width: 20px; height: 20px; fill: var(--galben); } .rez .act { display: flex; flex-wrap: wrap; gap: 12px; } .rez.urg { background: var(--galben); color: var(--ink); } .rez.urg h2 em { color: var(--pruna); } .rez.urg li { border-color: rgba(33,29,26,.25); } .rez.urg li svg { fill: var(--pruna); }
+    .rez .tel { font: 500 clamp(2.2rem, 6vw, 4rem)/1 var(--titlu); text-decoration: none; display: inline-block; margin: 18px 0 22px; }
+    .astept { color: var(--ink-2); padding: 26px; border: 2px dashed var(--linie); border-radius: 30px 30px 30px 8px; }
+    @media (max-width: 700px) { .rez .trei { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Ce vizită îi trebuie</p><h1>Spune-ne ce ai <em class="gal">observat</em>.</h1><p class="lead" data-sare>Trei alegeri și afli la ce fel de vizită să vii, cât durează, cât costă și cum îl pregătești.</p></div>
+    <section style="padding-top:0"><div class="wrap" style="max-width:940px"><div class="pasi">
+      <div><i>1</i><div><h3 id="t1">Ce animal este</h3><div class="opt" id="o-animal" role="group" aria-labelledby="t1"></div></div></div>
+      <div><i>2</i><div><h3 id="t2">Câți ani are</h3><div class="opt" id="o-varsta" role="group" aria-labelledby="t2"></div></div></div>
+      <div><i>3</i><div><h3 id="t3">Ce s-a întâmplat</h3><div class="opt" id="o-motiv" role="group" aria-labelledby="t3"></div></div></div>
+    </div><div id="rez" aria-live="polite" style="margin-top:30px"></div></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), L = Labe, q = new URLSearchParams(location.search);
+    const VARSTE = [["pui", "Pui", "sub un an"], ["adult", "Adult", "între 1 și 8 ani"], ["senior", "Senior", "peste 8 ani"]];
+    /* [id, text, detaliu, serviciu, medic, pentru ce animale] */
+    const MOTIVE = [["vaccin", "Vaccin sau control", "e sănătos, vin pentru prevenție", "vaccin", "negru"], ["stomac", "Nu mănâncă, vomită sau are diaree", "de mai puțin de două zile", "consult", "negru"], ["piele", "Se scarpină sau îi cade părul", "pete roșii, cruste, urechi murdare", "piele", "suciu", ["caine", "pisica"]], ["schiop", "Șchiopătează", "sau nu mai sare ca înainte", "rx", "mates"], ["dinti", "Îi miroase gura", "mănâncă greu sau salivează", "detartraj", "mates", ["caine", "pisica"]], ["dinti-i", "Nu mai roade sau salivează", "dinții iepurelui cresc toată viața", "consult", "negru", ["iepure", "alt"]], ["steril", "Vreau să îl sterilizez", "sau să o sterilizez", "steril", "mates", ["caine", "pisica"]], ["urgenta", "E urgent", "accident, respiră greu, a mâncat ceva otrăvitor, nu poate urina", "urgenta", ""]];
+    const S = { animal: q.get("animal") in L.ANIMALE ? q.get("animal") : "", varsta: "", motiv: "" };
+    function deseneaza() {
+      $("o-animal").innerHTML = Object.entries(L.ANIMALE).map(([i, a]) => `<button type="button" data-k="animal" data-v="${i}" aria-pressed="${S.animal === i}">${a[0]}</button>`).join("");
+      $("o-varsta").innerHTML = VARSTE.map((v) => `<button type="button" data-k="varsta" data-v="${v[0]}" aria-pressed="${S.varsta === v[0]}">${v[1]}<small>${v[2]}</small></button>`).join("");
+      const M = MOTIVE.filter((m) => !m[5] || !S.animal || m[5].includes(S.animal)); if (!M.some((m) => m[0] === S.motiv)) S.motiv = "";
+      $("o-motiv").innerHTML = M.map((m) => `<button type="button" data-k="motiv" data-v="${m[0]}" aria-pressed="${S.motiv === m[0]}">${m[1]}<small>${m[2]}</small></button>`).join("");
+      rezultat();
+    }
+    function rezultat() {
+      if (S.motiv === "urgenta") return $("rez").innerHTML = `<div class="rez urg"><h2>Sună <em>acum</em>, nu aștepta programare.</h2><a class="tel" href="tel:+40750210645">0750 210 645</a><ul><li>${L.LABA}Spune la telefon ce s-a întâmplat și în cât timp ajungi, ca să pregătim masa.</li><li>${L.LABA}Dacă a mâncat ceva, ia cu tine ambalajul sau o poză cu el.</li><li>${L.LABA}Nu îi da medicamente de om și nu încerca să îl faci să vomite.</li><li>${L.LABA}Consultația de urgență costă 180 lei; în afara programului, 280 lei.</li></ul></div>`;
+      if (!S.animal || !S.varsta || !S.motiv) { const l = [!S.animal && "animalul", !S.varsta && "vârsta", !S.motiv && "ce s-a întâmplat"].filter(Boolean); return $("rez").innerHTML = `<p class="astept">Mai alege ${l.join(l.length === 2 ? " și " : ", ").replace(/, ([^,]*)$/, " și $1")} și îți spunem ce vizită îi trebuie.</p>`; }
+      const m = MOTIVE.find((x) => x[0] === S.motiv), an = L.ANIMALE[S.animal]; let sid = m[3], note = [], extra = 0, nume;
+      if (sid === "steril") sid = S.animal === "pisica" ? "steril-p" : "steril-c";
+      let s = L.dupaId[sid], a = s[2], b = s[3], min = s[4];
+      if (S.motiv === "vaccin") { nume = S.varsta === "pui" ? "Vaccinare de pui" : "Vaccinare anuală și control"; note.push(S.varsta === "pui" ? `Adu carnetul de sănătate, dacă ${an[1]} are deja unul. Dacă nu, îi facem noi.` : "Adu carnetul de sănătate, ca să vedem ce vaccinuri are."); note.push("Trebuie să fie deparazitat cu cel puțin o săptămână înainte. Dacă nu e, îl deparazităm întâi și vaccinul se face la vizita următoare."); if (S.varsta === "pui") note.push("Până la ultimul vaccin, nu îl scoate în locuri unde umblă alte animale."); }
+      if (S.motiv === "stomac") { nume = "Consultație"; note.push(["iepure", "alt"].includes(S.animal) ? "Nu îl ține nemâncat: lasă-i fânul și apa la îndemână până pleci." : "Nu îi da de mâncare cu 4 ore înainte. Apă poate bea."); note.push("Notează de când a început și de câte ori a vomitat. Dacă poți, fă o poză."); if (S.varsta === "pui") note.push("La pui, deshidratarea vine repede. Vino azi, nu mâine."); if (["iepure", "alt"].includes(S.animal)) note.push("Un iepure care nu mănâncă de 12 ore este o urgență. Sună-ne înainte să vii."); }
+      if (S.motiv === "piele") { nume = s[1]; note.push("Nu îl spăla cu trei zile înainte, ca să vedem pielea așa cum este."); note.push("Adu numele hranei și al oricărui tratament pe care l-a primit."); }
+      if (S.motiv === "schiop") { nume = "Consultație și radiografie"; a += 120; b += 120; min += 30; note.push("Întâi îl consultă medicul. Radiografia se face doar dacă e nevoie, și atunci plătești doar consultația de 120 lei plus radiografia."); note.push("Dacă e agitat, poate avea nevoie de o sedare ușoară: adu-l nemâncat de 6 ore."); }
+      if (S.motiv === "dinti") { nume = s[1]; note.push("Se face sub anestezie ușoară: adu-l nemâncat de 8 ore. Apă poate bea până cu 2 ore înainte."); note.push("Pleacă acasă în aceeași zi, după 2–3 ore de la trezire."); }
+      if (S.motiv === "dinti-i") { nume = "Consultație și control al dinților"; note.push("Adu-l în cușca lui, cu fânul obișnuit. Iepurii nu se țin nemâncați."); note.push("Dacă dinții trebuie tăiați, costă 80–150 lei în plus și îți spunem înainte."); }
+      if (S.motiv === "steril") { nume = s[1]; note.push("Adu-l nemâncat de 8 ore. Apă poate bea până cu 2 ore înainte."); note.push("Pleacă acasă în aceeași zi. Te sună medicul seara și a doua zi."); note.push(S.animal === "caine" ? "Prețul depinde de greutate: îl cântărim la consultația dinainte." : "Firele se resorb singure, nu trebuie scoase."); if (S.varsta === "pui") note.push("Vârsta potrivită este de la 6 luni. Dacă e mai mic, vino întâi la o consultație."); }
+      if (S.varsta === "senior" && ["steril", "dinti"].includes(S.motiv)) { extra = 160; note.push("Fiind trecut de 8 ani, facem analize de sânge înainte de anestezie (160–260 lei)."); a += 160; b += 260; }
+      if (S.varsta === "senior" && S.motiv === "vaccin") note.push("La seniori recomandăm analize de sânge o dată pe an (160–260 lei). Nu sunt obligatorii.");
+      const med = L.MEDICI.find((x) => x[0] === (["iepure", "alt"].includes(S.animal) ? "negru" : S.animal === "pisica" && S.motiv === "vaccin" ? "suciu" : m[4]));
+      $("rez").innerHTML = `<div class="rez" data-sare><p class="eticheta">Pentru ${an[2]} ${S.animal === "pisica" ? "ta" : "tău"}</p><h2>Îi trebuie: <em>${nume.toLowerCase()}</em>.</h2><div class="trei"><div><span>Cât durează</span><b>${min} min</b></div><div><span>Cât costă</span><b>${L.interval(a, b)}</b></div><div><span>Medicul potrivit</span><b style="font-size:1.4rem">${med[1]}</b></div></div><ul>${note.map((n) => `<li>${L.LABA}${n}</li>`).join("")}</ul><p class="act"><a class="btn btn--gal" href="programare.html?animal=${S.animal}&serv=${sid}&medic=${med[0]}">Programează această vizită</a><a class="btn btn--gol" href="servicii.html">Vezi toate prețurile</a></p></div>`;
+      L.recauta();
+    }
+    document.querySelector(".pasi").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S[b.dataset.k] = b.dataset.v; deseneaza(); const n = document.querySelector(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`); n && n.focus(); if (S.animal && S.varsta && S.motiv || S.motiv === "urgenta") $("rez").scrollIntoView({ behavior: L.redus ? "auto" : "smooth", block: "nearest" }); });
+    deseneaza();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Programare online · Patru Labe, cabinet veterinar Oradea</title>
+  <meta name="description" content="Programează o vizită la cabinetul veterinar Patru Labe din Oradea: alegi serviciul, medicul, ziua și ora și vezi prețul înainte să trimiți.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .zile { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; } .zile button { text-align: center; padding: 12px 6px; } .zile b { display: block; font: 500 1.7rem/1 var(--titlu); }
+    .ore { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; } .ore button { text-align: center; }
+    .serv-g { margin-top: 18px; } .serv-g:first-child { margin-top: 0; } .serv-g p { font-weight: 700; color: var(--ink-2); font-size: .9rem; margin-bottom: 8px; }
+    .gol { color: var(--ink-2); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Programare</p><h1>Alegi ziua, ora și <em class="gal">medicul</em>.</h1><p class="lead" data-sare>Vezi prețul înainte să trimiți. Confirmăm pe WhatsApp în cel mult o oră, în timpul programului.</p></div>
+    <section style="padding-top:0"><div class="wrap cu-bon">
+      <form id="form" novalidate><div class="pasi">
+        <div><i>1</i><div><h3 id="p1">Pe cine aduci</h3><div class="opt" id="o-animal" role="group" aria-labelledby="p1"></div><div class="camp"><label for="nume-a">Cum îl cheamă</label><input type="text" id="nume-a" maxlength="30" autocomplete="off"></div></div></div>
+        <div><i>2</i><div><h3 id="p2">Pentru ce vii</h3><div id="o-serv" role="group" aria-labelledby="p2"></div></div></div>
+        <div><i>3</i><div><h3 id="p3">La ce medic</h3><div class="opt" id="o-medic" role="group" aria-labelledby="p3"></div></div></div>
+        <div><i>4</i><div><h3 id="p4">În ce zi</h3><div class="opt zile" id="o-zi" role="group" aria-labelledby="p4"></div></div></div>
+        <div><i>5</i><div><h3 id="p5">La ce oră<small id="p5-s"></small></h3><div class="opt ore" id="o-ora" role="group" aria-labelledby="p5"></div></div></div>
+        <div><i>6</i><div><h3>Datele tale</h3><div class="camp"><label for="nume">Numele tău</label><input type="text" id="nume" autocomplete="name" maxlength="50"></div><div class="camp"><label for="tel">Telefon</label><input type="tel" id="tel" autocomplete="tel" maxlength="20"></div><div class="camp"><label for="obs">Ceva ce ar trebui să știm <span style="font-weight:400;color:var(--ink-2)">(nu e obligatoriu)</span></label><textarea id="obs" maxlength="300"></textarea></div></div></div>
+      </div></form>
+      <aside class="bon" aria-live="polite"><h3>Vizita ta</h3><dl id="bon"></dl><button class="btn btn--gal" type="submit" form="form">Trimite programarea</button><p class="eroare" id="eroare" role="alert" hidden></p><small id="bon-n"></small></aside>
+    </div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), L = Labe, q = new URLSearchParams(location.search);
+    const OP = ["steril-p", "castrare-m", "steril-c", "castrare-c", "detartraj"], ORE = ["08:30", "09:30", "10:30", "11:30", "13:00", "14:00", "15:30", "16:30", "17:30", "18:30"], ORE_S = ["09:30", "10:30", "11:30", "12:30", "13:30"];
+    const SPEC = { caine: "câini", pisica: "pisici", iepure: "iepuri", alt: "iepuri" }, ZILE = Demo.nextDays(10, [0]);
+    const S = { animal: q.get("animal") in L.ANIMALE ? q.get("animal") : "", serv: L.dupaId[q.get("serv")] ? q.get("serv") : "", medic: L.MEDICI.some((m) => m[0] === q.get("medic")) ? q.get("medic") : "oricare", zi: -1, ora: "" };
+    const potrivit = (s) => !S.animal || s[5] === "toți" || s[5].includes(SPEC[S.animal]);
+    const lucreaza = (m, z) => m[4].includes(ZILE[z].date.getDay());
+    const ocupat = (mi, z, o) => L.zar(ZILE[z].day * 7 + mi * 31 + parseInt(o) * 3 + +o.slice(3)) < .36;
+    const medicLiber = (z, o) => L.MEDICI.find((m, mi) => (S.medic === "oricare" || m[0] === S.medic) && lucreaza(m, z) && !ocupat(mi, z, o));
+    function deseneaza() {
+      if (S.serv && !potrivit(L.dupaId[S.serv])) S.serv = "";
+      $("o-animal").innerHTML = Object.entries(L.ANIMALE).map(([i, a]) => `<button type="button" data-k="animal" data-v="${i}" aria-pressed="${S.animal === i}">${a[0]}</button>`).join("");
+      $("o-serv").innerHTML = Object.entries(L.SERV).map(([g, V]) => { V = V.filter(potrivit); return V.length ? `<div class="serv-g"><p>${g}</p><div class="opt">${V.map((s) => `<button type="button" data-k="serv" data-v="${s[0]}" aria-pressed="${S.serv === s[0]}">${s[1]}<small>${L.interval(s[2], s[3])} · ${s[4]} min</small></button>`).join("")}</div></div>` : ""; }).join("");
+      $("o-medic").innerHTML = `<button type="button" data-k="medic" data-v="oricare" aria-pressed="${S.medic === "oricare"}">Primul liber<small>alegem noi medicul potrivit</small></button>` + L.MEDICI.map((m) => `<button type="button" data-k="medic" data-v="${m[0]}" aria-pressed="${S.medic === m[0]}">${m[1]}<small>${m[2]}</small></button>`).join("");
+      const ore = (z) => (ZILE[z].date.getDay() === 6 ? ORE_S : ORE).filter((o) => !OP.includes(S.serv) || o <= "10:30");
+      const areLoc = (z) => ore(z).some((o) => medicLiber(z, o));
+      if (S.zi >= 0 && !areLoc(S.zi)) { S.zi = -1; S.ora = ""; }
+      $("o-zi").innerHTML = ZILE.map((d, z) => { const ok = areLoc(z); return `<button type="button" data-k="zi" data-v="${z}" aria-pressed="${S.zi === z}" ${ok ? "" : `disabled aria-label="${d.long}, fără locuri"`}><small>${d.short}</small><b>${d.day}</b></button>`; }).join("");
+      $("p5-s").textContent = OP.includes(S.serv) ? "operațiile se fac dimineața" : "";
+      if (S.zi < 0) { S.ora = ""; $("o-ora").innerHTML = `<p class="gol" style="grid-column:1/-1">Alege întâi ziua.</p>`; }
+      else { if (S.ora && !(ore(S.zi).includes(S.ora) && medicLiber(S.zi, S.ora))) S.ora = ""; $("o-ora").innerHTML = ore(S.zi).map((o) => `<button type="button" data-k="ora" data-v="${o}" aria-pressed="${S.ora === o}" ${medicLiber(S.zi, o) ? "" : "disabled"}><b>${o}</b></button>`).join(""); }
+      const s = L.dupaId[S.serv], m = S.zi >= 0 && S.ora ? medicLiber(S.zi, S.ora) : L.MEDICI.find((x) => x[0] === S.medic), n = $("nume-a").value.trim();
+      $("bon").innerHTML = [["Pacient", S.animal ? L.ANIMALE[S.animal][0] + (n ? " · " + n : "") : "–"], ["Vizită", s ? s[1] : "–"], ["Durată", s ? s[4] + " min" : "–"], ["Medic", m ? m[1] : "primul liber"], ["Când", S.zi >= 0 ? ZILE[S.zi].long + (S.ora ? ", " + S.ora : "") : "–"], ["Preț", s ? L.interval(s[2], s[3]) : "–"]].map((r) => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+      $("bon-n").textContent = s && OP.includes(s[0]) ? "Adu-l nemâncat de 8 ore. Apă poate bea până cu 2 ore înainte. Plătești la cabinet, după vizită." : "Plătești la cabinet, după vizită. Poți anula oricând, cu un mesaj.";
+      return m;
+    }
+    $("form").addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (!b || b.disabled) return; S[b.dataset.k] = b.dataset.k === "zi" ? +b.dataset.v : b.dataset.v; deseneaza(); const n = document.querySelector(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`); n && n.focus(); });
+    $("nume-a").addEventListener("input", deseneaza);
+    $("form").addEventListener("submit", (e) => { e.preventDefault(); const m = deseneaza(), n = $("nume").value.trim(), t = $("tel").value.trim(), na = $("nume-a").value.trim();
+      const l = !S.animal ? ["Alege ce animal aduci.", "o-animal"] : !S.serv ? ["Alege pentru ce vii.", "o-serv"] : S.zi < 0 ? ["Alege ziua.", "o-zi"] : !S.ora ? ["Alege ora.", "o-ora"] : !n ? ["Scrie numele tău.", "nume"] : t.replace(/\D/g, "").length < 10 ? ["Scrie un număr de telefon la care te putem suna.", "tel"] : null;
+      if (l) { $("eroare").textContent = l[0]; $("eroare").hidden = false; const el = $(l[1]); (el.matches("input") ? el : el.querySelector("button:not(:disabled)") || el).focus(); return el.scrollIntoView({ behavior: L.redus ? "auto" : "smooth", block: "center" }); }
+      $("eroare").hidden = true; const s = L.dupaId[S.serv], obs = $("obs").value.trim();
+      Demo.openWa("Patru Labe", `Bună ziua! Aș vrea o programare la Patru Labe:\n\n• ${s[1]} (${L.interval(s[2], s[3])})\n• ${L.ANIMALE[S.animal][0]}${na ? ", " + na : ""}\n• ${ZILE[S.zi].long}, ora ${S.ora}\n• ${m[1]}\n\nNume: ${n}\nTelefon: ${t}${obs ? "\nDe știut: " + obs : ""}`); });
+    deseneaza();
+  })();
+  </script>
+</body>
+</html>

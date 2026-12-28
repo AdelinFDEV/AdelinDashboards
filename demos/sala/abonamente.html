@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Abonamente și prețuri · Tempo, sală de antrenament în Oradea</title>
+  <meta name="description" content="Abonamentele Tempo: pas de o zi, 8 ședințe, 12 ședințe și nelimitat. Calculează care iese mai ieftin după câte ori vii pe săptămână.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .cate { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+    .glis .v { font: 900 clamp(5rem, 12vw, 9rem)/.85 var(--titlu); } .glis .v small { font: 600 1.100rem var(--corp); color: #a8aab3; margin-left: 10px; } .glis input { width: 100%; height: 40px; accent-color: var(--ultra); cursor: pointer; margin-top: 16px; } .glis .sc { display: flex; justify-content: space-between; color: #a8aab3; font-size: .86rem; }
+    .bare li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 110px; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(242,240,233,.16); } .bare b { font: 800 1.500rem/1 var(--titlu); text-transform: uppercase; } .bare small { display: block; color: #a8aab3; font-size: .84rem; margin-top: 3px; }
+    .bare .b { height: 26px; background: var(--asfalt-2); position: relative; } .bare .b i { position: absolute; inset: 0; background: #6c6e78; transform-origin: left; transform: scaleX(var(--w)); transition: transform .7s var(--ease), background .3s; } .bare .pr { text-align: right; font: 900 1.800rem/1 var(--titlu); font-variant-numeric: tabular-nums; }
+    .bare li.bun .b i { background: var(--ultra); } .bare li.bun b::after { content: "cel mai ieftin pentru tine"; display: block; font: 700 .72rem var(--corp); letter-spacing: .1em; color: #9d9dff; margin-top: 5px; }
+    .planuri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(30px, 5vw, 60px); } .plan { background: var(--alb); padding: 26px 22px; box-shadow: inset 0 0 0 2px var(--linie); display: flex; flex-direction: column; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
+    .plan h3 { font-size: 2.200rem; } .plan .p { font: 900 4.400rem/.9 var(--titlu); margin: 18px 0 4px; } .plan .p small { font: 600 1rem var(--corp); color: var(--text-2); } .plan ul { margin: 18px 0 24px; flex: 1; } .plan li { padding: 8px 0 8px 24px; border-top: 1px solid var(--linie); position: relative; font-size: .96rem; } .plan li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 14px; height: 3px; background: var(--ultra); transform: skewX(-30deg); }
+    .plan.tare { background: var(--ultra); color: #fff; box-shadow: none; } .plan.tare .p small, .plan.tare li { color: #fff; border-color: rgba(255,255,255,.25); } .plan.tare li::before { background: #fff; }
+    @media (max-width: 980px) { .cate { grid-template-columns: minmax(0, 1fr); } .planuri { grid-template-columns: 1fr 1fr; } .bare li { grid-template-columns: 1fr auto; } .bare .b { grid-column: 1 / -1; order: 3; } }
+    @media (max-width: 560px) { .planuri { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Abonamente</p><h1 data-taie>Plătești cât <em>vii</em>.</h1><p class="lead" data-sus>Niciun contract pe un an și nicio taxă de înscriere. Abonamentele țin 30 de zile din ziua în care vii prima dată.</p></div>
+    <section class="negru"><div class="wrap cate">
+      <div class="glis"><p class="eticheta">Socotește</p><label for="g" style="color:var(--creta)">De câte ori vii pe săptămână</label><p class="v"><span id="v"></span><small id="v-l"></small></p><input type="range" id="g" min="1" max="6" step="1" value="3"><p class="sc"><span>o dată</span><span>de șase ori</span></p></div>
+      <ul class="bare" id="bare" aria-live="polite"></ul>
+    </div></section>
+    <section><div class="wrap"><p class="eticheta">Cele patru</p><h2 data-taie>Alege și <em>gata</em>.</h2><div class="planuri" id="planuri"></div>
+      <p style="margin-top:30px;color:var(--text-2);max-width:70ch" data-sus>Elevii și studenții au 20% reducere la orice abonament. Poți îngheța abonamentul șapte zile, o dată pe lună, din contul tău. Clasele de Pilates Reformer intră în orice abonament.</p></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), T = Tempo, A = T.ABON, INC = { zi: ["o clasă, la alegere", "prosop inclus", "fără cont"], p8: ["8 clase în 30 de zile", "rezervare din cont", "poți îngheța 7 zile"], p12: ["12 clase în 30 de zile", "rezervare din cont", "poți îngheța 7 zile", "o clasă pentru un prieten"], nelim: ["oricâte clase", "rezervare cu 7 zile înainte", "poți îngheța 7 zile", "două clase pentru prieteni"] };
+    function socoteste() { const w = +$("g").value, v = Math.round(w * 4.3); $("v").textContent = w; $("v-l").textContent = `cam ${v} clase pe lună`;
+      const cost = A.map((x) => [x, x[0] === "zi" ? v * 45 : x[3] ? x[2] + Math.max(0, v - x[3]) * 45 : x[2]]), min = Math.min(...cost.map((c) => c[1])), max = Math.max(...cost.map((c) => c[1]));
+      $("bare").innerHTML = cost.map(([x, c]) => `<li class="${c === min ? "bun" : ""}"><div><b>${x[1]}</b><small>${Math.round(c / v)} lei pe clasă${x[3] > 1 && v > x[3] ? ` · plus ${v - x[3]} clase separat` : ""}</small></div><div class="b"><i style="--w:${(c / max).toFixed(3)}"></i></div><span class="pr">${c} lei</span></li>`).join(""); }
+    $("g").addEventListener("input", socoteste); socoteste();
+    $("planuri").innerHTML = A.map((x, i) => `<article class="plan ${x[0] === "p12" ? "tare" : ""}" data-sus style="--k:${i}"><h3>${x[1]}</h3><p class="p">${x[2]}<small> lei</small></p><p>${x[5][0].toUpperCase() + x[5].slice(1)}.</p><ul>${INC[x[0]].map((l) => `<li>${l}</li>`).join("")}</ul><a class="btn ${x[0] === "p12" ? "btn--alb" : ""}" href="${x[0] === "zi" ? "orar.html" : "contact.html#scrie"}">${x[0] === "zi" ? "Alege o clasă" : "Vreau abonamentul"}</a></article>`).join("");
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Contact, program și întrebări · Tempo, Oradea</title>
+  <meta name="description" content="Adresa, programul și telefonul sălii Tempo din Oradea, plus răspunsuri despre prima clasă, anulări, abonamente și vestiare.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .ct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+    .date div { display: grid; grid-template-columns: 110px 1fr; padding: 13px 0; border-top: 1px solid var(--linie); } .date dt { color: var(--text-2); } .date dd { font-weight: 600; } .date .azi { color: var(--ultra-d); }
+    .harta { aspect-ratio: 5 / 4; background: #dedcd4; position: relative; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); } .harta svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .faq { max-width: 880px; margin-top: 30px; border-top: 3px solid var(--creta); } details { border-bottom: 1px solid rgba(242,240,233,.2); } summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font: 800 1.700rem/1.1 var(--titlu); text-transform: uppercase; } summary::-webkit-details-marker { display: none; } summary::after { content: "+"; font: 900 2rem/.8 var(--titlu); color: #9d9dff; transition: transform .3s var(--ease); } details[open] summary::after { transform: rotate(45deg); } details p { padding: 0 0 22px; color: #a8aab3; max-width: 64ch; }
+    .scrie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); } @media (max-width: 900px) { .ct, .scrie { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Contact</p><h1 data-taie>Lângă <em>primărie</em>.</h1></div>
+    <section style="padding-top:0"><div class="wrap ct">
+      <div><dl class="date" id="date"></dl><p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="orar.html?proba=1">Clasă de probă gratuită</a><a class="btn btn--gol" href="tel:+40750210645">Sună acum</a></p></div>
+      <div class="harta" data-sus><svg viewBox="0 0 500 400" role="img" aria-label="Hartă simplificată: sala este pe strada Primăriei, lângă Piața Unirii" preserveAspectRatio="xMidYMid slice"><path d="M-20 60 C 140 30, 300 110, 520 50 L 520 -20 L -20 -20Z" fill="#b9c6d6"/><g stroke="#f2f0e9" stroke-linecap="square" fill="none"><path d="M-10 200 L 510 230" stroke-width="20"/><path d="M180 60 L 210 420" stroke-width="12"/><path d="M360 40 L 340 420" stroke-width="12"/><path d="M-10 320 L 510 340" stroke-width="9"/></g><rect x="226" y="250" width="100" height="56" fill="#cfd6c4"/><g font-family="Onest, sans-serif" font-size="12" font-weight="600" fill="#585a62"><text x="238" y="283">Piața Unirii</text><text x="30" y="192" transform="rotate(3 30 192)">Str. Primăriei</text><text x="380" y="30">Crișul Repede</text></g><g transform="translate(120 208)"><rect x="-16" y="-16" width="32" height="32" fill="#3d3dff" transform="skewX(-14)"><animate attributeName="opacity" values="1;.45;1" dur="1.6s" repeatCount="indefinite"/></rect></g><g transform="translate(144 150)"><rect width="92" height="34" fill="#0f1013"/><text x="46" y="24" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="22" fill="#f2f0e9">TEMPO</text></g></svg></div>
+    </div></section>
+    <section class="negru"><div class="wrap"><p class="eticheta">Întrebări frecvente</p><h2 data-taie>Înainte de <em>prima</em> clasă.</h2><div class="faq"><details name="q"><summary>Pot veni dacă n-am mai făcut sport?</summary><p>Da. Clasele «pentru toți» și cele pentru începători pornesc de la zero. Spune-i antrenorului înainte de clasă și îți dă variante mai ușoare la fiecare exercițiu.</p></details><details name="q"><summary>Ce aduc cu mine?</summary><p>Haine de sport, încălțări curate de sală și apă. Prosop primești de la noi. La box îți dăm mănuși.</p></details><details name="q"><summary>Cum anulez o clasă?</summary><p>Din cont, până cu trei ore înainte, iar ședința se întoarce pe abonament. Dacă anulezi mai târziu sau nu vii, ședința se scade.</p></details><details name="q"><summary>Ce se întâmplă cu ședințele nefolosite?</summary><p>Abonamentele țin 30 de zile. Ședințele rămase nu trec în luna următoare, dar poți îngheța abonamentul șapte zile, o dată pe lună, dacă pleci sau răcești.</p></details><details name="q"><summary>Aveți vestiare și dușuri?</summary><p>Da: vestiare separate, patru dușuri la fiecare, dulapuri cu cod și uscătoare de păr.</p></details><details name="q"><summary>De unde îmi iau cont?</summary><p>Îl primești la recepție când îți faci primul abonament. Pentru clasa de probă nu ai nevoie de cont.</p></details></div></div></section>
+    <section id="scrie"><div class="wrap scrie"><div><p class="eticheta">Scrie-ne</p><h2 data-taie>Ai o <em>întrebare</em>?</h2><p class="lead" style="margin-top:20px">Răspundem pe WhatsApp în timpul programului, de obicei în mai puțin de o oră.</p></div>
+      <form id="form" novalidate><div class="camp" style="margin-top:0"><label for="nume">Nume</label><input type="text" id="nume" autocomplete="name" maxlength="50"></div><div class="camp"><label for="tel">Telefon</label><input type="tel" id="tel" autocomplete="tel" maxlength="20"></div><div class="camp"><label for="msg">Mesajul tău</label><textarea id="msg" maxlength="400"></textarea></div><p style="margin-top:20px"><button class="btn" type="submit">Trimite mesajul</button></p><p class="eroare" id="eroare" role="alert" hidden></p></form></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), T = Tempo, azi = new Date().getDay();
+    $("date").innerHTML = `<div><dt>Adresă</dt><dd>Str. Primăriei 22, Oradea</dd></div><div><dt>Telefon</dt><dd><a href="tel:+40750210645">0750 210 645</a> · și pe WhatsApp</dd></div>` + [1, 2, 3, 4, 5, 6, 0].map((z) => `<div class="${z === azi ? "azi" : ""}"><dt>${T.ZILE[z]}${z === azi ? " · azi" : ""}</dt><dd>${z === 0 ? "închis" : z === 6 ? "08:00–14:00" : "06:30–21:30"}</dd></div>`).join("") + `<div><dt>Parcare</dt><dd>12 locuri în curte, gratuite</dd></div>`;
+    $("form").addEventListener("submit", (e) => { e.preventDefault(); const n = $("nume").value.trim(), t = $("tel").value.trim(), m = $("msg").value.trim(), l = !n ? ["Scrie numele tău.", "nume"] : t.replace(/\D/g, "").length < 10 ? ["Scrie un număr de telefon la care îți putem răspunde.", "tel"] : !m ? ["Scrie mesajul.", "msg"] : null;
+      if (l) { $("eroare").textContent = l[0]; $("eroare").hidden = false; return $(l[1]).focus(); } $("eroare").hidden = true; Demo.openWa("Tempo", `Bună! Sunt ${n}.\n\n${m}\n\nTelefon: ${t}`); });
+  })();
+  </script>
+</body>
+</html>

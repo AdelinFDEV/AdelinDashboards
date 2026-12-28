@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Patru Labe · Cabinet veterinar în Oradea · Prețuri la vedere</title>
+  <meta name="description" content="Cabinet veterinar în Oradea pentru câini, pisici și iepuri. Afli ce vizită îi trebuie, cât durează și cât costă, înainte să pleci de acasă.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .hero { padding: clamp(36px, 6vw, 80px) 0 clamp(50px, 7vw, 100px); } .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 70px); align-items: center; }
+    .hero h1 { font-size: clamp(2.9rem, 7.4vw, 6.4rem); } .hero h1 span.r { display: block; } .hero .lead { margin: 26px 0 30px; } .hero .act { display: flex; flex-wrap: wrap; gap: 12px; }
+    .scena { position: relative; aspect-ratio: 1; max-width: 520px; margin-inline: auto; width: 100%; } .scena .foto { position: absolute; inset: 6% 4% 4% 6%; }
+    .scena .pata { position: absolute; inset: 0; background: var(--galben); border-radius: 58% 42% 46% 54% / 44% 56% 44% 56%; animation: pata 14s ease-in-out infinite alternate; } @keyframes pata { to { border-radius: 42% 58% 56% 44% / 56% 42% 58% 44%; transform: rotate(8deg); } }
+    .scena .bula { position: absolute; background: var(--alb); padding: 12px 16px; border-radius: 20px 20px 20px 4px; box-shadow: 0 14px 30px -16px rgba(33,29,26,.5); font-weight: 700; font-size: .95rem; line-height: 1.3; animation: plut 5s ease-in-out infinite alternate; } .scena .bula small { display: block; font-weight: 400; color: var(--ink-2); } .scena .b1 { left: -4%; bottom: 14%; } .scena .b2 { right: -2%; top: 10%; animation-delay: -2.5s; border-radius: 20px 20px 4px 20px; } @keyframes plut { to { transform: translateY(-12px) rotate(-2deg); } }
+    .cine { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 30px; } .cine a { background: var(--alb); border-radius: 30px 30px 30px 8px; padding: 22px 20px; text-decoration: none; box-shadow: inset 0 0 0 2px var(--linie); transition: transform .5s var(--ease), background .25s, box-shadow .25s; display: block; }
+    .cine a:hover { transform: translateY(-8px) rotate(-2deg); background: var(--galben); box-shadow: none; } .cine svg { width: 64px; height: 64px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .6s var(--ease); } .cine a:hover svg { transform: rotate(8deg) scale(1.12); } .cine b { display: block; font: 600 1.5rem/1.1 var(--titlu); margin: 14px 0 4px; } .cine span { color: var(--ink-2); font-size: .94rem; } .cine a:hover span { color: var(--ink); }
+    .de-ce { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 80px); align-items: start; } .de-ce ol { counter-reset: n; } .de-ce li { counter-increment: n; display: grid; grid-template-columns: 70px minmax(0, 1fr); padding: 24px 0; border-top: 2px dashed rgba(251,243,255,.3); } .de-ce li::before { content: counter(n); font: 400 3.4rem/.9 var(--titlu); font-style: italic; color: var(--galben); } .de-ce li p { color: #dcc8e4; margin-top: 6px; }
+    .pret { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; } .pret div { background: var(--alb); border-radius: 26px 26px 26px 8px; padding: 22px; } .pret b { font: 500 2.4rem/1 var(--titlu); display: block; margin: 8px 0; } .pret span { color: var(--ink-2); font-size: .95rem; }
+    .rec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; } .rec figure { background: var(--alb); border-radius: 30px 30px 30px 8px; padding: 26px; box-shadow: inset 0 0 0 2px var(--linie); } .rec figure:nth-child(2) { transform: rotate(1.2deg); background: var(--lila); box-shadow: none; } .rec blockquote { margin: 0; font: 400 1.22rem/1.4 var(--titlu); } .rec figcaption { margin-top: 18px; font-size: .92rem; color: var(--ink-2); } .rec figcaption b { color: var(--ink); display: block; }
+    .urgent { background: var(--galben); border-radius: 46px 46px 46px 12px; padding: clamp(28px, 5vw, 60px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; } .urgent h2 em { color: var(--ink); } .urgent .tel { font: 500 clamp(2rem, 4.6vw, 3.6rem)/1 var(--titlu); text-decoration: none; white-space: nowrap; }
+    @media (max-width: 900px) { .hero .wrap, .de-ce, .urgent { grid-template-columns: minmax(0, 1fr); } .cine { grid-template-columns: 1fr 1fr; } .pret, .rec { grid-template-columns: minmax(0, 1fr); } .scena .b1 { left: 0; } .scena .b2 { right: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero"><div class="wrap">
+      <div><p class="eticheta">Cabinet veterinar · Oradea</p><h1><span class="r">Nu poate să-ți</span><span class="r">spună ce îl <em class="gal">doare</em>.</span></h1>
+        <p class="lead" data-sare>De aceea îl ascultăm noi. Spune-ne în trei pași ce ai observat și afli ce vizită îi trebuie, cât durează și cât costă, înainte să pleci de acasă.</p>
+        <p class="act" data-sare style="--k:1"><a class="btn" href="vizita.html">Ce vizită îi trebuie</a><a class="btn btn--gol" href="programare.html">Programează direct</a></p></div>
+      <div class="scena" data-sare style="--k:2"><div class="pata"></div><figure class="foto"><figcaption>foto · medic care ține în brațe un câine liniștit, lumină caldă</figcaption></figure><p class="bula b1">Prima consultație<small>30 de minute · 120 lei</small></p><p class="bula b2" id="b2"></p></div>
+    </div></section>
+    <section style="padding-top:0"><div class="wrap"><p class="eticheta">Pe cine tratăm</p><h2>Pentru cine <em class="gal">vii</em>?</h2><div class="cine"><a href="vizita.html?animal=caine" data-sare style="--k:0"><svg viewBox="0 0 64 64"><path d="M18 26c-6-2-10 4-9 12 1 6 6 6 8 2M46 26c6-2 10 4 9 12-1 6-6 6-8 2"/><path d="M18 30c0-10 6-16 14-16s14 6 14 16v8c0 9-6 14-14 14s-14-5-14-14Z"/><path d="M28 40h8l-4 4Zm4 4v4M25 31v2M39 31v2"/></svg><b>Câini</b><span>de la primul vaccin la bătrânețe</span></a><a href="vizita.html?animal=pisica" data-sare style="--k:1"><svg viewBox="0 0 64 64"><path d="M14 12l4 16M50 12l-4 16M14 12l12 8M50 12l-12 8"/><path d="M16 26c-2 4-3 8-3 12 0 9 8 14 19 14s19-5 19-14c0-4-1-8-3-12"/><path d="M29 40h6l-3 3ZM24 33v2M40 33v2M8 38h8M48 38h8M10 44l7-2M54 44l-7-2"/></svg><b>Pisici</b><span>cameră de așteptare separată</span></a><a href="vizita.html?animal=iepure" data-sare style="--k:2"><svg viewBox="0 0 64 64"><path d="M25 28c-4-10-4-22 1-23s6 12 5 21M39 28c4-10 4-22-1-23s-6 12-5 21"/><path d="M16 42c0-9 7-15 16-15s16 6 16 15-7 15-16 15-16-6-16-15Z"/><path d="M30 44h4l-2 2Zm2 2v3M26 38v2M38 38v2"/></svg><b>Iepuri</b><span>și porcușori de Guineea</span></a><a href="vizita.html?animal=alt" data-sare style="--k:3"><svg viewBox="0 0 64 64"><path d="M14 40c0-12 8-20 18-20s18 8 18 20c0 8-8 12-18 12s-18-4-18-12Z"/><path d="M20 24c-4-2-5-7-2-9s7 1 7 5M44 24c4-2 5-7 2-9s-7 1-7 5M29 40h6l-3 3ZM25 33v2M39 33v2"/></svg><b>Altele</b><span>papagali, hamsteri, dihori</span></a></div></div></section>
+    <section class="pruna"><div class="wrap de-ce"><div><p class="eticheta">Cum lucrăm</p><h2>Fără <em>surprize</em> la plată.</h2><p class="lead" style="margin-top:22px">Animalul nu alege cabinetul. Tu da, și ai dreptul să știi dinainte la ce să te aștepți.</p></div>
+      <ol><li data-sare><div><h3>Știi prețul înainte</h3><p>Toate prețurile sunt pe site. Dacă la consultație apare ceva în plus, îți spunem cât costă și hotărăști tu.</p></div></li><li data-sare><div><h3>Pisicile așteaptă separat</h3><p>Avem o cameră de așteptare doar pentru pisici, fără câini și fără lătrat.</p></div></li><li data-sare><div><h3>Te sună medicul</h3><p>După o operație te sună medicul care a operat, în aceeași seară și a doua zi.</p></div></li><li data-sare><div><h3>Primești totul în scris</h3><p>Diagnostic, tratament și doze, pe hârtie și pe telefon. Nu trebuie să ții minte nimic.</p></div></li></ol></div></section>
+    <section><div class="wrap"><p class="eticheta">Cele mai cerute</p><h2>Cât <em class="gal">costă</em>.</h2><div class="pret" id="pret"></div><p style="margin-top:26px" data-sare><a class="leg" href="servicii.html">Vezi toate serviciile și prețurile</a></p></div></section>
+    <section class="lila"><div class="wrap"><p class="eticheta">Ce spun stăpânii</p><h2>Vin și a <em class="gal">doua</em> oară.</h2><div class="rec">
+      <figure data-sare><blockquote>„Am știut dinainte cât costă sterilizarea. Doamna doctor m-a sunat seara să întrebe dacă Mura a mâncat.”</blockquote><figcaption><b>Ioana, cu Mura</b>pisică, 2 ani</figcaption></figure>
+      <figure data-sare style="--k:1"><blockquote>„Rex tremura la orice cabinet. Aici a fost consultat pe jos, cu recompense, și a ieșit dând din coadă.”</blockquote><figcaption><b>Călin, cu Rex</b>ciobănesc, 6 ani</figcaption></figure>
+      <figure data-sare style="--k:2"><blockquote>„Greu găsești medic care se pricepe la iepuri. Domnul doctor Negru i-a tăiat dinții și mi-a explicat ce fân să-i dau.”</blockquote><figcaption><b>Timea, cu Pufi</b>iepure, 3 ani</figcaption></figure></div></div></section>
+    <section><div class="wrap"><div class="urgent" data-sare><div><p class="eticheta">Urgențe</p><h2>A mâncat ceva? Nu <em>respiră</em> bine?</h2><p style="margin-top:14px;max-width:52ch">Sună înainte să pleci, ca să pregătim masa și să te așteptăm la ușă. Răspundem la telefon și în afara programului.</p></div><a class="tel" href="tel:+40750210645">0750 210 645</a></div></div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const L = Labe; document.getElementById("b2").innerHTML = L.deschis ? "Deschis acum<small>te primim și azi</small>" : "Închis acum<small>urgențele sună la telefon</small>";
+    document.getElementById("pret").innerHTML = ["consult", "vaccin", "steril-p"].map((i, k) => { const s = L.dupaId[i]; return `<div data-sare style="--k:${k}"><h3>${s[1]}</h3><b>${L.interval(s[2], s[3])}</b><span>${s[4]} de minute · ${s[6]}</span></div>`; }).join("");
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Tempo · Sală de antrenament în Oradea · Clase în grupe mici</title>
+  <meta name="description" content="Tempo, sală de antrenament în Oradea: clase de funcțional, forță, HIIT, pilates reformer, yoga și box în grupe mici. Orar online, rezervare și cont de membru.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .hero { padding: clamp(30px, 5vw, 60px) 0 0; overflow: hidden; }
+    .hero__in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 60px); align-items: end; }
+    .hero h1 { font-size: clamp(4rem, 13vw, 12.500rem); line-height: .8; } .hero h1 span { display: block; } .hero h1 .contur { color: transparent; -webkit-text-stroke: 2px var(--creta); }
+    .hero .lead { margin: 30px 0; } .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    /* ceasul până la următoarea clasă */
+    .ceas { background: var(--ultra); color: #fff; padding: 26px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); }
+    .ceas .et { font: 700 .8rem var(--corp); letter-spacing: .16em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; } .ceas .et i { width: 10px; height: 10px; border-radius: 50%; background: var(--roz); animation: bate 1s steps(2) infinite; } @keyframes bate { 50% { opacity: .2; } }
+    .ceas .t { font: 900 clamp(4rem, 9vw, 7.500rem)/.9 var(--titlu); font-variant-numeric: tabular-nums; letter-spacing: .01em; margin: 10px 0 14px; } .ceas h3 { font-size: 2.2rem; } .ceas p { color: #d6d6ff; margin-top: 4px; }
+    .ceas .loc { display: flex; align-items: center; gap: 12px; margin: 18px 0; font-weight: 600; } .ceas .loc i { flex: 1; height: 8px; background: rgba(255,255,255,.25); position: relative; } .ceas .loc i::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(var(--o, 0)); transition: transform 1.2s var(--ease); }
+    .banda { margin-top: clamp(40px, 6vw, 80px); background: var(--creta); color: var(--asfalt); padding: 14px 0; overflow: hidden; } .banda div { display: flex; width: max-content; animation: curge 30s linear infinite; } .banda span { font: 900 clamp(1.8rem, 4vw, 3.200rem)/1 var(--titlu); text-transform: uppercase; padding-right: .9em; white-space: nowrap; } .banda span::after { content: "/"; color: var(--ultra); margin-left: .9em; } @keyframes curge { to { transform: translateX(-50%); } }
+
+    .cifre { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--asfalt); } .cifre div { padding: 26px 20px 0 0; border-right: 1px solid var(--linie); padding-left: 20px; } .cifre div:first-child { padding-left: 0; } .cifre div:last-child { border: 0; }
+    .cifre b { display: block; font: 900 clamp(3.4rem, 7vw, 6rem)/.9 var(--titlu); } .cifre span { color: var(--text-2); }
+    .clase { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(30px, 5vw, 60px); }
+    .clase a { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; padding: 22px; text-decoration: none; background: var(--asfalt-2); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
+    .clase a::before { content: ""; position: absolute; inset: 0; background: var(--ultra); transform: translateY(101%); transition: transform .5s var(--ease); } .clase a:hover::before, .clase a:focus-visible::before { transform: none; } .clase a > * { position: relative; }
+    .clase .nr { position: absolute; right: 18px; top: 12px; font: 900 5rem/1 var(--titlu); color: rgba(242,240,233,.12); transition: color .4s; } .clase a:hover .nr { color: rgba(255,255,255,.3); } .clase h3 { font-size: 2.2rem; } .clase p { color: #a8aab3; margin-top: 6px; transition: color .3s; } .clase a:hover p { color: #fff; } .clase small { display: block; margin-top: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .76rem; }
+    .doua { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; } .doua .foto { aspect-ratio: 4 / 5; }
+    .pasi3 { margin-top: 30px; counter-reset: n; } .pasi3 li { counter-increment: n; display: grid; grid-template-columns: 64px 1fr; gap: 0 16px; padding: 18px 0; border-top: 1px solid var(--linie); } .pasi3 li::before { content: "0" counter(n); font: 900 2.600rem/1 var(--titlu); color: var(--ultra); grid-row: 1 / 3; } .pasi3 b { font: 800 1.500rem/1.1 var(--titlu); text-transform: uppercase; } .pasi3 span { color: var(--text-2); }
+    .rec ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(30px, 5vw, 60px); } .rec li { background: var(--asfalt-2); padding: 26px; } .rec blockquote { margin: 0; font: 600 1.2rem/1.4 var(--corp); } .rec li p { margin-top: 18px; color: #a8aab3; font-size: .92rem; }
+    @media (max-width: 980px) { .hero__in, .doua { grid-template-columns: minmax(0, 1fr); } .clase { grid-template-columns: 1fr 1fr; } .clase a { min-height: 200px; } .cifre { grid-template-columns: 1fr 1fr; } .cifre div:nth-child(2) { border-right: 0; } .cifre div:nth-child(3) { padding-left: 0; } .rec ul { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero negru"><div class="wrap hero__in">
+      <div><p class="eticheta">Sală de antrenament · Oradea</p>
+        <h1><span data-taie>Vii.</span><span data-taie class="contur">Tragi.</span><span data-taie><em>Pleci.</em></span></h1>
+        <p class="lead" data-sus>Clase de 40–60 de minute, în grupe mici, cu antrenor care te vede. Îți rezervi locul din telefon și știi mereu câte ședințe mai ai.</p>
+        <div class="hero__cta" data-sus style="--k:1"><a class="btn" href="orar.html?proba=1">Clasă de probă gratuită</a><a class="btn btn--gol" href="orar.html">Vezi orarul</a></div></div>
+      <aside class="ceas" aria-live="off" data-sus style="--k:2"><p class="et"><i></i><span id="c-et">Următoarea clasă începe în</span></p><p class="t" id="c-t" role="timer">00:00:00</p><h3 id="c-n"></h3><p id="c-d"></p><p class="loc"><span id="c-l"></span><i id="c-b"></i></p><a class="btn btn--alb" id="c-a" href="orar.html">Rezervă locul</a></aside>
+    </div>
+    <div class="banda" aria-hidden="true" data-viteza><div id="banda"></div></div></section>
+
+    <section><div class="wrap">
+      <div class="cifre"><div data-sus><b><span data-numar="30">0</span></b><span>de clase pe săptămână</span></div><div data-sus style="--k:1"><b><span data-numar="14">0</span></b><span>oameni cel mult într-o grupă</span></div><div data-sus style="--k:2"><b><span data-numar="4">0</span></b><span>antrenori, toți cu atestat</span></div><div data-sus style="--k:3"><b><span data-numar="0">0</span></b><span>contracte pe un an</span></div></div>
+    </div></section>
+
+    <section class="negru" style="padding-top:clamp(60px,8vw,120px)"><div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap"><div><p class="eticheta">Clasele</p><h2 data-taie>Șapte feluri de a <em>transpira</em>.</h2></div><a class="leg" href="orar.html" data-sus>Tot orarul</a></div>
+      <div class="clase" id="clase"></div>
+    </div></section>
+
+    <section><div class="wrap doua">
+      <figure class="foto"><figcaption>foto · sala mare, lumină de dimineață, grupă la clasa de funcțional</figcaption></figure>
+      <div><p class="eticheta">Prima dată la noi</p><h2 data-taie>Nu trebuie să fii <em>în formă</em> ca să începi.</h2>
+        <ol class="pasi3"><li data-sus><b>Alegi o clasă din orar</b><span>Cele „pentru toți” sunt gândite și pentru cine n-a mai făcut sport de ani de zile.</span></li><li data-sus style="--k:1"><b>Vii cu 10 minute mai devreme</b><span>Antrenorul te întreabă ce te doare și îți arată mișcările de bază.</span></li><li data-sus style="--k:2"><b>Hotărăști după</b><span>Prima clasă e gratuită. Dacă îți place, îți faci cont și alegi un abonament.</span></li></ol>
+        <p style="margin-top:28px" data-sus><a class="btn" href="orar.html?proba=1">Alege clasa de probă</a></p></div>
+    </div></section>
+
+    <section class="albastru"><div class="wrap doua">
+      <div><p class="eticheta">Contul tău</p><h2 data-taie>Știi mereu <span style="background:var(--asfalt);padding:0 .12em">câte ședințe</span> mai ai.</h2><p class="lead" style="margin:22px 0 28px" data-sus>În cont vezi clasele rezervate, ce ședințe ți-au rămas și în ce zi îți expiră abonamentul. Rezervi și anulezi din două atingeri.</p><a class="btn btn--alb" href="cont.html" data-sus>Intră în cont</a></div>
+      <figure class="foto" style="aspect-ratio:4/3"><figcaption>foto · telefon în mână, cu pagina „Contul meu” deschisă, în vestiar</figcaption></figure>
+    </div></section>
+
+    <section class="rec negru"><div class="wrap"><p class="eticheta">Nota 4,9 din 640 de recenzii</p><h2 data-taie>Ce zic cei care <em>vin</em>.</h2>
+      <ul><li data-sus><blockquote>„Am 46 de ani și n-am mai făcut sport din liceu. După trei luni urc scările fără să gâfâi.”</blockquote><p>Dana M. · Funcțional, de două ori pe săptămână</p></li><li data-sus style="--k:1"><blockquote>„Văd în cont câte ședințe mai am și nu mai pierd niciuna la sfârșit de lună.”</blockquote><p>Bogdan T. · abonament de 12 ședințe</p></li><li data-sus style="--k:2"><blockquote>„La Reformer suntem opt. Ilinca îmi știe spatele mai bine decât mine.”</blockquote><p>Ioana C. · Pilates Reformer</p></li></ul>
+    </div></section>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), T = Tempo;
+    const DESPRE = { func: "Tot corpul, cu greutatea ta și cu gantere.", hiit: "40 de minute. Scurt și tare.", forta: "Bară, genuflexiuni, îndreptări. Tehnică întâi.", pilates: "Pe aparat, în grupe de opt.", yoga: "Respirație, echilibru, spate.", mob: "Pentru cine stă mult pe scaun.", box: "La sac, fără lovituri primite." };
+    const cate = (k) => Object.values(T.ORAR).flat().filter((c) => c[1] === k).length;
+    $("clase").innerHTML = Object.entries(T.TIP).map(([k, n], i) => `<a href="orar.html?tip=${k}" data-sus style="--k:${i % 4}"><span class="nr">0${i + 1}</span><h3>${n}</h3><p>${DESPRE[k]}</p><small>${cate(k)} clase pe săptămână →</small></a>`).join("") + `<a href="orar.html?proba=1" data-sus style="background:var(--ultra)"><h3>Clasă de probă</h3><p style="color:#fff">Prima e gratuită, la orice clasă pentru toți.</p><small>Alege una →</small></a>`;
+    $("banda").innerHTML = Array(2).fill(Object.values(T.TIP).map((n) => `<span>${n}</span>`).join("")).join("");
+    /* ceasul: numără până la următoarea clasă din orar */
+    const doua = (n) => String(n).padStart(2, "0");
+    function ceas() {
+      const u = T.urmatoarea(); if (!u) return; const s = Math.max(0, Math.floor((u.t - Date.now()) / 1000)), lib = T.libere(u.zi, u.c);
+      $("c-t").textContent = `${doua(Math.floor(s / 3600))}:${doua(Math.floor(s / 60) % 60)}:${doua(s % 60)}`;
+      $("c-n").textContent = T.TIP[u.c[1]]; $("c-d").textContent = `${u.peste === 0 ? "azi" : u.peste === 1 ? "mâine" : T.ZILE[u.zi].toLowerCase()}, la ${u.c[0]} · cu ${T.antr(u.c[2])[1]} · ${u.c[5]} de minute`;
+      $("c-l").textContent = lib ? `${lib} ${lib === 1 ? "loc liber" : "locuri libere"} din ${u.c[4]}` : "Grupă plină"; $("c-b").style.setProperty("--o", ((u.c[4] - lib) / u.c[4]).toFixed(2));
+      $("c-a").href = `orar.html?tip=${u.c[1]}`; $("c-a").textContent = lib ? "Rezervă locul" : "Vezi alte clase";
+    }
+    ceas(); setInterval(ceas, 1000);
+  })();
+  </script>
+</body>
+</html>

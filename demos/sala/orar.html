@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Orar și rezervări · Tempo, sală de antrenament în Oradea</title>
+  <meta name="description" content="Orarul săptămânal al sălii Tempo din Oradea: filtrezi după clasă, nivel și antrenor, vezi locurile libere și îți rezervi locul.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .filtre { display: grid; gap: 14px; padding: 22px 0; border-block: 3px solid var(--asfalt); } .filtre > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: start; } .filtre .lab { margin: 11px 0 0; }
+    .zile-m { display: none; }
+    .grila { display: grid; grid-template-columns: 70px repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 24px; }
+    .grila .cz { padding: 10px 8px; font: 800 1.300rem/1 var(--titlu); text-transform: uppercase; background: var(--asfalt); color: var(--creta); } .grila .cz small { display: block; font: 500 .8rem var(--corp); text-transform: none; color: #a8aab3; margin-top: 4px; } .grila .cz.azi { background: var(--ultra); } .grila .cz.azi small { color: #fff; }
+    .grila .or { font: 800 1.200rem/1 var(--titlu); padding-top: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+    .cl { display: flex; flex-direction: column; gap: 3px; width: 100%; min-height: 112px; padding: 10px; text-align: left; background: var(--alb); box-shadow: inset 0 0 0 2px var(--linie); transition: background .2s, color .2s, box-shadow .2s, opacity .3s, transform .3s var(--ease); }
+    .cl b { font: 800 1.250rem/1 var(--titlu); text-transform: uppercase; } .cl span { font-size: .82rem; color: var(--text-2); } .cl .lo { margin-top: auto; font-size: .8rem; font-weight: 700; display: flex; align-items: center; gap: 6px; } .cl .lo i { flex: 1; height: 5px; background: var(--linie); position: relative; } .cl .lo i::after { content: ""; position: absolute; inset: 0; background: var(--ultra); transform-origin: left; transform: scaleX(var(--o)); }
+    .cl:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--asfalt); transform: translateY(-3px); } .cl[aria-pressed=true] { background: var(--asfalt); color: var(--creta); box-shadow: none; } .cl[aria-pressed=true] span { color: #a8aab3; } .cl[aria-pressed=true] .lo i { background: rgba(242,240,233,.25); }
+    .cl.plina b { text-decoration: line-through; } .cl.plina .lo { color: #c2185b; } .cl.am { box-shadow: inset 0 0 0 3px var(--ultra); } .cl.am .lo { color: var(--ultra-d); }
+    .cl.ascuns { opacity: .16; } .cl:disabled { cursor: not-allowed; opacity: .35; } .gol { min-height: 112px; background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(15,16,19,.045) 8px 9px); }
+    .jos { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: clamp(24px, 5vw, 70px); align-items: start; margin-top: clamp(34px, 5vw, 60px); padding-bottom: clamp(60px, 8vw, 120px); }
+    .leg-o { display: flex; flex-wrap: wrap; gap: 10px 26px; color: var(--text-2); font-size: .92rem; } .leg-o i { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 8px; box-shadow: inset 0 0 0 2px var(--linie); } .leg-o .a { box-shadow: inset 0 0 0 3px var(--ultra); } .leg-o .b { background: var(--asfalt); box-shadow: none; }
+    @media (max-width: 980px) { .zile-m { display: flex; margin-top: 20px; } .grila { grid-template-columns: 64px minmax(0, 1fr); } .grila .cz, .grila [data-z] { display: none; } .grila .cz.on, .grila [data-z].on { display: flex; } .grila .cz.on { display: block; grid-column: 2; } .grila .col { display: none; } .jos { grid-template-columns: minmax(0, 1fr); } .filtre > div { grid-template-columns: minmax(0, 1fr); } .filtre .lab { margin: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cap wrap"><p class="eticheta">Orar</p><h1 data-taie>Săptămâna <em>ta</em>.</h1><p class="lead" data-sus id="intro">Apasă pe o clasă ca să-ți rezervi locul. Vezi câte locuri mai sunt la fiecare.</p></div>
+    <div class="wrap">
+      <div class="filtre"><div><p class="lab" id="f1">Clasă</p><div class="opt" id="f-tip" role="group" aria-labelledby="f1"></div></div><div><p class="lab" id="f2">Nivel</p><div class="opt" id="f-niv" role="group" aria-labelledby="f2"></div></div><div><p class="lab" id="f3">Antrenor</p><div class="opt" id="f-antr" role="group" aria-labelledby="f3"></div></div></div>
+      <div class="opt zile-m" id="zile-m" role="group" aria-label="Ziua"></div>
+      <div class="grila" id="grila"></div>
+      <div class="jos">
+        <div><p class="leg-o"><span><i></i>liberă</span><span><i class="b"></i>aleasă acum</span><span><i class="a"></i>ai deja loc</span><span>tăiat = grupă plină</span></p><p style="margin-top:18px;color:var(--text-2)" id="cati" aria-live="polite"></p></div>
+        <form class="bon" id="form" novalidate aria-label="Rezervarea ta"><h3 id="b-h">Rezervarea ta</h3>
+          <dl><div><dt>Clasa</dt><dd id="b-c">alege din orar</dd></div><div><dt>Când</dt><dd id="b-z">–</dd></div><div><dt>Antrenor</dt><dd id="b-a">–</dd></div><div><dt>Locuri libere</dt><dd id="b-l">–</dd></div><div id="b-ab-r" hidden><dt>Abonamentul tău</dt><dd id="b-ab"></dd></div></dl>
+          <div id="date"><div class="camp"><label for="nume">Numele tău</label><input type="text" id="nume" autocomplete="name" maxlength="50"></div><div class="camp"><label for="tel">Telefon</label><input type="tel" id="tel" autocomplete="tel" maxlength="20"></div></div>
+          <button class="btn btn--alb" type="submit" id="b-btn">Rezervă locul</button><p class="eroare" id="eroare" role="alert" hidden></p><p id="ok" role="status" hidden style="margin-top:14px;font-weight:700;color:#9d9dff"></p>
+          <small id="b-n">Ai abonament? <a href="cont.html" style="color:#fff">Intră în cont</a> și rezervi dintr-o atingere.</small></form>
+      </div>
+    </div>
+  </main>
+  <script src="site.js"></script>
+  <script src="../demo.js"></script>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), T = Tempo, q = new URLSearchParams(location.search), proba = q.get("proba") === "1";
+    /* cele șase zile de antrenament care urmează, începând de azi */
+    const Z = []; for (let k = 0; Z.length < 6; k++) { const d = T.peste(k); if (d.getDay() !== 0) Z.push({ d, k: T.cheie(d), w: d.getDay(), n: k }); }
+    const F = { tip: T.TIP[q.get("tip")] ? q.get("tip") : "", niv: proba ? "0" : "", antr: T.antr(q.get("a")) ? q.get("a") : "" }; let ales = null, ziM = 0;
+    if (proba) { $("intro").textContent = "Prima clasă e gratuită. Am lăsat la vedere doar clasele pentru toți: alege una și vino cu zece minute mai devreme."; $("b-h").textContent = "Clasa ta de probă"; }
+    const acum = () => new Date(), trecut = (z, c) => { const t = new Date(z.d); t.setHours(+c[0].slice(0, 2), +c[0].slice(3), 0, 0); return t < acum(); };
+    const potrivit = (c) => (!F.tip || c[1] === F.tip) && (F.niv === "" || c[3] === +F.niv) && (!F.antr || c[2] === F.antr);
+    const b = (k, v, t, on) => `<button type="button" data-${k}="${v}" aria-pressed="${!!on}">${t}</button>`;
+    function arata(focus) {
+      const C = T.cont.get();
+      $("f-tip").innerHTML = b("tip", "", "Toate", !F.tip) + Object.entries(T.TIP).map(([k, n]) => b("tip", k, n, F.tip === k)).join("");
+      $("f-niv").innerHTML = b("niv", "", "Orice nivel", F.niv === "") + T.NIVEL.map((n, i) => b("niv", i, n, F.niv === String(i))).join("");
+      $("f-antr").innerHTML = b("antr", "", "Oricine", !F.antr) + T.ANTR.map((a) => b("antr", a[0], a[1].split(" ")[0], F.antr === a[0])).join("");
+      $("zile-m").innerHTML = Z.map((z, i) => b("zim", i, `${z.n === 0 ? "Azi" : T.ZILE[z.w].slice(0, 3)}<small>${z.d.getDate()}</small>`, i === ziM)).join("");
+      let n = 0, h = `<span class="col"></span>` + Z.map((z, i) => `<div class="cz ${z.n === 0 ? "azi" : ""} ${i === ziM ? "on" : ""}">${z.n === 0 ? "Azi" : z.n === 1 ? "Mâine" : T.ZILE[z.w]}<small>${z.d.toLocaleDateString("ro-RO", { day: "numeric", month: "short" })}</small></div>`).join("");
+      T.ORE.forEach((o) => { h += `<span class="or">${o}</span>`; Z.forEach((z, i) => { const c = (T.ORAR[z.w] || []).find((x) => x[0] === o); if (!c) return (h += `<span class="gol ${i === ziM ? "on" : ""}" data-z="${i}"></span>`);
+        const lib = T.libere(z.w, c), ok = potrivit(c), am = T.cont.are(C, z.k, o), tr = trecut(z, c), sel = ales && ales.z === i && ales.o === o; if (ok && !tr) n++;
+        h += `<button type="button" class="cl ${lib ? "" : "plina"} ${am ? "am" : ""} ${ok ? "" : "ascuns"} ${i === ziM ? "on" : ""}" data-z="${i}" data-o="${o}" aria-pressed="${!!sel}" ${tr || !ok ? "disabled" : ""} aria-label="${T.TIP[c[1]]}, ${T.ZILE[z.w]} la ${o}, cu ${T.antr(c[2])[1]}, ${am ? "ai deja loc" : lib ? lib + " locuri libere" : "grupă plină"}"><b>${T.TIP[c[1]]}</b><span>${T.antr(c[2])[1].split(" ")[0]} · ${c[5]} min</span><span>${T.NIVEL[c[3]]}</span><span class="lo">${am ? "ai loc ✓" : tr ? "a trecut" : lib === 1 ? "un loc" : lib ? lib + " libere" : "plină"}<i style="--o:${((c[4] - lib) / c[4]).toFixed(2)}"></i></span></button>`; }); });
+      $("grila").innerHTML = h; $("cati").textContent = n ? `${n} ${n === 1 ? "clasă se potrivește" : "clase se potrivesc"} cu ce ai ales, în următoarele șase zile.` : "Nicio clasă nu se potrivește cu toate alegerile. Scoate una dintre ele.";
+      bon(); if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+    }
+    function bon() {
+      const C = T.cont.get(), a = C && T.ABON.find((x) => x[0] === C.abon.tip); $("date").hidden = !!C && !proba; $("b-ab-r").hidden = !C; $("b-n").hidden = !!C;
+      if (C) $("b-ab").textContent = a[3] ? `${C.abon.ramase} ședințe rămase` : "nelimitat";
+      if (!ales) { $("b-c").textContent = "alege din orar"; $("b-z").textContent = $("b-a").textContent = $("b-l").textContent = "–"; $("b-btn").textContent = "Rezervă locul"; return; }
+      const z = Z[ales.z], c = T.ORAR[z.w].find((x) => x[0] === ales.o), lib = T.libere(z.w, c), am = T.cont.are(C, z.k, ales.o);
+      $("b-c").textContent = `${T.TIP[c[1]]} · ${c[5]} min`; $("b-z").textContent = `${z.n === 0 ? "azi" : z.d.toLocaleDateString("ro-RO", { weekday: "long", day: "numeric", month: "long" })}, ${ales.o}`; $("b-a").textContent = T.antr(c[2])[1]; $("b-l").textContent = lib ? `${lib} din ${c[4]}` : "grupă plină";
+      $("b-btn").textContent = am ? "Anulează rezervarea" : !lib ? "Intră pe lista de așteptare" : C && !proba ? "Rezervă cu abonamentul" : proba ? "Rezervă clasa de probă" : "Rezervă locul";
+    }
+    document.addEventListener("click", (e) => { const x = e.target.closest("button"); if (!x) return; const d = x.dataset; $("eroare").hidden = $("ok").hidden = true;
+      if ("tip" in d) { F.tip = d.tip; arata(`[data-tip="${d.tip}"]`); } else if ("niv" in d) { F.niv = d.niv; arata(`[data-niv="${d.niv}"]`); } else if ("antr" in d) { F.antr = d.antr; arata(`[data-antr="${d.antr}"]`); }
+      else if (d.zim) { ziM = +d.zim; arata(`[data-zim="${d.zim}"]`); }
+      else if (d.o) { ales = { z: +d.z, o: d.o }; arata(`.cl[data-z="${d.z}"][data-o="${d.o}"]`); if (innerWidth < 980) $("form").scrollIntoView({ behavior: T.redus ? "auto" : "smooth", block: "center" }); } });
+    $("form").addEventListener("submit", (e) => {
+      e.preventDefault(); const C = T.cont.get(), er = (t, el) => { $("eroare").textContent = t; $("eroare").hidden = false; el && el.focus(); };
+      if (!ales) return er("Alege întâi o clasă din orar.", document.querySelector(".cl:not(:disabled)"));
+      const z = Z[ales.z], c = T.ORAR[z.w].find((x) => x[0] === ales.o), lib = T.libere(z.w, c), cand = `${z.d.toLocaleDateString("ro-RO", { weekday: "long", day: "numeric", month: "long" })}, ora ${ales.o}`;
+      if (C && !proba) {
+        if (T.cont.are(C, z.k, ales.o)) { T.cont.anuleaza(z.k, ales.o); arata(); $("ok").textContent = "Rezervarea a fost anulată. Ședința s-a întors pe abonament."; return ($("ok").hidden = false); }
+        if (!lib) { $("ok").textContent = "Ești pe lista de așteptare. Te anunțăm pe WhatsApp dacă se eliberează un loc."; return ($("ok").hidden = false); }
+        const m = T.cont.rezerva(z.k, c); if (m) return er(m); arata(); $("ok").textContent = `Ai loc la ${T.TIP[c[1]]}, ${cand}. O găsești în contul tău.`; return ($("ok").hidden = false);
+      }
+      const nume = $("nume").value.trim(), tel = $("tel").value.trim(); if (!nume) return er("Scrie numele tău.", $("nume")); if (tel.replace(/\D/g, "").length < 10) return er("Scrie un număr de telefon, ca să îți confirmăm locul.", $("tel"));
+      Demo.openWa("Tempo", `Bună! Aș vrea ${proba ? "o clasă de probă" : lib ? "un loc" : "să intru pe lista de așteptare"} la Tempo:\n\n• ${T.TIP[c[1]]} cu ${T.antr(c[2])[1]}\n• ${cand}\n\nNume: ${nume}\nTelefon: ${tel}`);
+    });
+    arata();
+  })();
+  </script>
+</body>
+</html>
