@@ -25,7 +25,7 @@
   setMain();
 
   /* ---------- Previzualizări live ale demo-urilor ---------- */
-  const PV_W = 1280;
+  const PV_W = 1280, PV_V = 30; // PV_V: se mărește când se schimbă un demo, ca browserul să nu arate coperta veche
   const fit = (pv) => {
     const f = pv.firstElementChild; if (!f || !pv.clientWidth) return;
     const s = pv.clientWidth / PV_W;
@@ -35,7 +35,7 @@
   function loadPreview(pv) {
     if (pv.dataset.loaded) return; pv.dataset.loaded = "1";
     const f = document.createElement("iframe");
-    f.src = pv.dataset.src; f.title = "Previzualizare demo"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.setAttribute("scrolling", "no");
+    f.src = pv.dataset.src + "?v=" + PV_V; f.title = "Previzualizare demo"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.setAttribute("scrolling", "no");
     f.addEventListener("load", () => {
       try { // același domeniu: ascund barele de demo în previzualizare
         const st = f.contentDocument.createElement("style");

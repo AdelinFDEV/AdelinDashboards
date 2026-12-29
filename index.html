@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=24">
+  <link rel="stylesheet" href="css/styles.css?v=32">
 </head>
 <body>
 
@@ -41,8 +41,17 @@
           <div class="win win--left"><div class="win__bar"><i></i><i></i><i></i><span>site · cabinet psihologie</span></div><div class="pv" data-src="demos/psiholog/coperta.html" data-eager></div></div>
           <div class="win win--right"><div class="win__bar"><i></i><i></i><i></i><span>site · antrenor personal</span></div><div class="pv" data-src="demos/antrenor/coperta.html" data-eager></div></div>
           <div class="win win--main"><div class="win__bar"><i></i><i></i><i></i><span>dashboard-ul afacerii tale</span></div><div class="pv" data-src="dashboards/vanzari.html" data-eager></div></div>
-          <div class="float float--a"><b>+10,3%</b><span>vânzări față de luna trecută</span></div>
-          <div class="float float--b"><span class="float__ic">⚡</span><div><b>Client nou</b><span>răspuns trimis în 4 secunde</span></div></div>
+          <div class="float float--a">
+            <span>Vânzări</span>
+            <b>+10,3%</b>
+            <div class="float__bars"><i style="--h:34%"></i><i style="--h:46%"></i><i style="--h:41%"></i><i style="--h:58%"></i><i style="--h:66%"></i><i style="--h:100%"></i></div>
+            <small>față de luna trecută</small>
+          </div>
+          <div class="float float--b">
+            <p class="float__in">Bună! Aveți loc vineri după 5?</p>
+            <p class="float__out"><span class="float__msg">Da, la 17:30. Te programez?</span><span class="float__dots"><i></i><i></i><i></i></span></p>
+            <small>Răspuns trimis în <b>4 secunde</b></small>
+          </div>
         </div>
       </div>
 
@@ -59,6 +68,16 @@
     <!-- Problema -->
     <section class="section manifest">
       <p class="manifest__text" id="manifest">Majoritatea afacerilor mici pierd bani în patru locuri: nu își cunosc cifrele, au un site care nu aduce programări, răspund prea târziu clienților, sau au un ambalaj care nu se vede la raft. Eu le rezolv pe toate patru.</p>
+    </section>
+
+    <!-- Colaborări -->
+    <section class="section clients reveal" id="colaborari">
+      <h2 class="clients__title">Am <em>colaborat cu</em></h2>
+      <ul class="clients__list">
+        <li>CSM Oradea</li>
+        <li>FrescoVerde</li>
+        <li>MyFloor</li>
+      </ul>
     </section>
 
     <!-- DEMO-URI -->
@@ -95,6 +114,14 @@
         <div class="intro__text">
           <p>De la o pagină de prezentare până la un magazin online complet, cu <b>plată automată</b>, <b>programări automate</b>, <b>notificări pe e-mail</b> și <b>bază de date</b> cu clienții tăi.</p>
           <p class="intro__promise"><strong>Eu mă ocup de tot:</strong> creare, securitate și mentenanță constantă. <em>Tu te ocupi doar de afacerea ta.</em></p>
+        </div>
+      </div>
+
+      <div class="intro" data-intro="dashboard" hidden>
+        <h3 class="intro__title">Toate cifrele tale, într-un singur loc. <em>Vezi și ce ai de făcut.</em></h3>
+        <div class="intro__text">
+          <p>Adun datele din <b>magazinul online</b>, <b>agenda de programări</b>, <b>reclame</b> sau <b>Excel</b> și le pun pe un ecran care se actualizează singur. Vezi cât îți rămâne, unde pierzi bani și ce merită schimbat.</p>
+          <p class="intro__promise"><strong>Eu mă ocup de tot:</strong> conectare, design și mentenanță constantă. <em>Tu doar deschizi și decizi.</em></p>
         </div>
       </div>
 
@@ -138,15 +165,15 @@
 
         <article class="demo reveal" data-cat="dashboard">
           <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>dashboard · vânzări</span></div><div class="pv" data-src="dashboards/vanzari.html"></div></div>
-          <div class="demo__body"><span class="tag">Dashboard · Magazine</span><h3><a href="dashboards/vanzari.html">Vânzări și profit dintr-o privire</a></h3><p>Cât ai încasat, cât îți rămâne, ce produse aduc profitul și câți bani pierzi din coșuri abandonate.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
+          <div class="demo__body"><span class="tag">Dashboard · Magazine</span><h3><a href="dashboards/vanzari.html">Vânzări și profit dintr-o privire</a></h3><p>Cât ai vândut, cât îți rămâne și unde se duc restul banilor. Bifezi ce ai schimba și vezi cât ai câștiga în plus.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
         </article>
         <article class="demo reveal" data-cat="dashboard">
           <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>dashboard · programări</span></div><div class="pv" data-src="dashboards/programari.html"></div></div>
-          <div class="demo__body"><span class="tag">Dashboard · Saloane și clinici</span><h3><a href="dashboards/programari.html">Programări și locuri goale</a></h3><p>Grad de ocupare pe ore, neprezentări transformate în lei și clienții care nu au mai revenit.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
+          <div class="demo__body"><span class="tag">Dashboard · Saloane și clinici</span><h3><a href="dashboards/programari.html">Programări și locuri goale</a></h3><p>Agenda săptămânii cu fiecare loc gol trecut în lei. Apeși pe el și vezi cărei cliente să îi scrii ca să îl umpli.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
         </article>
         <article class="demo reveal" data-cat="dashboard">
           <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>dashboard · reclame</span></div><div class="pv" data-src="dashboards/marketing.html"></div></div>
-          <div class="demo__body"><span class="tag">Dashboard · Reclame</span><h3><a href="dashboards/marketing.html">Care reclamă îți aduce clienți</a></h3><p>Cost pe client pentru fiecare canal și un simulator care arată unde să muți bugetul.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
+          <div class="demo__body"><span class="tag">Dashboard · Reclame</span><h3><a href="dashboards/marketing.html">Care reclamă îți aduce clienți</a></h3><p>Fiecare client e o siluetă sub reclama care l-a adus. Tragi de buget și vezi câți ar veni dacă ai împărți altfel aceiași bani.</p><span class="go">Deschide dashboard-ul <i>→</i></span></div>
         </article>
 
         <article class="demo reveal" data-cat="auto">
@@ -233,6 +260,6 @@
 
   <a class="fab" href="https://wa.me/40750210645" data-wa="Salut, Adelin! Am văzut site-ul tău și aș vrea să discutăm despre un proiect." target="_blank" rel="noopener" aria-label="Scrie-mi pe WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
-  <script src="js/main.js?v=15"></script>
+  <script src="js/main.js?v=30"></script>
 </body>
 </html>
