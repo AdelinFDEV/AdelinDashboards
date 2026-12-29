@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Nopți, comisioane și camere goale · Demo dashboard · Adelin Solutions</title>
+  <meta name="description" content="Demo de dashboard pentru pensiuni și hoteluri: cât îți rămâne din fiecare noapte, cât oprește Booking și ce nopți mai sunt goale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pensiune.css?v=3">
+</head>
+<body>
+
+  <div class="demo-bar">
+    <a href="../index.html#dashboarduri">← Portofoliu</a>
+    <span class="demo-bar__note"><strong>Demo interactiv</strong> cu date fictive. Apasă pe o fereastră sau mută rezervări de pe Booking. <a href="#despre">Ce face?</a></span>
+    <a href="https://wa.me/40750210645?text=Salut%2C%20Adelin%21%20Am%20v%C4%83zut%20demo-ul%20cu%20dashboard-ul%20pentru%20pensiuni%20%C8%99i%20a%C8%99%20vrea%20ceva%20asem%C4%83n%C4%83tor%20pentru%20pensiunea%20mea." target="_blank" rel="noopener" class="demo-bar__cta">Vreau unul pentru afacerea mea</a>
+  </div>
+
+  <main class="in">
+    <p class="top"><b>Brumar</b>, cabană-hotel cu nouă camere<span>. Rezervările pentru ianuarie, din Booking, telefon și site</span></p>
+    <div class="head">
+      <h1 id="say" aria-live="polite"></h1>
+      <button type="button" class="btn" id="third"></button>
+    </div>
+
+    <div class="board">
+      <section class="night" aria-labelledby="house-h">
+        <h2 id="house-h">Fiecare fereastră e o noapte din ianuarie</h2>
+        <p class="key" id="key"></p>
+        <div class="roof" aria-hidden="true"></div>
+        <div class="house" id="house" role="group" aria-label="Nouă camere, 31 de nopți. Mergi cu săgețile de la o noapte la alta."></div>
+      </section>
+      <div class="side">
+        <section class="move">
+          <h2><label for="pct">Mută rezervări de pe Booking pe site-ul tău</label></h2>
+          <input type="range" id="pct" min="0" max="100" step="10" value="0">
+          <p class="ends" aria-hidden="true"><span>niciuna</span><span>toate</span></p>
+          <p class="save" id="save"></p>
+        </section>
+        <section class="one" id="one" aria-label="Noaptea aleasă"></section>
+      </div>
+    </div>
+
+    <div class="duo">
+      <section>
+        <h2>Aceeași noapte, sume diferite</h2>
+        <p class="sub">Ce se întâmplă cu 520 lei, prețul unei nopți în Camera Creastă</p>
+        <div class="split" id="split"></div>
+        <p class="tip-txt"><b>Pune pe site un motiv să rezerve direct.</b> O plecare târzie sau un ceai la sosire costă mai puțin decât comisionul.</p>
+      </section>
+      <section>
+        <h2 id="days-h"></h2>
+        <p class="sub">Câte camere din 100 sunt ocupate, în medie, în fiecare noapte a săptămânii</p>
+        <div class="days" id="days"></div>
+        <p class="tip-txt"><b>Oferta de iarnă de pe site e făcută pentru zilele astea:</b> trei nopți la preț de două, de duminică până joi.</p>
+      </section>
+    </div>
+
+    <section class="about" id="despre">
+      <h2>Despre acest dashboard</h2>
+      <div class="about__cols">
+        <div><h3>Ce face</h3><p>Strânge rezervările din Booking, de la telefon și de pe site și îți arată cât rămâne din fiecare noapte după comision și cheltuieli.</p></div>
+        <div><h3>Obiectivul</h3><p>Să plătești mai puține comisioane și să ai mai puține camere goale.</p></div>
+        <div><h3>Ce câștigi în pensiunea ta</h3><ul><li>Știi cât te costă fiecare rezervare de pe Booking</li><li>Vezi din timp ce nopți au rămas goale</li><li>Afli cât poți lăsa din preț fără să pierzi bani</li></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <div class="in">
+      <div class="end__row">
+        <div><h2>Știi cât ai plătit luna asta la Booking?</h2><p>Îți fac un site cu rezervări directe și un ecran pe care vezi toate nopțile, oricum ar fi fost rezervate.</p></div>
+        <a href="https://wa.me/40750210645?text=Salut%2C%20Adelin%21%20Am%20v%C4%83zut%20demo-ul%20cu%20dashboard-ul%20pentru%20pensiuni%20%C8%99i%20a%C8%99%20vrea%20ceva%20asem%C4%83n%C4%83tor%20pentru%20pensiunea%20mea." target="_blank" rel="noopener">Scrie-mi pe WhatsApp</a>
+      </div>
+      <p class="foot">Demo realizat de Adelin Solutions. Cabana, rezervările și toate cifrele sunt fictive.</p>
+    </div>
+  </footer>
+
+  <script src="dash.js?v=2"></script>
+  <script src="pensiune.js?v=1"></script>
+</body>
+</html>

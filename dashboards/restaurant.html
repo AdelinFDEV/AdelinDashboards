@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Meniu și câștig pe fel · Demo dashboard · Adelin Solutions</title>
+  <meta name="description" content="Demo de dashboard pentru restaurante: cât îți rămâne din fiecare fel după ingrediente, ce se întâmplă dacă schimbi un preț și ce ingrediente s-au scumpit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="restaurant.css?v=4">
+</head>
+<body>
+
+  <div class="demo-bar">
+    <a href="../index.html#dashboarduri">← Portofoliu</a>
+    <span class="demo-bar__note"><strong>Demo interactiv</strong> cu date fictive. Apasă pe un fel și schimbă-i prețul. <a href="#despre">Ce face?</a></span>
+    <a href="https://wa.me/40750210645?text=Salut%2C%20Adelin%21%20Am%20v%C4%83zut%20demo-ul%20cu%20dashboard-ul%20pentru%20restaurante%20%C8%99i%20a%C8%99%20vrea%20ceva%20asem%C4%83n%C4%83tor%20pentru%20localul%20meu." target="_blank" rel="noopener" class="demo-bar__cta">Vreau unul pentru afacerea mea</a>
+  </div>
+
+  <main class="in">
+    <div class="top"><b>Ograda</b>, bistro cu cuptor pe lemne<span>. Vânzări din ultimele 30 de zile</span></div>
+    <div class="head">
+      <h1 id="say" aria-live="polite"></h1>
+      <button type="button" class="btn" id="all"></button>
+    </div>
+
+    <div class="board">
+      <section class="menu" aria-labelledby="menu-h">
+        <div class="menu__top">
+          <h2 id="menu-h">Meniul, după cât îți rămâne</h2>
+          <div class="sort" role="group" aria-label="Ordonează felurile" id="sort">
+            <button type="button" data-v="all" aria-pressed="true">Pe lună</button>
+            <button type="button" data-v="one" aria-pressed="false">Pe porție</button>
+            <button type="button" data-v="qty" aria-pressed="false">Cele mai vândute</button>
+          </div>
+        </div>
+        <p class="key"><span><i class="k-in"></i>îți rămâne din porție</span><span><i class="k-low"></i>îți rămâne prea puțin, sub 55% din preț</span><span><i class="k-cost"></i>ingrediente</span></p>
+        <p class="read">Bara lungă înseamnă porție scumpă. Bara groasă înseamnă că se vinde mult.</p>
+        <div class="rows" id="rows"></div>
+      </section>
+
+      <div class="side">
+        <section class="edit" id="edit" aria-label="Schimbă felul ales"></section>
+        <section class="tips">
+          <h2>Patru schimbări de încercat</h2>
+          <div id="tips"></div>
+          <p class="fine">Estimare: la un preț cu 10% mai mare, cam 6% dintre porții nu se mai vând.</p>
+        </section>
+      </div>
+    </div>
+    <p class="fine out">Din banii rămași după ingrediente se plătesc TVA-ul, salariile, chiria și utilitățile.</p>
+
+    <div class="duo">
+      <section>
+        <h2 id="ing-h"></h2>
+        <p class="sub">Cât plătești în plus sau în minus pe lună, la prețurile de azi față de septembrie</p>
+        <div class="ing" id="ing"></div>
+      </section>
+      <section>
+        <h2 id="waste-h"></h2>
+        <p class="sub">Valoarea ingredientelor aruncate, adunată pe zile</p>
+        <div class="waste" id="waste"></div>
+        <p class="note"><b>Pregătește mai puțin lunea.</b> După weekend vin mai puțini oameni, dar bucătăria gătește la fel de mult.</p>
+      </section>
+    </div>
+
+    <section class="about" id="despre">
+      <h2>Despre acest dashboard</h2>
+      <div class="about__cols">
+        <div><h3>Ce face</h3><p>Leagă vânzările din casa de marcat de costul ingredientelor și îți arată cât rămâne din fiecare fel din meniu.</p></div>
+        <div><h3>Obiectivul</h3><p>Să câștigi mai mult cu aceiași clienți.</p></div>
+        <div><h3>Ce câștigi în localul tău</h3><ul><li>Știi ce feluri merită recomandate la masă</li><li>Încerci un preț nou înainte să tipărești meniul</li><li>Vezi la timp când un ingredient s-a scumpit</li></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <div class="in">
+      <div class="end__row">
+        <div><h2>Știi ce fel din meniu îți aduce banii?</h2><p>Conectez casa de marcat și facturile de la furnizori, iar tu vezi pe telefon cât îți rămâne din fiecare farfurie.</p></div>
+        <a href="https://wa.me/40750210645?text=Salut%2C%20Adelin%21%20Am%20v%C4%83zut%20demo-ul%20cu%20dashboard-ul%20pentru%20restaurante%20%C8%99i%20a%C8%99%20vrea%20ceva%20asem%C4%83n%C4%83tor%20pentru%20localul%20meu." target="_blank" rel="noopener">Scrie-mi pe WhatsApp</a>
+      </div>
+      <p class="foot">Demo realizat de Adelin Solutions. Restaurantul și toate cifrele sunt fictive.</p>
+    </div>
+  </footer>
+
+  <script src="dash.js?v=2"></script>
+  <script src="restaurant.js?v=3"></script>
+</body>
+</html>

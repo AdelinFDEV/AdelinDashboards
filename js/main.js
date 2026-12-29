@@ -25,7 +25,7 @@
   setMain();
 
   /* ---------- Previzualizări live ale demo-urilor ---------- */
-  const PV_W = 1280, PV_V = 30; // PV_V: se mărește când se schimbă un demo, ca browserul să nu arate coperta veche
+  const PV_W = 1280, PV_V = 37; // PV_V: se mărește când se schimbă un demo, ca browserul să nu arate coperta veche
   const fit = (pv) => {
     const f = pv.firstElementChild; if (!f || !pv.clientWidth) return;
     const s = pv.clientWidth / PV_W;

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Membri care nu mai vin · Demo dashboard · Adelin Solutions</title>
+  <meta name="description" content="Demo de dashboard pentru săli de sport: ce membri nu au mai venit, cât valorează abonamentele lor, ce clase se umplu și când pleacă membrii noi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sala.css?v=4">
+</head>
+<body>
+
+  <div class="demo-bar">
+    <a href="../index.html#dashboarduri">← Portofoliu</a>
+    <span class="demo-bar__note"><strong>Demo interactiv</strong> cu date fictive. Apasă pe un membru și vezi ce i-ai putea scrie. <a href="#despre">Ce face?</a></span>
+    <a href="https://wa.me/40750210645?text=Salut%2C%20Adelin%21%20Am%20v%C4%83zut%20demo-ul%20cu%20dashboard-ul%20pentru%20s%C4%83li%20de%20sport%20%C8%99i%20a%C8%99%20vrea%20ceva%20asem%C4%83n%C4%83tor%20pentru%20sala%20mea." target="_blank" rel="noopener" class="demo-bar__cta">Vreau unul pentru afacerea mea</a>
+  </div>
+
+  <main>
+    <div class="hero"><div class="in">
+      <p class="top"><b>Tempo</b>, sală de antrenament<span>. Prezențe din contul de membru, la zi</span></p>
+      <div class="head">
+        <h1 id="say" aria-live="polite"></h1>
+        <button type="button" class="btn" id="all"></button>
+      </div>
+      <div class="board">
+        <section class="field" aria-labelledby="field-h">
+          <h2 id="field-h">De câte zile nu a mai venit fiecare membru</h2>
+          <div class="plot" id="plot"></div>
+          <p class="axis" id="axis" aria-hidden="true"></p>
+        </section>
+        <section class="who" id="who" aria-label="Membrul ales"></section>
+      </div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+    </div></div>
+
+    <div class="in">
+      <section class="sec">
+        <h2>La Reformer se stă la coadă. La Mobilitate, sala e goală.</h2>
+        <p class="sub">Câte locuri se ocupă, în medie, la o clasă. Un pătrat înseamnă un loc, un cerc înseamnă un om pe lista de așteptare.</p>
+        <div class="seats" id="seats"></div>
+        <p class="do"><b>Mobilitatea de marți, de la 17:00, poate deveni Reformer.</b> Ilinca le predă pe amândouă, iar cei de pe lista de așteptare ar umple 3 locuri din 8 chiar din prima săptămână.</p>
+      </section>
+
+      <section class="sec keep">
+        <div>
+          <h2>Cine vine de 8 ori în prima lună rămâne</h2>
+          <p class="sub">Câți membri noi mai au abonament după fiecare lună, din 100 înscriși</p>
+          <p class="do"><b>Prima lună hotărăște.</b> Un mesaj după a treia clasă și o rezervare făcută din timp îi ajută să-și facă un obicei.</p>
+        </div>
+        <div class="chart" id="stay"></div>
+      </section>
+
+      <section class="about" id="despre">
+        <h2>Despre acest dashboard</h2>
+        <div class="about__cols">
+          <div><h3>Ce face</h3><p>Urmărește prezențele și abonamentele și îți arată cine a încetat să vină, înainte să renunțe de tot.</p></div>
+          <div><h3>Obiectivul</h3><p>Să pierzi mai puține abonamente în fiecare lună.</p></div>
+          <div><h3>Ce câștigi în sala ta</h3><ul><li>Știi cui să îi scrii azi și ce să îi spui</li><li>Vezi ce clase merită dublate și care stau goale</li><li>Îi ajuți pe membrii noi să treacă de prima lună</li></ul></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="end">
+    <div class="in">
+      <div class="end__row">
+        <div><h2>Știi cine nu a mai venit luna asta?</h2><p>Conectez rezervările, abonamentele și recepția, iar tu vezi pe telefon cine lipsește și cui merită să îi scrii.</p></div>
+        <a href="https://wa.me/40750210645?text=Salut%2C%20Adelin%21%20Am%20v%C4%83zut%20demo-ul%20cu%20dashboard-ul%20pentru%20s%C4%83li%20de%20sport%20%C8%99i%20a%C8%99%20vrea%20ceva%20asem%C4%83n%C4%83tor%20pentru%20sala%20mea." target="_blank" rel="noopener">Scrie-mi pe WhatsApp</a>
+      </div>
+      <p class="foot">Demo realizat de Adelin Solutions. Sala, membrii și toate cifrele sunt fictive.</p>
+    </div>
+  </footer>
+
+  <script src="dash.js?v=2"></script>
+  <script src="sala.js?v=3"></script>
+</body>
+</html>
