@@ -255,6 +255,7 @@ button { font: inherit; color: inherit; }
 .demo h3 { font-size: 1.35rem; margin: .5rem 0 .55rem; letter-spacing: -0.02em; }
 .demo h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: var(--radius); }
 .demo p { color: var(--text-2); font-size: .95rem; flex: 1; }
+.demo p b { font-weight: 500; color: var(--text); }
 .go { margin-top: 1.1rem; font-weight: 600; font-size: .92rem; color: var(--accent); }
 .go i { display: inline-block; font-style: normal; transition: transform .3s var(--ease); }
 .demo:hover .go i { transform: translateX(6px); }
